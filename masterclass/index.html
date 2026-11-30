@@ -1169,6 +1169,12 @@
     /* Sticky bar: flush to the screen edges, no rounded pill. Nothing else about it changed. */
     body .nav-sticky .nav-bar { width: 100%; max-width: none; margin: 0; border-radius: 0; padding-left: max(16px, calc((100% - 1100px) / 2)); padding-right: max(12px, calc((100% - 1100px) / 2)); }
     @media (max-width: 600px) { body .nav-sticky .nav-bar { padding-left: 14px; padding-right: 8px; } }
+
+    /* Phones: stack the trust badges, HIGH DEMAND on top, Whop rating below. */
+    @media (max-width: 600px) {
+      body .trust-row { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 10px; }
+      body .trust-row .demand-row { order: -1; }
+    }
   </style>
 </head>
 <body>
