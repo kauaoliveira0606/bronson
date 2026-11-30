@@ -1174,14 +1174,16 @@
     @media (max-width: 600px) {
       body .trust-row { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 10px; }
       body .trust-row .demand-row { order: -1; }
-      body .trust-row .demand-row { gap: 10px; }
-      body .trust-row .demand-pill { font-size: 0.78rem; padding: 8px 15px; gap: 8px; letter-spacing: .6px; }
-      body .trust-row .demand-dot { width: 9px; height: 9px; }
-      body .trust-row .demand-text { font-size: 0.9rem; line-height: 1.3; white-space: nowrap; }
-      body .trust-row .trust-badge { font-size: 0.95rem; gap: 10px; }
-      body .trust-row .trust-badge.dark { padding: 8px 18px 8px 8px; }
-      body .trust-row .trust-badge.dark img { width: 34px; height: 34px; border-radius: 9px; }
-      body .trust-row .trust-stars { font-size: 0.85rem; }
+      /* sizes copied from the reference page (mobile): 12px text, 28px pill, 12px side padding */
+      body .trust-row { gap: 16px; }
+      body .trust-row .demand-row { gap: 12px; }
+      body .trust-row .demand-pill { font-size: 0.75rem; height: 28px; padding: 0 12px; gap: 8px; letter-spacing: .06em; }
+      body .trust-row .demand-dot { width: 6px; height: 6px; }
+      body .trust-row .demand-text { font-size: 0.75rem; line-height: 1.375; white-space: nowrap; }
+      body .trust-row .trust-badge { font-size: 0.75rem; gap: 8px; }
+      body .trust-row .trust-badge.dark { padding: 5px 12px 5px 5px; }
+      body .trust-row .trust-badge.dark img { width: 26px; height: 26px; border-radius: 7px; }
+      body .trust-row .trust-stars { font-size: 0.7rem; }
     }
   </style>
 </head>
