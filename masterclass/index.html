@@ -1165,6 +1165,24 @@
       #register { margin-top: 30px; }
       #form-card-top .optin { gap: 20px; }
     }
+
+    /* Sticky bar v2: full-width flat banner (dark chip over a centered line), no floating pill, no button. */
+    body .nav-sticky .nav-bar {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      width: 100%; max-width: none; margin: 0; padding: 9px 12px 10px; border-radius: 0; text-align: center;
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      box-shadow: 0 2px 10px rgba(15,23,42,0.18);
+    }
+    body .nav-sticky .nav-chip {
+      display: inline-block; background: #0b1f14; color: #ffffff; border-radius: 4px; padding: 4px 11px;
+      font-family: 'Manrope', 'Inter', sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; line-height: 1.2; white-space: nowrap;
+    }
+    body .nav-sticky .nav-when {
+      display: inline-flex; align-items: center; gap: 7px; color: #ffffff;
+      font-family: 'Manrope', 'Inter', sans-serif; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.25; white-space: nowrap;
+    }
+    body .nav-sticky .nav-when .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; flex: none; margin: 0; }
+    @media (max-width: 380px) { body .nav-sticky .nav-chip { font-size: 0.62rem; } body .nav-sticky .nav-when { font-size: 0.74rem; } }
   </style>
 </head>
 <body>
@@ -1172,8 +1190,8 @@
 <!-- Sticky top bar: zero height so it floats over the hero; the hero pads itself by its height (--nav-h). -->
 <div class="nav-sticky">
   <div class="nav-bar">
-    <span class="nav-label"><span class="nav-label-top"><span class="dot"></span><span class="nav-date"><span class="nav-line">Free Live Masterclass:</span> <span class="nav-line js-nav-day">This Thursday at 7 PM EST</span></span></span></span>
-    <a class="nav-seat js-seat-open" href="https://event.webinarjam.com/8wgzn9/register/13q192ty" target="_blank" rel="noopener">YES! SAVE MY SEAT <span aria-hidden="true">&rarr;</span></a>
+    <span class="nav-chip">Free Live Masterclass</span>
+    <span class="nav-when"><span class="dot"></span><span class="js-nav-day">This Thursday at 7 PM EST</span></span>
   </div>
 </div>
 
