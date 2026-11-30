@@ -1165,6 +1165,10 @@
       #register { margin-top: 30px; }
       #form-card-top .optin { gap: 20px; }
     }
+
+    /* Sticky bar: flush to the screen edges, no rounded pill. Nothing else about it changed. */
+    body .nav-sticky .nav-bar { width: 100%; max-width: none; margin: 0; border-radius: 0; padding-left: max(16px, calc((100% - 1100px) / 2)); padding-right: max(12px, calc((100% - 1100px) / 2)); }
+    @media (max-width: 600px) { body .nav-sticky .nav-bar { padding-left: 14px; padding-right: 8px; } }
   </style>
 </head>
 <body>
