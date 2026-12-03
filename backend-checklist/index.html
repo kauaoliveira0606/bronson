@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Unsexy Backend Checklist | Ecom MBA</title>
+<link rel="icon" href="/logo-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:#fcfdfc;color:#000;font-size:18px;line-height:1.6}
+.band{background:radial-gradient(700px 380px at 10% 0%,rgba(34,197,94,.22),transparent 65%),radial-gradient(620px 420px at 100% 40%,rgba(22,163,74,.15),transparent 62%),repeating-linear-gradient(118deg,transparent 0 150px,rgba(22,163,74,.07) 150px 152px),#f4fbf6;padding:28px 20px 44px;text-align:center}
+.wrap{max-width:720px;margin-left:auto;margin-right:auto}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:26px}
+.brand img{width:38px;height:38px}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#15803d;margin-bottom:12px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.6px;text-wrap:balance}
+h1{font-size:clamp(34px,7.4vw,54px)}
+h2{font-size:clamp(27px,5.4vw,36px);margin-bottom:12px}
+h3{font-size:24px;margin-bottom:6px}
+.sub{font-size:20px;margin-top:16px;text-wrap:balance}
+main{padding:0 20px}
+section{margin:44px auto}
+p+p{margin-top:12px}
+.nw{white-space:nowrap}
+
+.card{background:#fff;border:1.5px solid #cfe8d8;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(15,60,35,.07)}
+.label{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#15803d;margin:16px 0 6px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid #000;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center;margin-top:1px}
+input[type=checkbox]:checked{background:#16a34a;border-color:#15803d}
+input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #15803d;outline-offset:2px}
+.tick{display:flex;gap:13px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.box{background:#f1f9f4;border:2px solid #16a34a;border-radius:16px;padding:24px}
+.result{margin-top:16px;padding-top:16px;border-top:1.5px solid #16a34a;font-weight:700}
+.close{text-align:center;background:#fff;border:1.5px solid #cfe8d8;border-radius:16px;padding:30px 22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ghost{font:700 15px Inter,system-ui,sans-serif;color:#000;background:#fff;border:2px solid #000;border-radius:9px;padding:9px 16px;cursor:pointer}
+footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;font-size:16px}
+
+.frame{margin-bottom:18px;font-weight:600}
+.item{padding:20px 0;border-top:1.5px solid #cfe8d8}
+.item:first-child{border-top:0;padding-top:0}.item:last-child{padding-bottom:0}
+.q{font-weight:700}
+.yn{display:flex;gap:28px;margin-top:12px}
+.yn label{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer}
+.calc{margin-top:14px;background:#f1f9f4;border-radius:10px;padding:14px 16px;font-weight:600}
+.calc input{width:120px;font:700 18px Inter,system-ui,sans-serif;color:#000;border:0;border-bottom:2px solid #000;background:#fff;padding:4px 6px;margin:0 4px}
+.calc output{font-weight:800;color:#15803d;font-size:21px}
+.rbtn{margin-top:14px}
+.three{display:none;margin:14px 0 0 24px;font-weight:800;font-size:21px}
+.three.open{display:block}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="brand"><img src="/ecom-mark-180.png" alt="">Bronson Sysum · Ecom MBA</div>
+<h1>The Unsexy Backend Checklist</h1>
+<p class="sub">The money your brand is leaving on the table that nobody talks about.</p>
+</div></header>
+<main>
+<section class="wrap">
+<p>Past a certain size, ads aren't what limit you. Cash and margin are.</p>
+<p>Growth eats cash before it gives any back, which is why a brand can be growing and still feel broke.</p>
+<p>This covers the three areas most owners never set up: financing, cards and cost of goods.</p>
+<p><strong>Ten minutes with your numbers open.</strong></p>
+</section><section class="wrap"><p class="eyebrow">Section 1</p><h2>Financing</h2><p class="frame">Growth eats cash. Financing exists, and I used it. Most owners never set any of it up.</p><div class="card"><div class="item"><p class="q" id="q1">Do I have a line of credit set up, instead of funding inventory purely from the checking account?</p>
+<div class="yn" role="group" aria-labelledby="q1"><label><input type="checkbox" data-q="1" value="yes" id="q1y"><span>Yes</span></label><label><input type="checkbox" data-q="1" value="no" id="q1n"><span>No</span></label></div></div><div class="item"><p class="q" id="q2">Have I ever actually looked at inventory financing or a term loan, instead of assuming they're not for brands my size?</p>
+<div class="yn" role="group" aria-labelledby="q2"><label><input type="checkbox" data-q="2" value="yes" id="q2y"><span>Yes</span></label><label><input type="checkbox" data-q="2" value="no" id="q2n"><span>No</span></label></div></div><div class="item"><p class="q" id="q3">Do I know what I'd do if my best-selling SKU sold out tomorrow and I needed cash to restock today?</p>
+<div class="yn" role="group" aria-labelledby="q3"><label><input type="checkbox" data-q="3" value="yes" id="q3y"><span>Yes</span></label><label><input type="checkbox" data-q="3" value="no" id="q3n"><span>No</span></label></div></div></div></section><section class="wrap"><p class="eyebrow">Section 2</p><h2>Credit Cards</h2><p class="frame">The card your spend goes on matters once you're spending real money. Specific cashback cards pay you to spend money you already need to spend.</p><div class="card"><div class="item"><p class="q" id="q4">Is my ad spend on a card that earns cash back?</p>
+<div class="yn" role="group" aria-labelledby="q4"><label><input type="checkbox" data-q="4" value="yes" id="q4y"><span>Yes</span></label><label><input type="checkbox" data-q="4" value="no" id="q4n"><span>No</span></label></div></div><div class="item"><p class="q" id="q5">Do I actually know what my cards earned me last year?</p>
+<div class="yn" role="group" aria-labelledby="q5"><label><input type="checkbox" data-q="5" value="yes" id="q5y"><span>Yes</span></label><label><input type="checkbox" data-q="5" value="no" id="q5n"><span>No</span></label></div></div><div class="item"><p class="q" id="q6">Am I using the right card for each category, instead of one card for everything?</p>
+<div class="yn" role="group" aria-labelledby="q6"><label><input type="checkbox" data-q="6" value="yes" id="q6y"><span>Yes</span></label><label><input type="checkbox" data-q="6" value="no" id="q6n"><span>No</span></label></div></div></div></section><section class="wrap"><p class="eyebrow">Section 3</p><h2>Cost of Goods</h2><p class="frame">One dollar less per unit sounds small. At your monthly volume, it's a real number. Most owners accept the first quote and never know they're paying a tax on every unit.</p><div class="card"><div class="item"><p class="q" id="q7">Have I ever renegotiated with my manufacturer?</p>
+<div class="yn" role="group" aria-labelledby="q7"><label><input type="checkbox" data-q="7" value="yes" id="q7y"><span>Yes</span></label><label><input type="checkbox" data-q="7" value="no" id="q7n"><span>No</span></label></div></div><div class="item"><p class="q" id="q8">Do I negotiate, instead of accepting the first quote?</p>
+<div class="yn" role="group" aria-labelledby="q8"><label><input type="checkbox" data-q="8" value="yes" id="q8y"><span>Yes</span></label><label><input type="checkbox" data-q="8" value="no" id="q8n"><span>No</span></label></div></div><div class="item"><p class="q" id="q9">Do I know what one dollar less per unit is worth to me at my current monthly volume?</p>
+<div class="yn" role="group" aria-labelledby="q9"><label><input type="checkbox" data-q="9" value="yes" id="q9y"><span>Yes</span></label><label><input type="checkbox" data-q="9" value="no" id="q9n"><span>No</span></label></div><div class="calc">My units per month <input id="units" type="number" min="0" inputmode="numeric" aria-label="My units per month"> <span class="nw">× $1 =</span> <span class="nw"><output id="worth">$_____</output> per month.</span></div></div><div class="item"><p class="q" id="q10">Do I know the three things that are always negotiable with a manufacturer?</p>
+<div class="yn" role="group" aria-labelledby="q10"><label><input type="checkbox" data-q="10" value="yes" id="q10y"><span>Yes</span></label><label><input type="checkbox" data-q="10" value="no" id="q10n"><span>No</span></label></div><button type="button" class="ghost rbtn" aria-expanded="false" aria-controls="three">Show Me the Three</button>
+<ol id="three" class="three"><li>Price</li><li>Terms</li><li>How you pay</li></ol></div></div></section><section class="wrap box">
+<h2>The Tally</h2>
+<p>Count your "no" answers.</p>
+<p><strong>Zero or one:</strong> your backend is dialed.</p>
+<p><strong>Two or three:</strong> you're leaving real money on the table every month.</p>
+<p><strong>Four or more:</strong> your backend isn't built yet, and that's the most common score at your level.</p>
+<div class="result" id="result" aria-live="polite">Answer all 10 questions and your score shows up here.</div>
+<div class="tools"><button class="ghost" id="reset">Clear My Answers</button></div>
+</section>
+<section class="wrap close">
+<h2>Knowing Is Not Fixing</h2>
+<p>This checklist shows you what's missing.</p><p>Which lender, which card structure and how to actually renegotiate cost of goods are the parts that take an operator who's done it.</p>
+<p><strong>That's exactly what we work through together on a scale call.</strong></p>
+</section>
+</main>
+<footer><strong>Bronson Sysum · Ecom MBA</strong><br>Results vary. Nothing on this page is a guarantee of revenue.</footer>
+<script>
+(function(){
+var K='emba-backend',boxes=[].slice.call(document.querySelectorAll('input[data-q]')),u=document.getElementById('units'),saved={};
+try{saved=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var total=boxes.length/2;
+function run(){
+  var no=0,done=0,s={u:u.value};
+  boxes.forEach(function(b){if(b.checked){s[b.id]=1;done++;if(b.value==='no')no++}});
+  var t='Answer all '+total+' questions and your score shows up here.';
+  if(done){var w=no===1?' "no" answer':' "no" answers';
+    if(done<total)t=no+w+' so far. '+(total-done)+' left to answer.';
+    else t=no+w+'. '+(no<2?'Your backend is dialed.':no<4?"You're leaving real money on the table every month.":"Your backend isn't built yet, and that's the most common score at your level.")}
+  document.getElementById('result').textContent=t;
+  var v=parseFloat(u.value);document.getElementById('worth').textContent=v>0?'$'+Math.round(v).toLocaleString('en-US'):'$_____';
+  try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+}
+boxes.forEach(function(b){b.checked=!!saved[b.id];b.addEventListener('change',function(){
+  if(b.checked)boxes.forEach(function(o){if(o!==b&&o.dataset.q===b.dataset.q)o.checked=false});run()})});
+u.value=saved.u||'';u.addEventListener('input',run);
+var btn=document.querySelector('.rbtn');btn.onclick=function(){var o=document.getElementById('three').classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Hide the Three':'Show Me the Three'};
+document.getElementById('reset').onclick=function(){boxes.forEach(function(b){b.checked=false});u.value='';run()};
+run();
+})();
+</script>
+</body>
+</html>
