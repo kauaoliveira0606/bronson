@@ -1255,6 +1255,58 @@
     @media (max-width: 600px) { .subx .sl + .sl { margin-top: 8px; } }
     @media (max-width: 600px) { body .reg-close-when { gap: 7px; } body .reg-close-when span { font-size: min(0.95rem, 3.6vw); white-space: nowrap; } }
   </style>
+  <style>
+    .nw { white-space: nowrap; }
+    .section.x h2.x-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: clamp(1.65rem, 4vw, 2.6rem); line-height: 1.18; letter-spacing: -0.4px; color: #020a1f; text-align: center; max-width: 820px; margin: 0 auto 30px; text-wrap: balance; }
+    .x-title .g { display: block; color: #15803d; text-wrap: balance; }
+    .x-copy { max-width: 700px; margin: 0 auto; }
+    .section.x .x-copy p, .section.x .meet-card p, .section.x .faq-item p { text-wrap: wrap; }
+    @media (min-width: 601px) { .section.x h2.x-title.one .g { display: inline; } }
+    .section.x .x-copy > p { font-size: 1.12rem; line-height: 1.75; color: #0f172a; margin: 0 0 18px; text-align: left; }
+    .section.x .x-copy > p.x-lead { font-family: Georgia, serif; font-weight: 700; font-size: 1.32rem; }
+    .section.x .x-copy > p.x-punch { font-family: Georgia, serif; font-weight: 700; font-size: 1.32rem; line-height: 1.5; text-align: center; text-wrap: balance; margin: 30px 0 0; }
+    .x-card { background: #ffffff; border: 1px solid #d7e9de; border-radius: 16px; padding: 20px 22px; margin: 0 0 14px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    .x-card p { font-size: 1.03rem; line-height: 1.65; color: #0f172a; margin: 0; }
+    .x-card h3 { font-family: Georgia, serif; font-size: 1.18rem; line-height: 1.35; color: #020a1f; margin: 3px 0 8px; text-align: left; }
+    .x-num { display: flex; gap: 16px; align-items: flex-start; }
+    .x-num .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, #22c55e, #15803d); color: #ffffff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .x-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 840px; margin: 0 auto; text-align: center; }
+    .x-stats .meet-stat span { font-size: 0.85rem; color: #0f172a; }
+    .section.x .meet-grid { margin-top: 26px; }
+    .section.x .meet-card p { color: #0f172a; font-size: 1.05rem; line-height: 1.75; }
+    .calc { background: #ffffff; border: 2px solid #16a34a; border-radius: 20px; padding: 24px; margin: 10px 0 26px; box-shadow: 0 14px 34px rgba(22,163,74,0.14); }
+    .calc p.calc-head { font-family: Georgia, serif; font-weight: 700; font-size: 1.25rem; color: #020a1f; margin: 0 0 16px; text-align: center; }
+    .calc-fields { display: grid; gap: 12px; margin-bottom: 20px; }
+    .calc-fields label { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 700; font-size: 0.98rem; color: #0f172a; text-align: left; }
+    .calc-fields .in { flex: none; display: flex; align-items: center; gap: 4px; width: 150px; border: 1.5px solid #16a34a; border-radius: 10px; padding: 9px 12px; background: #f0fdf4; }
+    .calc-fields .in i { font-style: normal; font-weight: 800; color: #15803d; }
+    .calc-fields input { width: 100%; min-width: 0; border: 0; background: transparent; font: 800 16px 'Inter', sans-serif; color: #020a1f; outline: none; }
+    .calc-fields .in:focus-within { box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
+    .calc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.95rem; color: #0f172a; }
+    .calc-table th, .calc-table td { padding: 12px 8px; border-top: 1px solid #d7e9de; text-align: left; vertical-align: middle; line-height: 1.4; overflow-wrap: break-word; }
+    .calc-table thead th { border-top: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; }
+    .calc-table tbody th { font-weight: 800; }
+    .calc-table .hi { color: #15803d; font-weight: 800; background: #f0fdf4; }
+    .calc p.calc-note { font-size: 0.8rem; color: #0f172a; margin: 12px 0 0; text-align: center; }
+    .x-guar { border: 2px dashed #16a34a; border-radius: 16px; background: #f0fdf4; padding: 20px 22px; margin-top: 22px; }
+    .x-guar p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: #0f172a; text-align: center; text-wrap: balance; }
+    .section.x .faq { margin-top: 0; }
+    .section.x .faq-item p { color: #0f172a; }
+    .x-sign { text-align: center; margin: 0 auto 30px; }
+    .x-sign p { margin: 0; color: #0f172a; font-size: 1rem; }
+    .x-sign p.x-room { font-family: Georgia, serif; font-weight: 700; font-size: 1.6rem; color: #020a1f; margin-bottom: 8px; }
+    @media (max-width: 600px) {
+      .section.x .x-copy > p { font-size: 1.02rem; line-height: 1.68; }
+      .section.x .x-copy > p.x-lead, .section.x .x-copy > p.x-punch { font-size: 1.16rem; }
+      .x-card { padding: 17px 16px; } .x-num { gap: 12px; } .x-num .n { width: 30px; height: 30px; font-size: 0.85rem; }
+      .x-stats { grid-template-columns: 1fr; gap: 10px; }
+      .calc { padding: 18px 12px; }
+      .calc-fields label { flex-direction: column; align-items: stretch; gap: 6px; font-size: 0.92rem; }
+      .calc-fields .in { width: 100%; }
+      .calc-table thead th:first-child { width: 28%; } .calc-table thead th:last-child { width: 40%; } #o-year { white-space: nowrap; }
+      .calc-table { font-size: 0.8rem; } .calc-table th, .calc-table td { padding: 10px 5px; } .calc-table thead th { font-size: 0.66rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1292,166 +1344,50 @@
 </div>
 
 <div class="band">
-<!-- WHAT WE'LL COVER -->
-<div class="section wide">
-  <p class="section-label">The 7-Figure Subscription Engine</p>
-  <h2 class="section-title">What We'll Cover <span class="green">Live</span></h2>
-
-  <div class="cover-list">
-
-    <div class="cover-row">
-      <div class="cover-media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Illustration: monthly recurring revenue climbing as customers switch to subscriptions">
-          <defs><linearGradient id="cv1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="250" fill="url(#cv1)"/>
-          <text x="36" y="44" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#86efac" letter-spacing="1">MRR</text>
-          <text x="36" y="76" font-family="Inter, sans-serif" font-size="30" font-weight="900" fill="#ffffff">Monthly Recurring</text>
-          <path d="M36 206 L100 190 L164 176 L228 150 L292 118 L364 82 L364 206 Z" fill="#22c55e" opacity="0.22"/>
-          <path d="M36 206 L100 190 L164 176 L228 150 L292 118 L364 82" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="364" cy="82" r="7" fill="#f59e0b"/>
-          <line x1="36" y1="206" x2="364" y2="206" stroke="#374151" stroke-width="2"/>
-          <g font-family="Inter, sans-serif">
-            <rect x="36" y="98" width="148" height="34" rx="17" fill="#ffffff"/>
-            <path d="M54 115a8 8 0 0 1 14-5M70 115a8 8 0 0 1-14 5" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <text x="80" y="119" font-size="11" font-weight="800" fill="#111">Subscribe &amp; Save</text>
-            
-          </g>
-          <rect x="262" y="20" width="110" height="26" rx="13" fill="#f59e0b"/>
-          <text x="317" y="37" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#1a1405" text-anchor="middle">EVERY MONTH</text>
-        </svg>
-        <div class="caption">MRR (Monthly Recurring Revenue)</div>
-      </div>
-      <div>
-        <div class="cover-head"><div class="cover-num">01</div><span class="cover-step"><b>Pillar 1</b></span></div>
-        <h3>Subscription layer</h3>
-        <p>Getting more from existing customers, and adding MRR if they have none</p>
-      </div>
-    </div>
-
-    <div class="cover-row flip">
-      <div class="cover-media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Illustration: financing, business cards and cost of goods, the backend that funds the business">
-          <defs><linearGradient id="cv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="250" fill="url(#cv2)"/>
-          <text x="200" y="40" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#86efac" text-anchor="middle" letter-spacing="1">THE UNSEXY BACKEND</text>
-          <g font-family="Inter, sans-serif">
-            <rect x="36" y="70" width="100" height="120" rx="14" fill="#ffffff"/>
-            <circle cx="86" cy="108" r="22" fill="#dcfce7"/><path d="M75 116h22M77 116v-10M86 116v-10M95 116v-10M74 106l12-9 12 9z" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="86" y="156" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Financing</text>
-            <text x="86" y="171" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">Fund growth</text>
-            <rect x="150" y="70" width="100" height="120" rx="14" fill="#ffffff"/>
-            <circle cx="200" cy="108" r="22" fill="#dcfce7"/><rect x="187" y="98" width="26" height="18" rx="3" fill="none" stroke="#16a34a" stroke-width="2.4"/><line x1="187" y1="104" x2="213" y2="104" stroke="#16a34a" stroke-width="2.4"/>
-            <text x="200" y="156" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Cards</text>
-            <text x="200" y="171" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">Float ad spend</text>
-            <rect x="264" y="70" width="100" height="120" rx="14" fill="#ffffff"/>
-            <circle cx="314" cy="108" r="22" fill="#dcfce7"/><path d="M302 102l12-6 12 6v14l-12 6-12-6zM302 102l12 6 12-6M314 108v14" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
-            <text x="314" y="156" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Cost of Goods</text>
-            <text x="314" y="171" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">Lower costs</text>
-          </g>
-          <rect x="36" y="206" width="328" height="8" rx="4" fill="#374151"/><rect x="36" y="206" width="236" height="8" rx="4" fill="#f59e0b"/>
-        </svg>
-        <div class="caption">Financing, Cards, Cost Of Goods</div>
-      </div>
-      <div>
-        <div class="cover-head"><div class="cover-num">02</div><span class="cover-step"><b>Pillar 2</b></span></div>
-        <h3>Unsexy backend</h3>
-        <p>Financing, cards, and cost of goods</p>
-      </div>
-    </div>
-
-    <div class="cover-row">
-      <div class="cover-media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Illustration: revenue levels from $50K to $500K a month, with the bottleneck that stalled each one">
-          <defs><linearGradient id="cv3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="250" fill="url(#cv3)"/>
-          <text x="36" y="42" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#fff">What Stalled Growth</text>
-          <line x1="30" y1="206" x2="370" y2="206" stroke="#374151" stroke-width="2"/>
-          <g font-family="Inter, sans-serif">
-            <rect x="40" y="166" width="64" height="40" rx="6" fill="#22c55e"/><text x="72" y="226" font-size="11" font-weight="800" fill="#d1d5db" text-anchor="middle">$50K</text><rect x="120" y="136" width="64" height="70" rx="6" fill="#22c55e"/><text x="152" y="226" font-size="11" font-weight="800" fill="#d1d5db" text-anchor="middle">$100K</text><rect x="200" y="102" width="64" height="104" rx="6" fill="#22c55e"/><text x="232" y="226" font-size="11" font-weight="800" fill="#d1d5db" text-anchor="middle">$250K</text><rect x="280" y="62" width="64" height="144" rx="6" fill="#22c55e"/><text x="312" y="226" font-size="11" font-weight="800" fill="#d1d5db" text-anchor="middle">$500K</text>
-            <circle cx="72" cy="150" r="9" fill="#f59e0b"/><text x="72" y="154" font-size="11" font-weight="900" fill="#1a1405" text-anchor="middle">!</text>
-            <circle cx="152" cy="120" r="9" fill="#f59e0b"/><text x="152" y="124" font-size="11" font-weight="900" fill="#1a1405" text-anchor="middle">!</text>
-            <circle cx="232" cy="86" r="9" fill="#f59e0b"/><text x="232" y="90" font-size="11" font-weight="900" fill="#1a1405" text-anchor="middle">!</text>
-            <circle cx="312" cy="46" r="9" fill="#f59e0b"/><text x="312" y="50" font-size="11" font-weight="900" fill="#1a1405" text-anchor="middle">!</text>
-          </g>
-          
-        </svg>
-        <div class="caption">What Stalled At Each Level</div>
-      </div>
-      <div>
-        <div class="cover-head"><div class="cover-num">03</div><span class="cover-step"><b>Pillar 3</b></span></div>
-        <h3>Bottlenecks</h3>
-        <p>What stalled at $50K, $100K, $250K, and $500K per month</p>
-      </div>
-    </div>
-
-    <div class="cover-row flip">
-      <div class="cover-media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Illustration: questions from attendees being answered live">
-          <defs>
-            <linearGradient id="cv4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#cv4)"/>
-          <circle cx="44" cy="36" r="5" fill="#ef4444"/>
-          <text x="56" y="41" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="#fff">LIVE Q&amp;A</text>
-          <g font-family="Inter, sans-serif" font-size="13">
-            <rect x="36" y="60" width="236" height="40" rx="14" fill="#ffffff"/>
-            <text x="54" y="85" font-weight="600" fill="#374151">Can I do this with a full-time job?</text>
-            <rect x="140" y="112" width="224" height="40" rx="14" fill="#22c55e"/>
-            <text x="158" y="137" font-weight="800" fill="#0a0a0a">Yes. Here's how I'd start.</text>
-            <rect x="36" y="164" width="214" height="40" rx="14" fill="#ffffff"/>
-            <text x="54" y="189" font-weight="600" fill="#374151">How much do I need to start?</text>
-          </g>
-        </svg>
-        <div class="caption">Live Q&amp;A With Me</div>
-      </div>
-      <div>
-        <div class="cover-num">04</div>
-        <h3>Live Q&amp;A With Me</h3>
-        <p>Bring your questions and get straight answers.</p>
-        <p>No question is too basic.</p>
-        <div class="qa-quote">
-          <p class="qa-quote-head"><span class="qa-quote-icon" aria-hidden="true">?</span>Question from Rares</p>
-          <p class="qa-quote-text">I thought you will present some general knowledge fast and then promote the 1-1 but you actually answer in detail every question , respect bro</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cover-row bonus-row">
-      <div class="cover-media">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Illustration: an abandoned cart being picked up by a VA team and turned into a sale">
-          <defs><linearGradient id="cv5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><rect width="400" height="250" fill="url(#cv5)"/>
-          <g font-family="Inter, sans-serif">
-            <rect x="36" y="64" width="112" height="120" rx="14" fill="#ffffff"/>
-            <path d="M62 96h10l6 26h32l6-20H76" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="84" cy="132" r="4" fill="#111"/><circle cx="108" cy="132" r="4" fill="#111"/>
-            <text x="92" y="158" font-size="10" font-weight="800" fill="#ef4444" text-anchor="middle">ADDED TO CART</text>
-            <text x="92" y="172" font-size="10" font-weight="700" fill="#6b7280" text-anchor="middle">never purchased</text>
-            <path d="M160 124h34M186 116l8 8-8 8" stroke="#86efac" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="224" cy="108" r="13" fill="#22c55e"/><circle cx="252" cy="108" r="13" fill="#86efac"/><circle cx="280" cy="108" r="13" fill="#22c55e"/>
-            
-            <text x="252" y="148" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">VA TEAM</text>
-            <text x="252" y="163" font-size="10" font-weight="600" fill="#9ca3af" text-anchor="middle">reaches out + closes</text>
-            <rect x="214" y="178" width="76" height="30" rx="15" fill="#ffffff"/>
-            <circle cx="232" cy="193" r="9" fill="#dcfce7"/><path d="M227.5 193l3 3 6-6" stroke="#16a34a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="262" y="197" font-size="11" font-weight="800" fill="#111" text-anchor="middle">Sale!</text>
-          </g>
-          <g transform="rotate(12 340 52)">
-            <circle cx="340" cy="52" r="34" fill="#f59e0b"/>
-            <circle cx="340" cy="52" r="29" fill="none" stroke="#1a1405" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="340" y="50" font-family="Inter, sans-serif" font-size="15" font-weight="900" fill="#1a1405" text-anchor="middle">BONUS</text>
-            <text x="340" y="63" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" fill="#1a1405" text-anchor="middle" letter-spacing="0.8">INCLUDED</text>
-          </g>
-        </svg>
-        <div class="caption">Bonus &middot; VA Team</div>
-      </div>
-      <div>
-        <div class="cover-head"><div class="cover-num">05</div><span class="bonus-tag">&#127873; Bonus</span></div>
-        <h3>Abandoned Cart VA Team</h3>
-        <p>We connect you with the team.</p>
-        <p>They reach out to everyone who added your product to the cart but never bought, and close them for you.</p>
-        <p>We'll also call someone live and run a live bottleneck diagnosis.</p>
-      </div>
-    </div>
-
+<!-- 1 STALL -->
+<div class="section x">
+  <h2 class="x-title">The Most Expensive Stall <span class="g">In <span class="nw">E-Commerce</span></span></h2>
+  <div class="x-copy">
+    <p class="x-lead">You know the month.</p>
+    <p>The dashboard shows you the same numbers as last month and the month before.</p>
+    <p>Ad spend is up. CAC is up. You're working more than you were before. And the number just sits there, tapping you on the shoulder every Monday morning.</p>
+    <p>Then you do what every owner does at this level. You turn the ad spend up. You launch new creatives. You run a sale. And three weeks later the number is still where it was, except now you're paying more for that baseline.</p>
+    <p class="x-lead">Here's the part that should make you feel better:</p>
+    <p>It's not your product or your work ethic. And it's definitely not because you need to work more hours.</p>
+    <p>It's that what got you to $100K a month is precisely what's capping you at $100K a month. Every revenue level breaks something different. You've just never been shown which thing breaks at your level, or what's coming for you next.</p>
   </div>
+</div>
+</div>
 
+<div class="band tint">
+<!-- 2 TRAFFIC -->
+<div class="section x">
+  <h2 class="x-title">Most People Think A Brand Scales On Traffic. <span class="g">I Believe The Opposite.</span></h2>
+  <div class="x-copy">
+    <p class="x-lead">The bottleneck is the business.</p>
+    <p>Traffic is the easy part. Every owner at $100K a month already knows how to buy traffic. What separates the brands that compound from the brands that flatline is what's underneath the traffic: the subscription layer that makes customers pay you again after the ad stops running, the backend of financing and cost of goods that makes growth profitable instead of expensive, and the ability to see which one is broken before it costs a quarter.</p>
+    <p>Look at the brands that actually built empires in <span class="nw">e-commerce</span>:</p>
+    <div class="x-card"><p><b>The subscription layer.</b> Dollar Shave Club wasn't selling better razors. It was selling a revenue model where the customer pays every month for a product you acquire once. Same product category Gillette owned for a century. Different layer underneath.</p></div>
+    <div class="x-card"><p><b>The gym model.</b> Your gym doesn't re-sell you a membership every month. Your card just gets processed. That's the predictability owners chase, and almost none of them build.</p></div>
+    <p>Every brand that scales past what the founder's hours can carry is running a layer underneath the traffic. Most owners at $100K a month have never built one, or they're not maximizing it.</p>
+    <p class="x-punch">Your product is the diamond. The layer underneath is the store. Right now you're blaming the diamond.</p>
+  </div>
+</div>
+</div>
+
+<div class="band">
+<!-- 3 ERRORS -->
+<div class="section x">
+  <h2 class="x-title">The 5 Structural Errors I Find In <span class="g">Almost Every $100K/Month Brand</span></h2>
+  <div class="x-copy">
+    <p>I've been inside <span class="nw">e-commerce</span> brands at every level from $10K to $700K a month, and I documented the whole journey from day one. When a brand flatlines, these are the five errors I find almost every time. Most stalled brands have all five.</p>
+    <div class="x-card x-num"><span class="n">1</span><div><h3>The Traffic Myth.</h3><p>The brand stalls, so the owner turns up the ads. But past a certain size, ads aren't what limit you. He spends more, ROAS drops, margins compress, and the number still doesn't move. The constraint was never at the top of the funnel.</p></div></div>
+    <div class="x-card x-num"><span class="n">2</span><div><h3>The One-Time Sale Treadmill.</h3><p>No subscription layer. Every month, revenue starts from zero. A <span class="nw">one-time</span> sale means starting over. A subscriber keeps paying after the ad stops running. Same ad cost, completely different business.</p></div></div>
+    <div class="x-card x-num"><span class="n">3</span><div><h3>The Ignored Backend.</h3><p>No line of credit. Ad spend on a card that earns nothing. A manufacturer who's never been renegotiated. The unsexy stuff nobody posts about is where growth quietly stops, because growth eats cash before it gives any back.</p></div></div>
+    <div class="x-card x-num"><span class="n">4</span><div><h3>The Wrong Lever.</h3><p>Three levers move an <span class="nw">e-commerce</span> brand: conversion rate, average order value, and repeat purchase rate. The trap is that the binding lever changes at every revenue level, and almost every owner is polishing the lever that stopped mattering two levels ago. Working hard on the wrong lever feels like progress and moves nothing.</p></div></div>
+    <div class="x-card x-num"><span class="n">5</span><div><h3>The Hours Trap.</h3><p>"What got me here will get me there, I just need to do more of it." Every stall I've ever hit, and I hit them at $50K, $100K, $250K and $500K, was a bottleneck, not an hours problem.</p></div></div>
+    <p class="x-punch">One honest question: how many of the five did you just recognize in your own brand?</p>
+  </div>
   <div class="cta-row">
     <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
@@ -1472,46 +1408,67 @@
 </div>
 </div>
 
-<div class="band">
-<!-- MEET BRONSON -->
-<div class="section wide meet">
-  <p class="section-label">Who's Teaching This</p>
-  <h2 class="section-title">I Don't Just Teach This, <span class="green">I Built It Myself</span></h2>
+<div class="band tint">
+<!-- 4 INSTRUCTOR -->
+<div class="section wide x">
+  <h2 class="x-title one">About Your <span class="g">Instructor</span></h2>
+  <div class="x-stats"><div class="meet-stat"><b>$700K+/mo</b><span>My subscription brand today</span></div><div class="meet-stat"><b>$5.2M</b><span>Trailing 12 months</span></div><div class="meet-stat"><b>Documented</b><span>From day one, $0 to now</span></div></div>
   <div class="meet-grid">
-    <div class="meet-side">
-      <div class="meet-photo">
-        <img src="/masterclass/bronson.webp" width="720" height="900" alt="Bronson Sysum, founder of Ecom MBA" loading="lazy" decoding="async" />
-      </div>
-      <div class="meet-stats">
-        <div class="meet-stat"><b>$700K+</b><span>A month, my subscription brand</span></div>
-      </div>
-    </div>
+    <div class="meet-side"><div class="meet-photo"><img src="/masterclass/bronson.webp" width="720" height="900" alt="Bronson Sysum, founder of Ecom MBA" loading="lazy" decoding="async" /></div></div>
     <div class="meet-card">
-    <p>Let me properly introduce myself. My name is Bronson Sysum.</p>
-    <p>I grew up in Michigan, quite literally in the middle of nowhere.</p>
-    <p>I didn't have rich parents. I didn't go to the nicest school.</p>
-    <p>I was just your average guy. But growing up in that environment made me realize I didn't want to follow the traditional path.</p>
-    <p>I went to college, like almost everyone else you know.</p>
-    <p>I used to play college basketball, but then an injury made me stop.</p>
-    <p>I thought that was going to be the end. Everything I dreamed of, everything I was working towards, gone, just like that.</p>
-    <p>I had to figure something else out.</p>
-    <p>So I went into construction. You know those 10 to 12 hour shifts.</p>
-    <p>The hour-long commute, breaking my body down, and being exhausted after work.</p>
-    <p>Then on a random night in my last year of college, after trying other business models and still working construction, I was going through YouTube and came across subscription-based e&#8209;commerce.</p>
-    <p>I became obsessed with learning everything.</p>
-    <p>I spent all my time after class and after work learning as much as I possibly could.</p>
-    <p>It didn't take me long to figure it out because, to be quite transparent, I had the right guidance when I first started.</p>
-    <p><strong>Fast forward about 2.5 years, and my subscription brand is doing <span class="green">over $700,000 a month.</span></strong></p>
-    <p>I went from being at my lowest, having my dreams stripped away from me, to building a multimillion-dollar business in under 3 years.</p>
-    <p>I built this business while still in college, still working construction, and juggling a personal life.</p>
-    <p>So if I did it, you can too.</p>
-    <p>And now I'm helping people like you learn the business model that changed my life.</p>
-    <div class="meet-sign">
-      <span class="sig">Bronson</span>
-      <span class="bar"></span>
-      <span class="role">Founder, Ecom MBA</span>
+    <p>I'm Bronson Sysum, founder of Ecom MBA.</p>
+    <p>I grew up in Michigan, in the middle of nowhere. No rich parents, no fancy school. Played college basketball until an injury ended it, then went into construction: <span class="nw">10-</span> to <span class="nw">12-hour</span> shifts, an <span class="nw">hour-long</span> commute, breaking my body down.</p>
+    <p>Then I found <span class="nw">subscription-based</span> <span class="nw">e-commerce</span> and became obsessed. I did one thing most people never do: I documented the entire journey from before I found my first product. Every win, every flat month, every stall, including the $250K mistake.</p>
+    <p>Fast forward about 2.5 years and my brand does over $700,000 a month. I'm an operator first. I run this brand every single day.</p>
+    <p>And because I've been through every stall on the way up, I can usually find yours faster than you can. That's not a claim. That's just what happens when you've already climbed the ladder you're trying to climb.</p>
     </div>
   </div>
+</div>
+</div>
+
+<div class="band">
+<!-- 5 CALCULATOR -->
+<div class="section x">
+  <h2 class="x-title">What's One Point Of Repeat Purchase Rate <span class="g">Actually Worth?</span></h2>
+  <div class="x-copy">
+    <p>Same traffic. Same product. Same store. The only thing that changes is the layer underneath.</p>
+    <div class="calc">
+      <p class="calc-head">Run your own numbers:</p>
+      <div class="calc-fields">
+        <label>Your monthly revenue<span class="in"><i>$</i><input id="c-rev" type="text" inputmode="numeric" value="100,000" /></span></label>
+        <label>Your current repeat purchase rate<span class="in"><input id="c-cur" type="number" min="0" max="100" value="20" /><i>%</i></span></label>
+        <label>Your repeat purchase rate after this class<span class="in"><input id="c-new" type="number" min="0" max="100" value="30" /><i>%</i></span></label>
+      </div>
+      <table class="calc-table">
+        <thead><tr><th></th><th>Current</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><th>Revenue that recurs</th><td id="o-cur">$100,000/mo at 20% repeat</td><td class="hi" id="o-new">+10 points = $130,000/mo</td></tr>
+          <tr><th>Annual difference</th><td>Baseline</td><td class="hi" id="o-year">+$360,000/year</td></tr>
+          <tr><th>Extra ad spend required</th><td>Baseline</td><td class="hi">$0</td></tr>
+        </tbody>
+      </table>
+      <p class="calc-note">Illustration: each point of repeat purchase rate adds 3% to monthly revenue.</p>
+    </div>
+    <script>
+      (function () {
+        var rev = document.getElementById('c-rev'), cur = document.getElementById('c-cur'), nxt = document.getElementById('c-new');
+        function money(n) { return '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+        function pct(el) { return Math.min(100, Math.max(0, parseFloat(el.value) || 0)); }
+        function run() {
+          var r = parseInt(rev.value.replace(/\D/g, ''), 10) || 0;
+          rev.value = r ? r.toLocaleString('en-US') : '';
+          var c = pct(cur), n = pct(nxt), d = Math.round((n - c) * 10) / 10;
+          var after = Math.max(0, r * (1 + 0.03 * d)), year = (after - r) * 12;
+          document.getElementById('o-cur').textContent = money(r) + '/mo at ' + c + '% repeat';
+          document.getElementById('o-new').textContent = (d < 0 ? '' : '+') + d + ' points = ' + money(after) + '/mo';
+          document.getElementById('o-year').textContent = (year < 0 ? '-' : '+') + money(year) + '/year';
+        }
+        [rev, cur, nxt].forEach(function (el) { el.addEventListener('input', run); });
+      })();
+    </script>
+    <p>And that's before the second effect: when revenue recurs, you can afford to pay more per customer than the brand next to you, which means you can scale spend they can't. That's where the gap between brands stops being a gap and becomes a wall.</p>
+    <p>A brand where revenue compounds is an asset.</p>
+    <p class="x-punch">Run your own numbers above. Then ask the uncomfortable question: how much are you leaving on the table every single month that you leave this unfixed?</p>
   </div>
   <div class="cta-row">
     <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
@@ -1519,36 +1476,19 @@
 </div>
 </div>
 
-<div class="band">
-<!-- FAQ -->
-<div class="section">
-  <p class="section-label">FAQ</p>
-  <h2 class="section-title">Questions People Ask Before They Register</h2>
-  <div class="faq">
-    <details class="faq-item" open>
-      <summary>Who is this masterclass for?</summary>
-      <p>E-commerce brand owners already doing at least $10K a month who want to scale to seven figures a year. If you're not selling yet, this isn't the right fit.</p>
-    </details>
-    <details class="faq-item" open>
-      <summary>Do I need to change my product or rebuild my brand?</summary>
-      <p>No. We work with the brand and product you already have. You'll see what to add on top of it: the subscription layer, the backend, and the financing.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What if I already run subscriptions?</summary>
-      <p>Then you'll see the backend fixes that usually hold revenue back, like retention and flows. If you don't run subscriptions yet, you'll see how to add that layer to what you sell today.</p>
-    </details>
-    <details class="faq-item">
-      <summary>My brand is stuck. Will this help?</summary>
-      <p>That's what the bottlenecks section is for. I'll walk through what stalled my brand at $50K, $100K, $250K and $500K a month, and what fixed each one.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What if I'm not in a subscription niche, like clothing?</summary>
-      <p>You can still use the backend and financing parts. We'll cover how to make them work for a brand that isn't subscription-based.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What if I can't make it live?</summary>
-      <p>You get permanent recording access, so you can watch it whenever it works for you.</p>
-    </details>
+<div class="band tint">
+<!-- 6 WALK AWAY -->
+<div class="section x">
+  <h2 class="x-title one">What You <span class="g">Walk Away With</span></h2>
+  <div class="x-copy">
+    <p>Everything in this masterclass is about scaling past the ceiling profitably. No mindset filler. No fluff.</p>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>Your exact rung on the Revenue Ceiling Map.</h3><p>Every brand stalls at the same levels, and the bottleneck changes at each one. You'll mark where your store is standing right now, and which stall is coming for you next.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The Three-Lever Diagnostic for your store.</h3><p>Conversion rate, average order value, repeat purchase rate: you'll fill in your own numbers and see which lever is actually capping you at your level. Most owners find out they've been working the wrong one for months.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The subscription layer, without rebuilding your brand.</h3><p>It touches three places: your offer, your product page, and your checkout. If you sell something people use up, it fits. Clothing has a version too. And if you already run subscriptions, you'll see exactly where yours leaks.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The unsexy backend map.</h3><p>The financing most owners never set up, what your cards should be earning, and the three things that are always negotiable with a manufacturer: price, terms, and how you pay.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>A live bottleneck audit.</h3><p>I'll pull one attendee's store on screen and break down their exact stall, live. If you want to be that person, make yourself known in the room.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The Abandoned Cart VA Team.</h3><p>Get connected to the team that texts and closes your abandoned carts for you.</p></div></div>
+    <p class="x-punch">You're not leaving with notes. You're leaving with your next fixes.</p>
   </div>
 </div>
 </div>
@@ -1566,9 +1506,58 @@
 </div>
 </div>
 
+<div class="band">
+<!-- 7 EVERYTHING -->
+<div class="section x">
+  <h2 class="x-title">Here's Everything You Get <span class="g">For $47</span></h2>
+  <div class="x-copy">
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The Live Masterclass</h3><p>2 hours with me, walking the full Revenue Ceiling Map start to finish: the three levers, the subscription layer, the unsexy backend, and every stall from $10K to $700K a month.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>Permanent Recording Access</h3><p>Full replay, yours to keep, delivered within 24 hours of going live.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>Bonus 1: The Revenue Ceiling Diagnostic</h3><p>The ladder itself. Every ceiling from $10K up, the warning signs at each level, and the <span class="nw">self-check</span> that shows which rung your store is standing on. Ten minutes with your dashboard open and you'll know your exact position.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>Bonus 2: The Unsexy Backend Checklist</h3><p>The financing, cards and <span class="nw">cost-of-goods</span> <span class="nw">self-audit</span>. What credit you can draw on today, what your cards are actually earning, when you last renegotiated COGS, and the three things that are always negotiable with your manufacturer.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The Live Bottleneck Audit</h3><p>One attendee's store, broken down live, by the operator who's stood at every level you're trying to reach.</p></div></div>
+    <div class="x-card x-num"><span class="n">&#10003;</span><div><h3>The Abandoned Cart VA Team</h3><p>Get connected to the team that texts and closes your abandoned carts for you.</p></div></div>
+    <div class="x-guar"><p><b>Guarantee:</b> If you apply at least one principle, and if your conversions don't measurably improve, you get a full refund and keep everything.</p></div>
+  </div>
+  <div class="cta-row">
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+  </div>
+</div>
+</div>
+
+<div class="band tint">
+<!-- 8 ANSWERS -->
+<div class="section x">
+  <h2 class="x-title">Quick Answers Before You <span class="g">Grab Your Seat</span></h2>
+  <div class="faq">
+    <details class="faq-item" open>
+      <summary>I'm not in a subscription niche. Does this work?</summary>
+      <p>Yes. The backend and the bottleneck map apply to any brand, and I'll show you how a subscription layer fits a product people use up, and the version that works for clothing and other <span class="nw">one-time</span> products.</p>
+    </details>
+    <details class="faq-item" open>
+      <summary>I already run subscriptions. Is this for me?</summary>
+      <p>Then you'll see where yours leaks: opt-in rate at checkout, average order value on subscription orders, and churn. Most subscription brands I look at are using a fraction of what they built.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What if I can't attend live?</summary>
+      <p>You get the permanent recording within 24 hours either way, and the Abandoned Cart VA Team comes with your ticket.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Will this work for my product?</summary>
+      <p>If you already sell and want to scale, yes. If you're still choosing a product, no. This class assumes you know what ROAS and AOV are.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why only $47?</summary>
+      <p>Because a paid seat does two things a free seat can't: it fills the room with owners who actually show up, and it means everyone in there is a buyer, not a <span class="nw">tire-kicker</span>. Who pays, pays attention. You'll feel it in the room.</p>
+    </details>
+  </div>
+</div>
+</div>
+
 <div class="band tint">
 <!-- FINAL CTA -->
 <div class="section">
+  <div class="x-sign"><p class="x-room">See you in the room.</p><p><b>Bronson Sysum</b>, Founder, Ecom MBA</p></div>
   <div class="cta-box">
     <h2>Save Your <span class="green">Seat</span></h2>
     <p>This masterclass is happening <span class="js-event-short">Thursday, December 10 at 7 PM EST</span>.</p>
@@ -1577,7 +1566,7 @@
         <div class="event-date js-event-date">Thursday, December 10 &middot; 7:00 PM EST</div>
         <p class="cd-label">Registrations Close In</p>
         <div class="countdown js-countdown"></div>
-        <div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses</p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team</b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li><li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording</b>Permanent recording access, so you can rewatch it anytime.</span></li><li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist</b>Check your financing, cards, and cost of goods.</span></li><li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic</b>Find what is stalling you at your current revenue level.</span></li><li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Analysis</b>For attendees.</span></li><li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee</b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><p class="mc-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p>
+        <div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses</p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team</b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li><li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording</b>Permanent recording access, so you can rewatch it anytime.</span></li><li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist</b>Check your financing, cards, and cost of goods.</span></li><li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic</b>Find what is stalling you at your current revenue level.</span></li><li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Audit</b>One attendee&rsquo;s store, broken down live.</span></li><li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee</b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><p class="mc-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p>
       </div>
     </div>
   </div>
@@ -1701,7 +1690,7 @@
     // The hero button carries the start time under its label, with the VIP gift line below the button.
     if (id === 'form-card-top') {
       var heroBtn = optin.querySelector('.cta-btn');
-      heroBtn.parentNode.insertAdjacentHTML('afterend', '<div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses</p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team</b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li><li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording</b>Permanent recording access, so you can rewatch it anytime.</span></li><li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist</b>Check your financing, cards, and cost of goods.</span></li><li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic</b>Find what is stalling you at your current revenue level.</span></li><li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Analysis</b>For attendees.</span></li><li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee</b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><p class="mc-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p>');
+      heroBtn.parentNode.insertAdjacentHTML('afterend', '<div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses</p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team</b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li><li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording</b>Permanent recording access, so you can rewatch it anytime.</span></li><li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist</b>Check your financing, cards, and cost of goods.</span></li><li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic</b>Find what is stalling you at your current revenue level.</span></li><li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Audit</b>One attendee&rsquo;s store, broken down live.</span></li><li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee</b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><p class="mc-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p>');
       // Registration countdown under the trust badges (hero only; the bottom form has its own).
       optin.querySelector('.trust-row').insertAdjacentHTML('afterend',
         '<div class="reg-close"><div class="reg-close-when"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="js-event-date">Thursday, December 10 &middot; 7:00 PM EST</span></div>' +
