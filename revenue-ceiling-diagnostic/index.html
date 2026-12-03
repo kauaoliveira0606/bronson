@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Revenue Ceiling Diagnostic | Ecom MBA</title>
+<link rel="icon" href="/logo-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:#fcfdfc;color:#000;font-size:18px;line-height:1.6}
+.band{background:radial-gradient(700px 380px at 10% 0%,rgba(34,197,94,.22),transparent 65%),radial-gradient(620px 420px at 100% 40%,rgba(22,163,74,.15),transparent 62%),repeating-linear-gradient(118deg,transparent 0 150px,rgba(22,163,74,.07) 150px 152px),#f4fbf6;padding:28px 20px 44px;text-align:center}
+.wrap{max-width:720px;margin-left:auto;margin-right:auto}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:26px}
+.brand img{width:38px;height:38px}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#15803d;margin-bottom:12px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.6px;text-wrap:balance}
+h1{font-size:clamp(34px,7.4vw,54px)}
+h2{font-size:clamp(27px,5.4vw,36px);margin-bottom:12px}
+h3{font-size:24px;margin-bottom:6px}
+.sub{font-size:20px;margin-top:16px;text-wrap:balance}
+main{padding:0 20px}
+section{margin:44px auto}
+p+p{margin-top:12px}
+.nw{white-space:nowrap}
+
+.card{background:#fff;border:1.5px solid #cfe8d8;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(15,60,35,.07)}
+.label{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#15803d;margin:16px 0 6px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid #000;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-content:center;margin-top:1px}
+input[type=checkbox]:checked{background:#16a34a;border-color:#15803d}
+input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #15803d;outline-offset:2px}
+.tick{display:flex;gap:13px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.box{background:#f1f9f4;border:2px solid #16a34a;border-radius:16px;padding:24px}
+.result{margin-top:16px;padding-top:16px;border-top:1.5px solid #16a34a;font-weight:700}
+.close{text-align:center;background:#fff;border:1.5px solid #cfe8d8;border-radius:16px;padding:30px 22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ghost{font:700 15px Inter,system-ui,sans-serif;color:#000;background:#fff;border:2px solid #000;border-radius:9px;padding:9px 16px;cursor:pointer}
+footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;font-size:16px}
+
+.ladder{list-style:none;margin-top:22px;position:relative}
+.ladder::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:4px;background:#16a34a;border-radius:4px}
+.rung{position:relative;padding-left:56px;margin-bottom:20px}
+.num{position:absolute;left:0;top:18px;width:42px;height:42px;border-radius:50%;background:#15803d;color:#fff;font-weight:800;display:grid;place-content:center;border:4px solid #fcfdfc}
+.rband{font-weight:800;font-size:16px;color:#15803d;margin-bottom:4px}
+.count{font-weight:800;font-size:15px;margin-top:4px}
+.card.hit{border:3px solid #15803d;background:#f1f9f4}
+
+@media(max-width:480px){.rung{padding-left:46px}.ladder::before{left:15px}.num{width:34px;height:34px}.card{padding:18px 15px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="brand"><img src="/ecom-mark-180.png" alt="">Bronson Sysum · Ecom MBA</div>
+<h1>The Revenue Ceiling Diagnostic</h1>
+<p class="sub">Find the exact rung your store is standing on, and what's coming next.</p>
+</div></header>
+<main>
+<section class="wrap">
+<p>Every <span class="nw">e-commerce</span> brand stalls at the same revenue levels, and the bottleneck changes at each one.</p>
+<p>What got you to your current level is precisely what's capping you at the next.</p>
+<p>This shows you which rung you're on and which stall is coming next.</p>
+<p><strong>It takes about 5 minutes with your dashboard open.</strong></p>
+</section>
+<section class="wrap">
+<h2>The Revenue Ladder</h2>
+<p>Start at Rung 1 and climb. Tick every warning sign that's true for your store today.</p>
+<ol class="ladder"><li class="rung"><span class="num">1</span><div class="card" id="card1">
+<p class="rband">Rung 1 · <span class="nw">$10K to $20K a Month</span></p>
+<h3>Bottleneck: Ads and Offer</h3>
+<p class="label">Warning Signs</p><label class="tick"><input type="checkbox" data-r="1" id="r1s0"><span>You raise spend and ROAS drops hard.</span></label><label class="tick"><input type="checkbox" data-r="1" id="r1s1"><span>Your offer only converts a narrow slice of traffic.</span></label><p class="count" id="c1" aria-live="polite">0 ticked</p>
+<p class="label">Cost of Ignoring It</p><p>You stall here for months tweaking creatives when the problem is the offer.</p>
+</div></li><li class="rung"><span class="num">2</span><div class="card" id="card2">
+<p class="rband">Rung 2 · <span class="nw">$50K a Month</span></p>
+<h3>Bottleneck: Winning Ads</h3>
+<p class="label">Warning Signs</p><label class="tick"><input type="checkbox" data-r="2" id="r2s0"><span>Your hit rate on new creatives is low.</span></label><label class="tick"><input type="checkbox" data-r="2" id="r2s1"><span>You can't find new super winners to scale.</span></label><label class="tick"><input type="checkbox" data-r="2" id="r2s2"><span>Your daily spend is capped by what your current winners can carry.</span></label><p class="count" id="c2" aria-live="polite">0 ticked</p>
+<p class="label">Cost of Ignoring It</p><p>Spend plateaus and revenue flatlines with it.</p>
+</div></li><li class="rung"><span class="num">3</span><div class="card" id="card3">
+<p class="rband">Rung 3 · <span class="nw">$100K a Month</span></p>
+<h3>Bottleneck: Cost of Goods</h3>
+<p class="label">Warning Signs</p><label class="tick"><input type="checkbox" data-r="3" id="r3s0"><span>You haven't bought inventory properly yet.</span></label><label class="tick"><input type="checkbox" data-r="3" id="r3s1"><span>You're still buying retail-ish quantities.</span></label><label class="tick"><input type="checkbox" data-r="3" id="r3s2"><span>Your margins shrink every time you scale spend.</span></label><p class="count" id="c3" aria-live="polite">0 ticked</p>
+<p class="label">Cost of Ignoring It</p><p>This is where Bronson stalled at $100K. His cost per unit used to run <span class="nw">$7 to $9</span>, depending on bulk size. After he started buying inventory properly, it's <span class="nw">$1 to $2</span>.</p>
+</div></li><li class="rung"><span class="num">4</span><div class="card" id="card4">
+<p class="rband">Rung 4 · <span class="nw">$250K a Month</span></p>
+<h3>Bottleneck: Team</h3>
+<p class="label">Warning Signs</p><label class="tick"><input type="checkbox" data-r="4" id="r4s0"><span>You need more creative volume than you can personally produce.</span></label><label class="tick"><input type="checkbox" data-r="4" id="r4s1"><span>You're still doing too much yourself.</span></label><label class="tick"><input type="checkbox" data-r="4" id="r4s2"><span>Your calendar is full of fulfillment, not growth.</span></label><p class="count" id="c4" aria-live="polite">0 ticked</p>
+<p class="label">Cost of Ignoring It</p><p>The brand can only grow as fast as one person's hours.</p>
+</div></li><li class="rung"><span class="num">5</span><div class="card" id="card5">
+<p class="rband">Rung 5 · <span class="nw">$500K a Month</span></p>
+<h3>Bottleneck: Cash Flow</h3>
+<p class="label">Warning Signs</p><label class="tick"><input type="checkbox" data-r="5" id="r5s0"><span>You don't have enough liquid cash to spend on ads or buy inventory.</span></label><label class="tick"><input type="checkbox" data-r="5" id="r5s1"><span>Your payments take too long to land in your account.</span></label><label class="tick"><input type="checkbox" data-r="5" id="r5s2"><span>Your credit line isn't big enough.</span></label><p class="count" id="c5" aria-live="polite">0 ticked</p>
+<p class="label">Cost of Ignoring It</p><p>Growth eats cash before it gives any back, and a growing brand can still go broke.</p>
+</div></li></ol>
+</section>
+<section class="wrap box">
+<h2>Read Your Score</h2>
+<p>More than one tick at a rung means that's your rung.</p>
+<p>Ticks at a rung above your revenue mean that's the stall coming for you next.</p>
+<div class="result" id="result" aria-live="polite">Tick the signs above and your reading shows up here.</div>
+<div class="tools"><button class="ghost" id="reset">Clear My Ticks</button></div>
+</section>
+<section class="wrap close">
+<h2>Knowing Is Not Fixing</h2>
+<p>Run this diagnostic and you'll find your rung in five minutes.</p><p>Fixing it is a different skill, because each rung has a fix that isn't obvious from inside the store.</p>
+<p><strong>That's exactly what we work through together on a scale call.</strong></p>
+</section>
+</main>
+<footer><strong>Bronson Sysum · Ecom MBA</strong><br>Results vary. Nothing on this page is a guarantee of revenue.</footer>
+<script>
+(function(){
+var K='emba-ceiling',boxes=[].slice.call(document.querySelectorAll('input[data-r]')),saved={};
+try{saved=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function run(){
+  var n={},hit=[],one=[],total=0,s={};
+  boxes.forEach(function(b){if(b.checked){n[b.dataset.r]=(n[b.dataset.r]||0)+1;s[b.id]=1;total++}});
+  for(var i=1;i<=5;i++){var c=n[i]||0,el=document.getElementById('c'+i);if(el)el.textContent=c+' ticked';
+    document.getElementById('card'+i).classList.toggle('hit',c>1);
+    if(c>1)hit.push('Rung '+i);else if(c===1)one.push('Rung '+i)}
+  var t='Tick the signs above and your reading shows up here.';
+  if(total){t=hit.length?'You have more than one tick at '+list(hit)+'.':'No rung has more than one tick yet.';
+    if(one.length)t+=' You have a single tick at '+list(one)+'.';
+    t+=' Compare that with your monthly revenue: anything ticked above it is coming next.'}
+  document.getElementById('result').textContent=t;
+  try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+}
+boxes.forEach(function(b){b.checked=!!saved[b.id];b.addEventListener('change',run)});
+document.getElementById('reset').onclick=function(){boxes.forEach(function(b){b.checked=false});run()};
+run();
+})();
+</script>
+</body>
+</html>
