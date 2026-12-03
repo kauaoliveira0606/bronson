@@ -42,13 +42,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1580
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .ghost{font:700 15px Inter,system-ui,sans-serif;color:#000;background:#fff;border:2px solid #000;border-radius:9px;padding:9px 16px;cursor:pointer}
 footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;font-size:16px}
-@media print{
-  body{font-size:12pt;background:#fff}
-  .band{background:#fff;padding:0 0 12px}
-  .video,.tools,  .card,.box{box-shadow:none;break-inside:avoid}
-  section{margin:18px auto}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
 
 .ladder{list-style:none;margin-top:22px;position:relative}
 .ladder::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:4px;background:#16a34a;border-radius:4px}
@@ -109,7 +102,7 @@ footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;f
 <p>More than one tick at a rung means that's your rung.</p>
 <p>Ticks at a rung above your revenue mean that's the stall coming for you next.</p>
 <div class="result" id="result" aria-live="polite">Tick the signs above and your reading shows up here.</div>
-<div class="tools"><button class="ghost" onclick="window.print()">Print This</button><button class="ghost" id="reset">Clear My Ticks</button></div>
+<div class="tools"><button class="ghost" id="reset">Clear My Ticks</button></div>
 </section>
 <section class="wrap close">
 <h2>Knowing Is Not Fixing</h2>

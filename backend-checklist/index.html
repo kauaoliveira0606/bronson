@@ -42,13 +42,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1580
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .ghost{font:700 15px Inter,system-ui,sans-serif;color:#000;background:#fff;border:2px solid #000;border-radius:9px;padding:9px 16px;cursor:pointer}
 footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;font-size:16px}
-@media print{
-  body{font-size:12pt;background:#fff}
-  .band{background:#fff;padding:0 0 12px}
-  .video,.tools,  .card,.box{box-shadow:none;break-inside:avoid}
-  section{margin:18px auto}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
 
 .frame{margin-bottom:18px;font-weight:600}
 .item{padding:20px 0;border-top:1.5px solid #cfe8d8}
@@ -62,7 +55,6 @@ footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;f
 .rbtn{margin-top:14px}
 .three{display:none;margin:14px 0 0 24px;font-weight:800;font-size:21px}
 .three.open{display:block}
-@media print{.three{display:block}.rbtn{display:none}}
 </style>
 </head>
 <body>
@@ -95,7 +87,7 @@ footer{border-top:1.5px solid #cfe8d8;text-align:center;padding:28px 20px 40px;f
 <p><strong>Two or three:</strong> you're leaving real money on the table every month.</p>
 <p><strong>Four or more:</strong> your backend isn't built yet, and that's the most common score at your level.</p>
 <div class="result" id="result" aria-live="polite">Answer all 10 questions and your score shows up here.</div>
-<div class="tools"><button class="ghost" onclick="window.print()">Print This</button><button class="ghost" id="reset">Clear My Answers</button></div>
+<div class="tools"><button class="ghost" id="reset">Clear My Answers</button></div>
 </section>
 <section class="wrap close">
 <h2>Knowing Is Not Fixing</h2>
