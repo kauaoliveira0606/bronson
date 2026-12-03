@@ -155,6 +155,9 @@
       .replace('__BEFORE_EMAIL__', beforeEmail)
       .replace('__STEPS__', STEP_WORDS[steps] || steps)
       .replace('__FAQ_STEP__', (extra || el.hasAttribute('data-faq-step')) ? '<div class="done-step-pill">STEP 4:</div>' + ICON : '');
+    // A page can drop the whole FAQ video block with data-no-faq.
+    var faq = el.querySelector('.done-faq');
+    if (faq && el.hasAttribute('data-no-faq')) faq.parentNode.removeChild(faq);
     // A page can set its own FAQ headline with data-faq-heading (HTML allowed).
     var faqHeading = el.getAttribute('data-faq-heading');
     if (faqHeading) el.querySelectorAll('.done-faq h2').forEach(function (h) { h.innerHTML = faqHeading; });
