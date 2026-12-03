@@ -54,5 +54,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/encore",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/encore/(.*)",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/encore-prep",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/encore-prep/(.*)",
+      "destination": "/masterclass",
+      "permanent": false
+    }
   ]
 }
