@@ -1201,13 +1201,13 @@
     .mc-item { white-space: nowrap; }
     .mc-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ffffff; margin-right: 6px; vertical-align: 2px; }
     .mc-sep { color: #ffffff; opacity: 0.6; }
-    .mc-cd { color: #ff6a3d; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .mc-cd { color: #4ade80; font-weight: 800; font-variant-numeric: tabular-nums; }
     @media (max-width: 760px) { .mc-bar { flex-direction: column; padding: 9px 8px; row-gap: 2px; font-size: min(0.78rem, 3.2vw); } .mc-sep { display: none; } .mc-date { display: block; } }
   </style>
   <style>
     body .cta-ring { padding: 0; background: none; box-shadow: none; animation: none; border-radius: 12px; overflow: visible; }
     body .cta-ring::before { display: none; }
-    body a.cta-btn.cta-buy, body a.cta-btn.cta-buy:hover { background: linear-gradient(180deg, #f7714f, #ee5233); color: #ffffff; border: 0; border-radius: 12px; padding: 20px 50px; font-family: 'Montserrat', 'Manrope', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: 0 12px 28px rgba(238,82,51,0.30); }
+    body a.cta-btn.cta-buy, body a.cta-btn.cta-buy:hover { background: linear-gradient(180deg, #22c55e, #15803d); color: #ffffff; border: 0; border-radius: 12px; padding: 20px 50px; font-family: 'Montserrat', 'Manrope', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: 0 12px 28px rgba(22,163,74,0.32); }
     body a.cta-btn.cta-buy::before { display: none; }
     .buy-note { max-width: 800px; margin: 4px auto 0; text-align: center; }
     .buy-note p.buy-guar { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; font-weight: 700; line-height: 1.3; color: #0f172a; text-wrap: balance; }
@@ -1221,6 +1221,30 @@
     .tix li { display: flex; gap: 11px; align-items: flex-start; font-size: 0.88rem; line-height: 1.45; color: #0f172a; text-align: left; }
     .tix li b { display: block; font-weight: 800; }
     .tix-ic { flex: none; font-size: 1.15rem; line-height: 1.25; }
+  </style>
+  <style>
+    /* Hero type: small caps eyebrow, serif headline broken by phrase, serif subheadline. */
+    body .hero .hero-eyebrow { font-family: 'Montserrat', 'Manrope', sans-serif; font-style: normal; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.2px; text-transform: uppercase; color: #15803d; max-width: 900px; margin: 0 auto 14px; line-height: 1.55; text-wrap: balance; }
+    body .hero h1.h1x { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 3.4rem; line-height: 1.14; letter-spacing: -0.5px; color: #020a1f; max-width: 1120px; margin: 0 auto 22px !important; }
+    .h1x .l { display: block; text-wrap: balance; }
+    .h1x .l.g { color: #15803d; }
+    body .hero p.hero-subhead.subx { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 1.35rem; line-height: 1.7; color: #000000; max-width: 820px; margin: 0 auto; text-wrap: balance; }
+    body .hero p.hero-subhead.subx b { font-weight: 700; color: #000000; }
+    .buy-note p.buy-guar .l { display: block; text-wrap: balance; }
+    .buy-note p.buy-meta { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 7px; }
+    .buy-note p.buy-meta i { font-style: normal; }
+    h2, h3, .section-title { text-wrap: balance; }
+    p, li, summary { text-wrap: pretty; }
+    @media (min-width: 900px) { body .hero h1.h1x { width: min(1180px, 96vw); margin-left: 50% !important; transform: translateX(-50%); font-size: min(2.85rem, 3.65vw); } .h1x .l:not(.g) { display: inline; } .h1x .l.g { white-space: nowrap; } }
+    @media (min-width: 601px) and (max-width: 899px) { body .hero h1.h1x { font-size: min(3.4rem, 4.7vw); } }
+    @media (max-width: 600px) {
+      body .hero .hero-eyebrow { font-size: 0.72rem; margin-bottom: 12px; padding: 0 8px; }
+      body .hero h1.h1x { font-size: min(2rem, 7.4vw); line-height: 1.18; margin-bottom: 16px !important; }
+      body .hero p.hero-subhead.subx { font-size: 1.02rem; line-height: 1.6; }
+      .buy-note p.buy-guar .l + .l { margin-top: 6px; }
+      .buy-note p.buy-meta { flex-direction: column; align-items: center; row-gap: 1px; }
+      .buy-note p.buy-meta i { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1246,8 +1270,8 @@
           </div>
         </div>
         <div class="hero-eyebrow">For <span style="white-space: nowrap;">E-Commerce</span> Brand Owners Who Are Stuck At <span style="white-space: nowrap;">$100,000/Month</span></div>
-        <h1 style="text-wrap: balance;">Learn how to scale past <span class="kw-green">every revenue ceiling</span> while maintaining good profit margins.</h1>
-    <p class="hero-subhead">What took you to where you're at now won't take you to the next level, so I'm giving away the exact system I used to scale my <span style="white-space: nowrap;">e-commerce</span> brand to <span style="white-space: nowrap;">$700k/month</span> in 2 years.</p>
+        <h1 class="h1x"><span class="l">Learn How To Scale Past</span> <span class="l">Every Revenue Ceiling</span> <span class="l g">While Maintaining Good Profit Margins</span></h1>
+    <p class="hero-subhead subx">What took you to where you're at now won't take you to the next level, so I'm giving away the exact system I used to scale my <span style="white-space: nowrap;">e-commerce</span> brand to <b style="white-space: nowrap;">$700K/month in 2 years.</b></p>
 
 
 
@@ -1420,7 +1444,7 @@
   </div>
 
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar">Permanent recording access + interactive lesson board included. <span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</p><p class="buy-meta"><span style="white-space: nowrap;">2-hour</span> online masterclass &middot; Attend on Zoom from anywhere &middot; Recording included</p></div>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar"><span class="l">Permanent recording access + interactive lesson board included.</span> <span class="l"><span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</span></p><p class="buy-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p></div>
   </div>
 </div>
 </div>
@@ -1434,7 +1458,7 @@
     <img src="/masterclass/proof-sales-30.webp" width="1206" height="750" alt="Total sales of $703,549 over the last 30 days" loading="lazy" decoding="async" />
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar">Permanent recording access + interactive lesson board included. <span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</p><p class="buy-meta"><span style="white-space: nowrap;">2-hour</span> online masterclass &middot; Attend on Zoom from anywhere &middot; Recording included</p></div>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar"><span class="l">Permanent recording access + interactive lesson board included.</span> <span class="l"><span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</span></p><p class="buy-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p></div>
   </div>
 </div>
 </div>
@@ -1481,7 +1505,7 @@
   </div>
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar">Permanent recording access + interactive lesson board included. <span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</p><p class="buy-meta"><span style="white-space: nowrap;">2-hour</span> online masterclass &middot; Attend on Zoom from anywhere &middot; Recording included</p></div>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar"><span class="l">Permanent recording access + interactive lesson board included.</span> <span class="l"><span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</span></p><p class="buy-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p></div>
   </div>
 </div>
 </div>
@@ -1528,7 +1552,7 @@
   <p class="section-desc">No hype. Just outcomes from students running the same model I'm teaching live.</p>
   <div class="win-cols js-wins"></div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar">Permanent recording access + interactive lesson board included. <span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</p><p class="buy-meta"><span style="white-space: nowrap;">2-hour</span> online masterclass &middot; Attend on Zoom from anywhere &middot; Recording included</p></div>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar"><span class="l">Permanent recording access + interactive lesson board included.</span> <span class="l"><span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</span></p><p class="buy-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p></div>
   </div>
 </div>
 </div>
@@ -1613,7 +1637,7 @@
 
 <template id="optin-template">
   <div class="optin">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar">Permanent recording access + interactive lesson board included. <span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</p><p class="buy-meta"><span style="white-space: nowrap;">2-hour</span> online masterclass &middot; Attend on Zoom from anywhere &middot; Recording included</p></div>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span><div class="buy-note"><p class="buy-guar"><span class="l">Permanent recording access + interactive lesson board included.</span> <span class="l"><span style="white-space: nowrap;">30-day</span> guarantee: apply one principle. If your conversion doesn't measurably improve, you'll get a full refund. You keep everything.</span></p><p class="buy-meta"><span><span style="white-space: nowrap;">2-hour</span> online masterclass</span><i>&middot;</i><span>Attend on Zoom from anywhere</span><i>&middot;</i><span>Recording included</span></p></div>
     <div class="trust-row">
       <span class="trust-badge dark"><img src="/paid/whop-icon.webp" alt="" /><span><span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<span class="half">&#9733;</span></span>4.7-Star Rated on Whop</span></span>
       <div class="demand-row"><span class="demand-pill"><span class="demand-dot"></span>HIGH DEMAND</span><span class="demand-text"><b>1,000+ people</b> have<br>already registered!</span></div>
