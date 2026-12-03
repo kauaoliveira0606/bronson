@@ -1670,9 +1670,9 @@
     { img: 'https://www.ad-ventur.com/15.webp', tag: 'No Prior E-Com Experience', title: 'Tyler: Started From Zero', sub: 'Went on to do $100k in 2 weeks' },
     { img: 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/COotKpt86Tsar2SeLpWc/media/67ee920b8f6c2c4ed1a2d580.png', tag: '$30k in 23 Days', title: '$30,000 revenue', sub: 'In the last 23 days' },
     { img: 'https://www.ad-ventur.com/13.webp', tag: 'Personal Record', title: 'Ryan: $20,000/month', sub: 'Scaled from zero in 90 days' },
-    { img: 'https://www.ad-ventur.com/14.webp', tag: 'Best Day', title: 'Jaden: $8k day', sub: 'Six months into the program' },
+    { img: 'https://www.ad-ventur.com/14.webp', tag: 'Best Day', title: 'Jaden: $8k day', sub: '' },
     { img: 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/COotKpt86Tsar2SeLpWc/media/67ee96518f6c2cb9f8a2da5b.png', tag: 'Supplement Niche', title: '$100k+ months incoming', sub: 'Getting into the big numbers' },
-    { img: '/wins/win-359.webp', tag: '$1,200 Day', title: 'New Member', sub: '11 ROAS on about $100 a day in ad spend' },
+    { img: '/wins/win-359.webp', tag: '$1,200 Day', title: 'New Member', sub: '' },
     { img: 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/COotKpt86Tsar2SeLpWc/media/67ee9318918308897e0d8c9b.png', tag: '8.79x Return On Ad Spend', title: 'Skin care niche', sub: 'TikTok ads crushing it' },
     { img: 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/COotKpt86Tsar2SeLpWc/media/67ee95b6e416f131f1a415da.png', tag: '3.61x Return On Ad Spend', title: 'Organic hair &amp; skin care brand', sub: 'Ripping sales with Meta ads' },
     { img: 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/COotKpt86Tsar2SeLpWc/media/67ee939558590276507f9c6c.png', tag: '3.59x Return On Ad Spend', title: 'New student, under 1 month in', sub: 'Already scaling' },
@@ -1953,7 +1953,7 @@
   var winsEl = document.querySelector('.js-wins');
   var winCards = WINS.map(function (w) {
     return '<div class="win-card">' +
-      '<div class="win-head"><div class="win-tag">' + w.tag + '</div><div class="win-title">' + w.title + '</div><div class="win-sub">' + w.sub + '</div></div>' +
+      '<div class="win-head"><div class="win-tag">' + w.tag + '</div><div class="win-title">' + w.title + '</div>' + (w.sub ? '<div class="win-sub">' + w.sub + '</div>' : '') + '</div>' +
       '<button type="button" class="zoom js-zoom" data-src="' + w.img + '" aria-label="Student win: ' + w.tag + '"><img src="' + w.img + '" alt="Student win: ' + w.tag + '" /></button>' +
       '</div>';
   });
