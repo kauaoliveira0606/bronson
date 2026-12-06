@@ -19,7 +19,7 @@
     if (encJoin && /^https:\/\/(joinevent\.link|[^/]*aevent\.(online|com))\//.test(encJoin)) JOIN_URL = encJoin;
     if (encTime && /^\d{1,2}(:\d{2})?[AP]M EST$/.test(encTime)) MASTERCLASS_TIME_LABEL = encTime;
   } catch (e) {}
-  var EVENT_DETAILS = 'Join the masterclass here: ' + JOIN_URL;
+  var EVENT_DETAILS = 'Your personal Zoom link is in your confirmation email. Open it at start time.';
 
   var ICON = '<svg class="done-step-icon" width="52" height="58" viewBox="0 0 52 58" fill="none" aria-hidden="true">' +
     '<rect x="3" y="8" width="46" height="47" rx="6" stroke="#16a34a" stroke-width="5"/>' +
