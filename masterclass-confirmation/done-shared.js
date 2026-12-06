@@ -11,7 +11,7 @@
   var MASTERCLASS_TIME_LABEL = '7PM EST';
   var MASTERCLASS_MINUTES = 90;
   var EVENT_TITLE = 'Live Masterclass: Subscription Based E-commerce with Bronson';
-  var JOIN_URL = 'https://event.webinarjam.com/8wgzn9/go/live/13q192tyipsxs4';
+  var JOIN_URL = 'https://zoom.us/join';
   // Encore sign-ups (/encore) bring their own AEvent join link and start time label.
   try {
     var encJoin = window.sessionStorage.getItem('mc_join');
@@ -317,7 +317,7 @@
   // A real .ics URL (not a data: link) so iPhone Safari opens its Add to Calendar sheet.
   var icsHref = '/api/masterclass-ics?start=' + encodeURIComponent(start.toISOString()) +
     '&end=' + encodeURIComponent(end.toISOString()) +
-    (JOIN_URL !== 'https://event.webinarjam.com/8wgzn9/go/live/13q192tyipsxs4' ? '&join=' + encodeURIComponent(JOIN_URL) : '');
+    (JOIN_URL !== 'https://zoom.us/join' ? '&join=' + encodeURIComponent(JOIN_URL) : '');
 
   document.querySelectorAll('.js-cal-google').forEach(function (a) { a.href = google; });
   document.querySelectorAll('.js-cal-ics').forEach(function (a) { a.href = icsHref; });

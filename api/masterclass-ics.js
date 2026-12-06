@@ -13,7 +13,7 @@ const MASTERCLASS_DAY = 4;
 const MASTERCLASS_HOUR = 19;
 
 const EVENT_TITLE = 'Live Masterclass: Subscription Based E-commerce with Bronson';
-const JOIN_URL = 'https://event.webinarjam.com/8wgzn9/go/live/13q192tyipsxs4';
+const JOIN_URL = 'https://zoom.us/join';
 const EVENT_DETAILS = 'Join the masterclass here: ' + JOIN_URL;
 const DEFAULT_MINUTES = 90;
 
