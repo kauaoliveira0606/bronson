@@ -1314,6 +1314,7 @@
     .x-story p.x-story-end { margin: 0; font-family: Georgia, serif; font-weight: 700; font-size: 1.2rem; line-height: 1.55; color: #15803d; }
     @media (max-width: 600px) { .x-story { padding: 20px 17px; } .x-story p { font-size: 1.01rem; line-height: 1.65; } .x-story p.x-story-lead { font-size: 1.22rem; } .x-story p.x-story-end { font-size: 1.08rem; } }
   </style>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
 </head>
 <body>
 
@@ -1403,7 +1404,7 @@
     <p class="x-punch">One honest question: how many of the five did you just recognize in your own brand?</p>
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
 </div>
 </div>
@@ -1432,7 +1433,7 @@
     <img src="/masterclass/proof-sales-30.webp" width="1206" height="750" alt="Total sales of $703,549 over the last 30 days" loading="lazy" decoding="async" />
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
 </div>
 </div>
@@ -1500,7 +1501,7 @@
     <p class="x-punch">Run your own numbers above. Then ask the uncomfortable question: how much are you leaving on the table every single month that you leave this unfixed?</p>
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
 </div>
 </div>
@@ -1530,7 +1531,7 @@
   <p class="section-desc">No hype. Just outcomes from students running the same model I'm teaching live.</p>
   <div class="win-cols js-wins"></div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
 </div>
 </div>
@@ -1549,7 +1550,7 @@
     <div class="x-guar"><p><b>Guarantee:</b> If you apply at least one principle, and if your conversions don't measurably improve, you get a full refund and keep everything.</p></div>
   </div>
   <div class="cta-row">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
   </div>
 </div>
 </div>
@@ -1657,14 +1658,22 @@
         <p class="seat-tel-note">&#128274; Event reminders only. No spam, we don&#8217;t sell your info, and you can opt out in 1 click.</p>
       </div>
       <p class="seat-error js-seat-error" role="alert" hidden></p>
-      <button type="submit" class="seat-submit js-seat-submit">Yes! Lock In My Seat!</button>
+      <button type="submit" class="seat-submit js-seat-submit">Continue To Secure Checkout &rarr;</button>
     </form>
+    <div class="js-checkout-step" hidden>
+      <div style="text-align:center;margin-bottom:14px;">
+        <h3 style="margin:0 0 6px;font-size:1.3rem;font-weight:800;color:#0f172a;line-height:1.25;">Last Step: Secure Your Seat</h3>
+        <p style="margin:0;font-size:0.85rem;color:#64748b;font-weight:500;">Your access link is emailed right after payment.</p>
+      </div>
+      <div id="whop-checkout"></div>
+      <p class="seat-error js-checkout-error" role="alert" hidden></p>
+    </div>
   </div>
 </div>
 
 <template id="optin-template">
   <div class="optin">
-    <span class="cta-ring"><a class="cta-btn cta-buy js-buy" href="https://whop.com/ecommba/masterclass-ab-a97f/"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
+    <span class="cta-ring"><a class="cta-btn cta-buy js-buy js-seat-open" href="#seat"><span class="js-submit-label">Grab My Seat For $47</span> <span aria-hidden="true">&rarr;</span></a></span>
     <div class="trust-row">
       <span class="trust-badge dark"><img src="/paid/whop-icon.webp" alt="" /><span><span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<span class="half">&#9733;</span></span>4.7-Star Rated on Whop</span></span>
       <div class="demand-row"><span class="demand-pill"><span class="demand-dot"></span>HIGH DEMAND</span><span class="demand-text"><b>1,000+ people</b> have<br>already registered!</span></div>
@@ -1684,8 +1693,8 @@
 
   // Masterclass schedule: weekly, day of week (0 = Sunday) at HOUR:00 New York time.
   // MASTERCLASS_DATE (New York date) pins the next session to that day until it starts.
-  var MASTERCLASS_DATE = '2026-12-10';
-  var MASTERCLASS_DAY = 4;
+  var MASTERCLASS_DATE = '2026-12-14';
+  var MASTERCLASS_DAY = 1;
   var MASTERCLASS_HOUR = 19;
   var MASTERCLASS_TIME_LABEL = '7:00 PM EST';
   var MASTERCLASS_SHORT_TIME = '7 PM EST';
@@ -1710,8 +1719,8 @@
   ];
 
   /* ---------- Registration ---------- */
-  // Every Save My Seat button opens the form below. It registers through the WebinarJam API
-  // (/api/masterclass-register), with the page's UTMs; n8n bVSWLTEH1cHOsNDH picks it up from there.
+  // Every button opens the form below. It saves the lead (/api/masterclass-register, with the page's UTMs),
+  // then shows the embedded Whop checkout. The Whop purchase webhook (n8n QB3LzXpdwDfbDEbn) registers the buyer in Zoom.
   var template = document.getElementById('optin-template');
   ['form-card-top', 'form-card-bottom'].forEach(function (id) {
     var card = document.getElementById(id);
@@ -1755,16 +1764,6 @@
   });
   document.querySelector('.js-seat-close').addEventListener('click', closeSeatModal);
 
-  // Paid masterclass: every button goes straight to the Whop checkout, carrying the page's UTMs.
-  // (No exit popup: the old popup registered people without payment.)
-  if (location.search) {
-    var incoming = new URLSearchParams(location.search);
-    document.querySelectorAll('.js-buy').forEach(function (link) {
-      var url = new URL(link.href);
-      incoming.forEach(function (v, k) { if (k.indexOf('utm_') === 0) url.searchParams.set(k, v); });
-      link.href = url.toString();
-    });
-  }
   seatModal.addEventListener('click', function (e) { if (e.target === seatModal) closeSeatModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSeatModal(); });
 
@@ -1795,7 +1794,7 @@
     seatSending = true;
     seatError.hidden = true;
     seatSubmit.disabled = true;
-    seatSubmit.textContent = 'Locking In Your Seat...';
+    seatSubmit.textContent = 'One Moment...';
     function reset() {
       seatSending = false;
       seatSubmit.disabled = false;
@@ -1818,12 +1817,45 @@
         window.sessionStorage.setItem('mc_when', formatSession(session));
         window.sessionStorage.setItem('mc_at', session.toISOString());
       } catch (err) {}
-      window.location.href = '/masterclass-confirmation?done=1';
+      showCheckout(fname, email, data.phone || '', lead);
     }).catch(function () {
       reset();
-      showSeatError('Something went wrong saving your seat. Please try again.');
+      showSeatError('Something went wrong. Please try again.');
     });
   });
+
+  // Step 2: the embedded Whop checkout for the $47 masterclass, with the details they just gave.
+  var WHOP_PLAN = 'plan_ThI3MgeZdGM1U';
+  var DONE_URL = window.location.origin + '/masterclass-confirmation?done=1';
+  function showCheckout(fname, email, phoneE164, lead) {
+    seatForm.hidden = true;
+    seatModal.querySelector('.seat-dialog > div').hidden = true;
+    var step = seatModal.querySelector('.js-checkout-step');
+    var errBox = seatModal.querySelector('.js-checkout-error');
+    step.hidden = false;
+    function fail() {
+      errBox.textContent = 'The checkout could not load. Please refresh the page and try again.';
+      errBox.hidden = false;
+    }
+    try {
+      var attribution = {};
+      var map = { utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_term: 'utmTerm', utm_content: 'utmContent' };
+      Object.keys(map).forEach(function (k) { if (lead[k]) attribution[map[k]] = lead[k]; });
+      var checkout = window.WhopElements().checkout.create({
+        plan: WHOP_PLAN,
+        returnUrl: DONE_URL,
+        attribution: attribution,
+        metadata: { source: 'masterclass-page', first_name: fname, phone: phoneE164, page: lead.page || '' },
+        onComplete: function () { window.location.href = DONE_URL; }
+      });
+      var props = { buyerEmail: email };
+      if (phoneE164) props.defaultValues = { phone: phoneE164 };
+      checkout.create('checkout', props).mount('#whop-checkout');
+    } catch (err) {
+      console.error('Whop checkout failed to mount', err);
+      fail();
+    }
+  }
 
   /* ---------- Schedule + countdown ---------- */
   function nyParts(date) {

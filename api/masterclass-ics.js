@@ -13,8 +13,8 @@ const MASTERCLASS_DAY = 4;
 const MASTERCLASS_HOUR = 19;
 
 const EVENT_TITLE = 'Live Masterclass: Subscription Based E-commerce with Bronson';
-const JOIN_URL = 'https://event.webinarjam.com/8wgzn9/go/live/13q192tyipsxs4';
-const EVENT_DETAILS = 'Join the masterclass here: ' + JOIN_URL;
+const JOIN_URL = 'https://zoom.us/join';
+const EVENT_DETAILS = 'Your personal Zoom link is in your confirmation email. Open it at start time.';
 const DEFAULT_MINUTES = 90;
 
 function nyParts(date) {
@@ -78,7 +78,7 @@ export default function handler(req, res) {
     'BEGIN:VEVENT',
     'UID:masterclass-' + stamp(start) + '@ad-ventur.com', 'DTSTAMP:' + stamp(new Date()),
     'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
-    'SUMMARY:' + EVENT_TITLE, 'DESCRIPTION:' + (join === JOIN_URL ? EVENT_DETAILS : 'Join the masterclass here: ' + join), 'LOCATION:' + join, 'URL:' + join,
+    'SUMMARY:' + EVENT_TITLE, 'DESCRIPTION:' + EVENT_DETAILS, 'LOCATION:' + join, 'URL:' + join,
     'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + EVENT_TITLE, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
