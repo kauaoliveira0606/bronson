@@ -1828,8 +1828,8 @@
   var WHOP_PLAN = 'plan_ThI3MgeZdGM1U';
   var DONE_URL = window.location.origin + '/masterclass-confirmation?done=1';
   function showCheckout(fname, email, phoneE164, lead) {
-    seatForm.hidden = true;
-    seatModal.querySelector('.seat-dialog > div').hidden = true;
+    seatForm.style.display = 'none';
+    seatModal.querySelector('.seat-dialog > div').style.display = 'none';
     var step = seatModal.querySelector('.js-checkout-step');
     var errBox = seatModal.querySelector('.js-checkout-error');
     step.hidden = false;
