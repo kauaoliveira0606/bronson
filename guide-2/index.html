@@ -22,14 +22,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>The Opportunity Guide</title>
-  <meta name="description" content="Your complete guide to the Ecom MBA mentorship by Bronson. One product, a real 1-on-1 build, and what your first 90 days actually look like. Read it before your call." />
+  <title>The Scale Guide</title>
+  <meta name="description" content="Private guide for your call with Ecom MBA. The revenue ceiling map, the subscription leaks, the five stalls and the 7-Figure Scaling Accelerator." />
   <link rel="icon" href="/ecom-mark-180.png" type="image/png" />
   <link rel="apple-touch-icon" href="/ecom-mark-180.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="The Opportunity Guide" />
-  <meta property="og:description" content="Read this before your call. What Bronson sells, how the one-product framework works, and what your first 90 days look like inside Ecom MBA." />
+  <meta property="og:title" content="The Scale Guide" />
+  <meta property="og:description" content="Private guide for your call with Ecom MBA. The revenue ceiling map, the subscription leaks, the five stalls and the 7-Figure Scaling Accelerator." />
   <meta property="og:image" content="https://www.ad-ventur.com/ecom-logo-og.png" />
 
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -628,6 +628,11 @@
 
     :root { --contentfont: 'Montserrat' !important; }
     *:not(.fa):not(.fas):not(.far):not(.fal):not(.fab):not([class*="fa-"]) { font-family: 'Montserrat', sans-serif !important; }
+    .rhythm-list .what span.ln { display: block; margin-top: 6px; }
+    .stack-card p + p { margin-top: 8px; }
+    .roadmap-note p + p, .data-note p + p { margin-top: 8px; }
+    .welcome-card + * { margin-top: 0; }
+    @media (max-width: 560px) { .rhythm-list li { flex-direction: column; gap: 10px; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 <script type="text/javascript">
@@ -667,682 +672,110 @@
     <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
       <a href="#story">The Story</a>
-      <a href="#model">The Model</a>
-      <a href="#program">The Method</a>
+      <a href="#ladder">The Ladder</a>
+      <a href="#subscription">MRR Leaks</a>
+      <a href="#stalls">Five Stalls</a>
       <a href="#whats-included">What You Get</a>
-      <a href="#different">Why Us</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#faq-videos">FAQ Videos</a>
-      <a href="#interviews">Interviews</a>
-      <a href="#students">Results</a>
+      <a href="#students">Proof</a>
       <a href="#faq">FAQ</a>
+      <a href="#summary">Summary</a>
       <a href="#next" class="nav-cta">Prep For Your Call</a>
     </div>
   </div>
 </nav>
 
-<!-- ============ WELCOME LETTER ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span>Private guide</div>
+      <h1>The <span class="accent">Scale Guide</span></h1>
+      <p class="hero-sub">Private guide. Prepared for your call with <strong>Ecom MBA</strong>.</p>
+      <div class="hero-actions">
+        <a href="#welcome" class="btn btn-primary">Read the Guide &darr;</a>
+        <a href="#students" class="btn btn-ghost">See the Proof</a>
+      </div>
+    </div>
+    <div class="chart-card reveal">
+      <svg viewBox="0 0 486 270" xmlns="http://www.w3.org/2000/svg" aria-label="The revenue ladder: $10K, $50K, $100K, $250K and $500K a month">
+        <line x1="20" y1="250" x2="466" y2="250" stroke="rgba(15,23,42,0.22)"/><g class="candle" style="transform-origin:62px 250px;animation-delay:0.00s"><rect x="34" y="216" width="56" height="34" rx="6" fill="#22c55e"/></g><text x="62" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">$10K</text><g class="candle" style="transform-origin:150px 250px;animation-delay:0.08s"><rect x="122" y="178" width="56" height="72" rx="6" fill="#22c55e"/></g><text x="150" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">$50K</text><g class="candle" style="transform-origin:238px 250px;animation-delay:0.16s"><rect x="210" y="134" width="56" height="116" rx="6" fill="#22c55e"/></g><text x="238" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">$100K</text><g class="candle" style="transform-origin:326px 250px;animation-delay:0.24s"><rect x="298" y="86" width="56" height="164" rx="6" fill="#22c55e"/></g><text x="326" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">$250K</text><g class="candle" style="transform-origin:414px 250px;animation-delay:0.32s"><rect x="386" y="34" width="56" height="216" rx="6" fill="#22c55e"/></g><text x="414" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">$500K</text>
+      </svg>
+      <div class="chart-note">Every level of your brand breaks something different.</div>
+    </div>
+  </div>
+</header>
+
 <section class="welcome" id="welcome">
   <div class="wrap">
     <div class="welcome-card reveal">
       <span class="eyebrow">Start Here</span>
       <h2>Congratulations on booking your call.</h2>
-      <p>Let me be clear about my responsibility from here. Between now and your call, my job is to help you do your due diligence: to give you as much information as possible so you can decide whether working with us is a good fit for you or not.</p>
-      <p>Everything on this page is built for that. My story, and how I actually run my brand. How the business model works, monthly recurring revenue, explained from the ground up. The exact product framework and the 90 day roadmap we put you through. The worst-case scenario in plain terms, and the process we use to turn someone with no store into a brand owner doing real numbers. And the questions people ask us most at this stage, before their call, answered in writing.</p>
-      <p>You will also find the proof: <strong>real revenue from my brand and from student stores</strong>, straight from Shopify and the ad accounts, so you know this is a real business and not someone who just sells courses. Alongside that, interviews and testimonials from students who ran the same framework.</p>
-      <p>On top of this page, you will get a handful of emails from us over the next few days. Not one email, a handful. They all exist to give you more information so you are well informed on everything there is to know. We want you confident in your decision either way, whether you are in or out.</p>
-      <p>Scroll down and go through all of it. If anything is still open, bring it to your call and we will answer it there. I look forward to helping you.</p>
+<p>Let me be clear about my responsibility from here.</p><p>Between now and your call, my job is to help you do your due diligence.</p><p>I want to give you as much information as possible so you can decide whether working with us is a good fit for you or not.</p><p>Everything on this page is built for that.</p><p>My story, and how I actually run my brand today.</p><p>The revenue ceiling map, and why every level of your brand breaks something different.</p><p>The three leaks that quietly cap a subscription layer, and the five stalls that stop almost every brand on the way up.</p><p>The exact mentorship stack, the three weekly calls, and the promise behind it.</p><p>And the questions owners like you ask us most at this stage, answered in writing.</p><p>You will also find the proof.</p><p>Real revenue from my brand and from member brands, straight from Shopify and the ad accounts.</p><p>So you know this is a real business run by a real operator, and not someone who just sells courses.</p><p>On top of this page, you will get a handful of emails from us over the next few days.</p><p>Not one email. A handful.</p><p>They all exist to give you more information so you are well informed on everything there is to know.</p><p>We want you confident in your decision either way. Whether you are in or out.</p><p>Scroll down and go through all of it.</p><p>If anything is still open, bring it to your call and we will answer it there.</p><p>I look forward to helping you.</p>
       <div class="welcome-sign">Bronson</div>
       <div class="welcome-sign-role">Founder, Ecom MBA</div>
     </div>
   </div>
 </section>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
-  <div class="wrap hero-inner">
-    <div>
-      <div class="hero-badge"><span class="dot"></span>You booked a call. Start here.</div>
-      <h1>Finally Build an Ecommerce Brand That's <span class="accent">Actually Yours</span></h1>
-      <p class="hero-sub">This is your complete guide to the <strong>Ecom MBA</strong> mentorship by <strong>Bronson</strong>, who documents his brand publicly. Read it before your call so we can skip the basics and spend the time on your situation.</p>
-      <div class="hero-actions">
-        <a href="#story" class="btn btn-primary">Read the Guide &darr;</a>
-        <a href="#students" class="btn btn-ghost">See the Revenue Proof</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><div class="num"><em>$2.5M</em></div><div class="lbl">Bronson's year one, one product</div></div>
-        <div class="hstat"><div class="num"><em>1</em></div><div class="lbl">Product, picked on data, zero testing</div></div>
-        <div class="hstat"><div class="num"><em>$1K</em></div><div class="lbl">Revenue day target in 90 days</div></div>
-      </div>
-    </div>
-    <div class="chart-card reveal">
-      <div class="chip-row">
-        <span class="chip liq"><span class="sw"></span>Ad Spend</span>
-        <span class="chip flow"><span class="sw"></span>Revenue</span>
-      </div>
-      <svg viewBox="0 0 486 292" xmlns="http://www.w3.org/2000/svg" aria-label="14 day launch chart: daily revenue and ad spend ramping toward a $1K day">
-        <!-- gridlines -->
-        <line x1="44" y1="31.5" x2="470" y2="31.5" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
-        <line x1="44" y1="78" x2="470" y2="78" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
-        <line x1="44" y1="124.5" x2="470" y2="124.5" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
-        <line x1="44" y1="171" x2="470" y2="171" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
-        <line x1="44" y1="217.5" x2="470" y2="217.5" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
-        <line x1="44" y1="264" x2="470" y2="264" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
-        <!-- $1K/DAY target -->
-        <line x1="44" y1="42.6" x2="470" y2="42.6" stroke="#15803d" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
-        <text x="46" y="38" fill="#15803d" font-family="Montserrat, sans-serif" font-size="8" font-weight="700">$1K/DAY</text>
-        <!-- y labels -->
-        <g fill="rgba(15,23,42,0.55)" font-family="Montserrat, sans-serif" font-size="8.5" text-anchor="end">
-          <text x="39" y="267">$0</text>
-          <text x="39" y="220.5">$210</text>
-          <text x="39" y="174">$420</text>
-          <text x="39" y="127.5">$630</text>
-          <text x="39" y="81">$840</text>
-          <text x="39" y="34.5">$1050</text>
-        </g>
-        <!-- bars: red = ad spend, blue = revenue -->
-        <g class="candle" style="transform-origin:59.2px 264px;animation-delay:0.04s"><rect x="49.7" y="245.2" width="8" height="18.8" rx="3" fill="#ef4444"/><rect x="60.7" y="237.4" width="8" height="26.6" rx="3" fill="#22c55e"/><line x1="64.7" y1="232.4" x2="64.7" y2="242.4" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:89.6px 264px;animation-delay:0.08s"><rect x="80.1" y="248.5" width="8" height="15.5" rx="3" fill="#ef4444"/><rect x="91.1" y="241.9" width="8" height="22.1" rx="3" fill="#22c55e"/><line x1="95.1" y1="236.9" x2="95.1" y2="246.9" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:120.1px 264px;animation-delay:0.12s"><rect x="110.6" y="238.5" width="8" height="25.5" rx="3" fill="#ef4444"/><rect x="121.6" y="225.3" width="8" height="38.7" rx="3" fill="#22c55e"/><line x1="125.6" y1="220.3" x2="125.6" y2="230.3" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:150.5px 264px;animation-delay:0.16s"><rect x="141" y="236.3" width="8" height="27.7" rx="3" fill="#ef4444"/><rect x="152" y="227.5" width="8" height="36.5" rx="3" fill="#22c55e"/><line x1="156" y1="222.5" x2="156" y2="232.5" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:180.9px 264px;animation-delay:0.2s"><rect x="171.4" y="226.3" width="8" height="37.7" rx="3" fill="#ef4444"/><rect x="182.4" y="208.6" width="8" height="55.4" rx="3" fill="#22c55e"/><line x1="186.4" y1="203.6" x2="186.4" y2="213.6" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:211.4px 264px;animation-delay:0.24s"><rect x="201.9" y="221.9" width="8" height="42.1" rx="3" fill="#ef4444"/><rect x="212.9" y="193.1" width="8" height="70.9" rx="3" fill="#22c55e"/><line x1="216.9" y1="188.1" x2="216.9" y2="198.1" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:241.8px 264px;animation-delay:0.28s"><rect x="232.3" y="218.6" width="8" height="45.4" rx="3" fill="#ef4444"/><rect x="243.3" y="197.6" width="8" height="66.4" rx="3" fill="#22c55e"/><line x1="247.3" y1="192.6" x2="247.3" y2="202.6" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:272.2px 264px;animation-delay:0.32s"><rect x="262.7" y="214.2" width="8" height="49.8" rx="3" fill="#ef4444"/><rect x="273.7" y="179.9" width="8" height="84.1" rx="3" fill="#22c55e"/><line x1="277.7" y1="174.9" x2="277.7" y2="184.9" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:302.6px 264px;animation-delay:0.36s"><rect x="293.1" y="208.6" width="8" height="55.4" rx="3" fill="#ef4444"/><rect x="304.1" y="162.2" width="8" height="101.8" rx="3" fill="#22c55e"/><line x1="308.1" y1="157.2" x2="308.1" y2="167.2" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:333.1px 264px;animation-delay:0.4s"><rect x="323.6" y="197.6" width="8" height="66.4" rx="3" fill="#ef4444"/><rect x="334.6" y="168.8" width="8" height="95.2" rx="3" fill="#22c55e"/><line x1="338.6" y1="163.8" x2="338.6" y2="173.8" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:363.5px 264px;animation-delay:0.44s"><rect x="354" y="190.9" width="8" height="73.1" rx="3" fill="#ef4444"/><rect x="365" y="134.5" width="8" height="129.5" rx="3" fill="#22c55e"/><line x1="369" y1="129.5" x2="369" y2="139.5" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:393.9px 264px;animation-delay:0.48s"><rect x="384.4" y="184.3" width="8" height="79.7" rx="3" fill="#ef4444"/><rect x="395.4" y="111.2" width="8" height="152.8" rx="3" fill="#22c55e"/><line x1="399.4" y1="106.2" x2="399.4" y2="116.2" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:424.4px 264px;animation-delay:0.52s"><rect x="414.9" y="178.7" width="8" height="85.3" rx="3" fill="#ef4444"/><rect x="425.9" y="117.9" width="8" height="146.1" rx="3" fill="#22c55e"/><line x1="429.9" y1="112.9" x2="429.9" y2="122.9" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <g class="candle" style="transform-origin:454.8px 264px;animation-delay:0.56s"><rect x="445.3" y="168.8" width="8" height="95.2" rx="3" fill="#ef4444"/><rect x="456.3" y="48.1" width="8" height="215.9" rx="3" fill="#22c55e"/><line x1="460.3" y1="43.1" x2="460.3" y2="53.1" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/></g>
-        <!-- trend curves -->
-        <polyline class="draw-line" points="59.2,242.9 89.6,246.1 120.1,234.1 150.5,235.7 180.9,222.1 211.4,211 241.8,214.2 272.2,201.4 302.6,188.7 333.1,193.4 363.5,168.7 393.9,152 424.4,156.8 454.8,106.6 472,92" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-        <polyline class="draw-line" points="59.2,231.4 89.6,235.9 120.1,219.3 150.5,221.5 180.9,202.6 211.4,187.1 241.8,191.6 272.2,173.9 302.6,156.2 333.1,162.8 363.5,128.5 393.9,105.2 424.4,111.9 454.8,42.1 472,24" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-        <!-- x labels -->
-        <g fill="rgba(15,23,42,0.55)" font-family="Montserrat, sans-serif" font-size="8.5" text-anchor="middle">
-          <text x="59.2" y="279">D1</text>
-          <text x="120.1" y="279">D3</text>
-          <text x="180.9" y="279">D5</text>
-          <text x="241.8" y="279">D7</text>
-          <text x="302.6" y="279">D9</text>
-          <text x="363.5" y="279">D11</text>
-          <text x="424.4" y="279">D13</text>
-          <text x="454.8" y="279">D14</text>
-        </g>
-      </svg>
-      <div class="chart-note">From product pick to a live store in 14 days, then scale the winner toward a $1K day.</div>
-    </div>
-  </div>
-</header>
-
-<!-- ============ STORY ============ -->
 <section id="story">
   <div class="wrap two-col">
     <div class="story-copy">
       <span class="eyebrow reveal">Welcome From Bronson</span>
       <h2 class="reveal">The Story Behind <span class="accent">Ecom MBA</span></h2>
-      <p class="lead reveal d1">I did not start with an online business. I started on a construction site, trading my body for a paycheck. This is the short version of how I got from there to a repeatable framework for building a brand, and why I built Ecom MBA around it.</p>
-      <div class="story-points">
-        <div class="spoint reveal d1"><div class="ico">1</div><div><h4>Working construction in college</h4><p>Physical labor, long days, and a paycheck that stopped the second I stopped. No e-commerce experience. No marketing skills. Nothing I did all day translated to the online space.</p><p>If you work with your hands or a 9-to-5 right now, that is exactly where I was.</p></div></div>
-        <div class="spoint reveal d2"><div class="ico">2</div><div><h4>Learned ads on other people's stores</h4><p>Senior year I started running ads for ecommerce brands and scaled several of them to real numbers. The clients made money. I proved the model worked before I put a dollar of my own on the line.</p></div></div>
-        <div class="spoint reveal d3"><div class="ico">3</div><div><h4>Backed myself and built my own brand</h4><p>Once I knew the machine worked, I stopped running it for other people. I cancelled my internships and went all in on building a brand I actually owned.</p></div></div>
-        <div class="spoint reveal d4"><div class="ico">4</div><div><h4>The testing trap</h4><p>At first I did it the way everyone teaches: test product after product, find a winner, watch it die in three weeks, repeat. The knowledge was there. The process was not. I was a product researcher, not a business owner.</p></div></div>
-        <div class="spoint reveal"><div class="ico">5</div><div><h4>The shift: one proven product</h4><p>Everything changed when I stopped testing. I picked one product on numbers, data and facts, proven demand and a proven category. I put my logo and packaging on it from day one and went all in on scaling that one brand.</p></div></div>
-        <div class="spoint reveal"><div class="ico">6</div><div><h4>Treating it like a brand, not a store</h4><p>$9k month one. $40k month two. $2.5M in year one on the same single product, all documented publicly on social media. Not rented from a supplier. An actual asset I could sell.</p></div></div>
-        <div class="spoint reveal"><div class="ico">7</div><div><h4>Building the mentorship</h4><p>I built Ecom MBA to hand serious people that same framework, the same supplier and tool access, and the 1-on-1 accountability I wish I had, so they skip the years of trial and error I went through.</p></div></div>
-      </div>
+      <p class="lead reveal">I did not start with an online business.</p>
+      <p class="lead reveal">I started on a construction site, trading my body for a paycheck.</p>
+      <p class="lead reveal">This is the short version of how I got from there to running a brand doing $700,000 a month, and why I built Ecom MBA around it.</p>
+      <div class="story-points"><div class="spoint reveal"><div class="ico">1</div><div><h4>Working construction in college</h4><p>Physical labor, long days, and a paycheck that stopped the second I stopped.</p></div></div><div class="spoint reveal"><div class="ico">2</div><div><h4>Learned ads on other people's stores</h4><p>Senior year I started running ads for ecommerce brands and scaled several of them to real numbers.</p><p>The agency got to $10,000 to $15,000 a month.</p><p>The clients made money. I proved the machine worked before I put a dollar of my own on the line.</p></div></div><div class="spoint reveal"><div class="ico">3</div><div><h4>Backed myself and built my own brand</h4><p>Once I knew the machine worked, I stopped running it for other people.</p><p>I cancelled my internships and went all in on building a brand I actually owned.</p></div></div><div class="spoint reveal"><div class="ico">4</div><div><h4>Documented from day one</h4><p>From before I even found my first product, I documented the entire journey publicly.</p><p>Every win. Every flat month. Every mistake.</p></div></div><div class="spoint reveal"><div class="ico">5</div><div><h4>The $5M year, and the $250K mistake</h4><p>I scaled that one brand past $5,000,000 a year.</p><p>But I also sat at $250,000 a month for months with nothing on fire, because I was solving the wrong problem.</p><p>I will show you that mistake on this page, because it is the exact mistake most owners are making right now without knowing it.</p></div></div><div class="spoint reveal"><div class="ico">6</div><div><h4>Building the mentorship</h4><p>I built Ecom MBA to hand serious brand owners the same operator eyes I wish I had at every level.</p><p>So they skip the months I lost working it out alone.</p></div></div></div>
     </div>
     <div class="story-side">
-      <div class="quote-card reveal d2">
-        <!-- TODO: add /bronson-story.jpg (16:9) then uncomment
-        <img class="note-photo" src="/bronson-story.jpg" alt="Bronson" /> -->
+      <div class="quote-card reveal">
         <div class="note-body">
           <span class="note-label">A note from Bronson</span>
-          <div class="note-text"><strong>You booked a call.</strong> Before you get on the phone with my team, I want you to have the full picture: what I sell, how the one-product framework works, and what your first 90 days inside Ecom MBA actually look like. Read this first so the call is about you, not the basics.</div>
-          <div class="who">
-            <div class="who-name">Bronson</div>
-            <div class="who-role">Founder, Ecom MBA</div>
-          </div>
+          <div class="note-text"><strong>You booked a call.</strong> Before you get on the phone with my team, I want you to have the full picture: where brands actually stall, how the subscription layer fits, and what working together actually looks like.<br><br>Read this first so the call is about your brand, not the basics.</div>
+          <div class="who"><div class="who-name">Bronson</div><div class="who-role">Founder, Ecom MBA</div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ THE BUSINESS MODEL (MRR) ============ -->
-<section class="alt" id="model">
+<section class="alt" id="ladder">
   <div class="wrap">
-    <span class="eyebrow reveal">The Business Model</span>
-    <h2 class="reveal">How <span class="accent">Subscription-Based E-Commerce</span> Actually Works</h2>
-    <p class="lead reveal d1">Everything else in this guide sits on one idea: MRR. Get this section and the rest of the page makes sense.</p>
-
-    <div class="data-note reveal">
-      <strong>MRR stands for monthly recurring revenue.</strong> In plain English: instead of selling a product one time to one person, you sell it to them on a subscription. Same product, completely different business.
-    </div>
-
-    <div class="model-copy">
-      <p class="reveal">You sell a consumable, something that runs out and gets bought again. Supplements, skin care, coffee, protein, pet products. Anything a person uses up on a cycle.</p>
-      <p class="reveal">On your store the customer picks subscribe and save. Every 30 days the next order ships and their card is charged automatically.</p>
-      <p class="reveal">You paid to win that customer once. Month two, month six and month twelve cost you nothing extra. Some customers stay for years.</p>
-      <p class="reveal"><strong>In a normal store you are selling a product. Here you are selling the monthly habit.</strong></p>
-    </div>
-
-    <div class="split-cards">
-      <div class="fail-card reveal d1">
-        <h3><span class="tag">The One-Time Store</span></h3>
-        <ul>
-          <li>Find a product, run ads, someone buys once</li>
-          <li>You clear $5 to $20 on the order and the customer is gone</li>
-          <li>You wake up tomorrow needing a full day of brand new customers</li>
-          <li>The treadmill speeds up as you scale, which is why so many stores do well for 60 to 90 days and then die</li>
-          <li>Revenue resets to zero on the first of every month</li>
-        </ul>
-      </div>
-      <div class="win-card reveal d2">
-        <h3><span class="tag">The Subscription Brand</span></h3>
-        <ul>
-          <li>Sell a consumable people already rebuy every month</li>
-          <li>The customer subscribes once and is billed every 30 days</li>
-          <li>You pay to acquire them one time, then every rebill is revenue you did not buy</li>
-          <li>Each month starts with last month's subscribers already on the books</li>
-          <li>Same work every month, more revenue every month</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="yes-banner reveal">
-      <div class="big-check">$</div>
-      <div>
-        <h3>Where Bronson's $550K month came from</h3>
-        <p>Last month Bronson's brand did over $550,000. <strong>More than half of it came from customers he did not spend a dollar to acquire that month.</strong> They subscribed two, three, six months ago and were billed again. That money arrived before a single new ad went live.</p>
-      </div>
-    </div>
-
-    <h3 class="sub-h reveal">The four advantages of MRR</h3>
-    <div class="pillars" style="margin-top:20px;">
-      <div class="pillar-card reveal d1">
-        <div class="pillar-num">01</div>
-        <h3>Revenue that shows up on its own</h3>
-        <p>Almost every other online business resets each month. Stop posting, stop launching, stop advertising, and the money stops. Subscribers keep paying for a sale you won months ago.</p>
-      </div>
-      <div class="pillar-card reveal d2">
-        <div class="pillar-num">02</div>
-        <h3>You can outbid everyone</h3>
-        <p>Ad platforms are an auction. A one-time store that makes $20 on a sale can only pay $20 for a customer. A subscriber is worth $300 to $400 over time, so you can pay $80 to $100 to win them and still profit.</p>
-      </div>
-      <div class="pillar-card reveal d3">
-        <div class="pillar-num">03</div>
-        <h3>Growth compounds</h3>
-        <p>Add the same number of customers every month and revenue still climbs, because last month's subscribers bill again on top of the new ones. The line bends up instead of going flat.</p>
-      </div>
-      <div class="pillar-card reveal d4">
-        <div class="pillar-num">04</div>
-        <h3>A floor a buyer will pay for</h3>
-        <p>A one-time store has no predictable next month, so it sells for scraps. Subscriptions give a buyer revenue they can count on. That is why these brands can sell for three to five times their yearly profit.</p>
-      </div>
-    </div>
-
-    <h3 class="sub-h reveal">The math, one month at a time</h3>
-    <div class="model-copy">
-      <p class="reveal">Say you sell a $50 product on subscription and add 10 new subscribers a day. That is a small brand.</p>
-    </div>
-    <div class="mrr-legend reveal">
-      <span class="chip"><span class="sw" style="background:#16a34a;"></span>Returning subscribers</span>
-      <span class="chip"><span class="sw" style="background:#86efac;"></span>New this month</span>
-    </div>
-    <div class="mrr-chart reveal">
-      <div class="mrr-row"><span class="m">Month 1</span><div class="mrr-bar"><i class="new" style="width:16.67%"></i></div><span class="amt">$15,000</span></div>
-      <div class="mrr-row"><span class="m">Month 2</span><div class="mrr-bar"><i class="ret" style="width:16.67%"></i><i class="new" style="width:16.67%"></i></div><span class="amt">$30,000</span></div>
-      <div class="mrr-row"><span class="m">Month 3</span><div class="mrr-bar"><i class="ret" style="width:33.33%"></i><i class="new" style="width:16.67%"></i></div><span class="amt">$45,000</span></div>
-      <div class="mrr-row"><span class="m">Month 6</span><div class="mrr-bar"><i class="ret" style="width:83.33%"></i><i class="new" style="width:16.67%"></i></div><span class="amt">$90,000</span></div>
-    </div>
-    <div class="model-copy">
-      <p class="reveal">Look at the light bar. It never grows. The effort is the same 10 subscribers a day in month six as it was in month one.</p>
-      <p class="reveal">Everything else is customers you already won, billing again. Bronson's brand adds 200 to 250 new subscribers a day. It is the same machine, fed harder.</p>
-    </div>
-    <div class="data-note reveal">
-      <strong>This simple version assumes everyone stays, and they do not.</strong> Some people cancel after month two, three or six. The model still stacks at a 30 to 40 percent churn rate, which is why it works. The numbers above are an illustration of the mechanics, not a projection of what you will earn.
-    </div>
-
-    <h3 class="sub-h reveal">The one number that decides everything: churn</h3>
-    <div class="model-copy">
-      <p class="reveal">Churn is the share of subscribers who cancel each month. Everybody obsesses over getting new customers. Almost nobody talks about keeping them.</p>
-      <p class="reveal">Churn decides what a customer is worth to you. What a customer is worth decides how much you can pay for the next one, and that decides how fast you scale.</p>
-    </div>
-    <ul class="rhythm-list" style="margin-top:22px;">
-      <li class="reveal d1"><span class="time">Lever 1</span><div class="what"><strong>Make sure they actually use it</strong><span>Most people who cancel did not decide the product failed. They forgot to take it. A welcome flow by email and text reminds them to use it and checks in on their progress.</span></div></li>
-      <li class="reveal d2"><span class="time">Lever 2</span><div class="what"><strong>Set the timeline up front</strong><span>If results take 90 days, say so before they buy. A customer who expects a 90 day journey does not quit in week three.</span></div></li>
-      <li class="reveal d3"><span class="time">Lever 3</span><div class="what"><strong>Make pausing easier than cancelling</strong><span>Someone on vacation or stocked up from a bundle does not need to leave. A pause keeps the subscription alive. A cancel ends it.</span></div></li>
-    </ul>
-    <div class="roadmap-note reveal">
-      <strong>This is the unglamorous work that makes the big numbers possible.</strong> Keeping current customers happy adds roughly $100,000 a month to Bronson's brand on its own.
-    </div>
-
-    <h3 class="sub-h reveal">How the whole business fits together</h3>
-    <ol class="play-list reveal" style="margin-top:20px;">
-      <li><div><strong>A consumable product with proven demand</strong><span>Something people already buy every month, picked on revenue and sales data instead of a hunch.</span></div></li>
-      <li><div><strong>Your brand and your own angle on it</strong><span>Your logo and packaging from day one, plus a fresh way to sell it: a different ingredient, a different customer, a different benefit.</span></div></li>
-      <li><div><strong>A store built with AI</strong><span>A proven page rebuilt around your product and offer in minutes instead of weeks.</span></div></li>
-      <li><div><strong>Subscribe and save as the main offer</strong><span>A real discount for subscribing, built into the buy box. The aim is half or more of your buyers on a subscription.</span></div></li>
-      <li><div><strong>Ads that feed it new subscribers</strong><span>A simple, broad campaign at a controlled daily budget. Make more of what works and cut what does not.</span></div></li>
-      <li><div><strong>Retention that keeps them</strong><span>The email and text flows that turn a first order into a customer who stays for months.</span></div></li>
-      <li><div><strong>Scale, then sell</strong><span>White label to private label to exit. The subscriber base is what gives a buyer something predictable to pay for.</span></div></li>
-    </ol>
-
-    <h3 class="sub-h reveal">What AI handles for you</h3>
-    <div class="model-copy">
-      <p class="reveal">A few years ago a brand at this level took a team of twenty. Bronson runs his as one operator, because AI does most of the day to day work.</p>
-    </div>
-    <div class="summary-grid" style="margin-top:22px;">
-      <div class="sum-card reveal d1"><span class="k">Finding the product</span>Crunching the sales data that used to take weeks of digging, so the pick is made on <strong>facts instead of guesswork</strong>.</div>
-      <div class="sum-card reveal d1"><span class="k">Building the store</span>You describe the brand, the offer and the page you want to model. Bronson's first store took three weeks. His latest version took <strong>minutes</strong>.</div>
-      <div class="sum-card reveal d2"><span class="k">Making the ads</span>Image and video creatives, with <strong>twenty hooks and scripts</strong> spun up in the time it used to take to write one.</div>
-      <div class="sum-card reveal d2"><span class="k">Retention</span>The email and text flows that keep subscribers billing, <strong>written and designed by AI</strong>.</div>
-      <div class="sum-card reveal d3"><span class="k">Reading the numbers</span>Ad, store and subscriber data go in. <strong>What is working and what is not</strong> comes out.</div>
-      <div class="sum-card reveal d3"><span class="k">What is left for you</span>About 85 percent of the daily workload is handled. Your job is <strong>the judgment calls</strong>.</div>
-    </div>
-
-    <h3 class="sub-h reveal">Resource videos: go deeper on the model</h3>
-    <div class="model-copy">
-      <p class="reveal">Two videos where Bronson walks through all of this on camera with his own numbers. Watch both before your call.</p>
-    </div>
-    <div class="resource-grid">
-      <div class="interview-card">
-        <div class="video-embed video-facade" data-video="SafIc0fnn88" role="button" tabindex="0" aria-label="Play video: inside a $550K month">
-          <img class="thumb" src="https://i.ytimg.com/vi/SafIc0fnn88/hqdefault.jpg" alt="Inside a $550K month" loading="lazy" />
-          <div class="play-btn"></div>
-        </div>
-        <div class="interview-info">
-          <span class="resource-num">Resource video 1 of 2</span>
-          <h3>Inside a <span class="accent">$550K month</span></h3>
-          <p>Bronson opens up the numbers: where the revenue came from, the split between new and returning customers, the five jobs AI does inside the brand, and the churn number that decides everything.</p>
-        </div>
-      </div>
-      <div class="interview-card">
-        <div class="video-embed video-facade" data-video="_aB84Ck4yhI" role="button" tabindex="0" aria-label="Play video: why MRR beats every other model">
-          <img class="thumb" src="https://i.ytimg.com/vi/_aB84Ck4yhI/hqdefault.jpg" alt="Why MRR beats every other model" loading="lazy" />
-          <div class="play-btn"></div>
-        </div>
-        <div class="interview-info">
-          <span class="resource-num">Resource video 2 of 2</span>
-          <h3>Why <span class="accent">MRR</span> beats every other model</h3>
-          <p>The model from the ground up: what MRR is, the four advantages, how the monthly math stacks, and the first five moves to launch a subscription brand.</p>
-        </div>
-      </div>
-    </div>
+    <span class="eyebrow reveal">The Real Problem</span>
+    <h2 class="reveal">Every Revenue Level Breaks <span class="accent">Something Different</span></h2>
+<div class="model-copy reveal"><p>Here is the truth nobody tells you when you are scaling a brand.</p><p>What is broken at $50,000 a month is not what is broken at $100,000 a month.</p><p>And what got you to $50,000 a month will not get you to $250,000.</p><p>Every ecommerce brand climbs the same ladder: $10,000, $50,000, $100,000, $250,000, $500,000 a month.</p><p>At every level, one of three numbers is capping your brand.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark">01</div><h3>Your conversion rate</h3><p></p></div><div class="stack-card reveal"><div class="stack-mark">02</div><h3>Your average order value</h3><p></p></div><div class="stack-card reveal"><div class="stack-mark">03</div><h3>Your repeat purchase rate</h3><p></p></div></div><div class="model-copy reveal" style="margin-top:28px;"><p>Three dials. And the dial that matters changes as you climb.</p><p>Below $100,000 a month, your binding lever is usually conversion or average order value.</p><p>Around $100,000 a month, it almost always flips to repeat purchase.</p><p>That is not a coincidence. That is the ladder.</p><p>Most owners never see the flip coming.</p><p>They keep pulling the lever that worked last level, and the brand sits flat while they work harder.</p><p>I hit every single one of these levels. Some of them the hard way.</p><p>On this page I am going to show you the whole map.</p></div>
   </div>
 </section>
 
-<!-- ============ THE METHOD + WHY BEGINNERS FAIL ============ -->
-<section id="program">
+<section id="subscription">
   <div class="wrap">
-    <span class="eyebrow reveal">The Method</span>
-    <h2 class="reveal">The Framework Behind a <span class="accent">$2.5M First Year</span></h2>
-    <p class="lead reveal d1">That is what Bronson did in year one on a single product. It is different from most things you have tried before, because it kills the testing loop entirely. You run a product through five rules once. If it passes all five, you commit and never test another.</p>
-
-    <div class="pillars">
-      <div class="pillar-card reveal d1">
-        <div class="pillar-num">01</div>
-        <h3>Proven demand, not gut feeling</h3>
-        <p>You are not an inventor. You pick a product with hard data: real revenue, real sales, units bought last month. If the demand is already proven, that variable is gone. No "I wonder if people would buy this."</p>
-      </div>
-      <div class="pillar-card reveal d2">
-        <div class="pillar-num">02</div>
-        <h3>A visual hook</h3>
-        <p>Can you show it working in a 10 to 30 second video? Before and after is the highest converting format there is. Existing creator content proves the angles already work, so you are not writing ads from scratch.</p>
-      </div>
-      <div class="pillar-card reveal d3">
-        <div class="pillar-num">03</div>
-        <h3>The right supplier</h3>
-        <p>Three non-negotiables: they can brand the product and the packaging, they ship in two weeks or less, and the minimum order is low or zero. Generic, slow, or thousands of units up front are all dealbreakers.</p>
-      </div>
-      <div class="pillar-card reveal d4">
-        <div class="pillar-num">04</div>
-        <h3>One clear edge</h3>
-        <p>Proven demand means proven competition. You need one thing you can do better than the biggest player: a stronger offer, a platform they ignore, tighter branding. Bronson's edge was TikTok Shop while competitors slept on it.</p>
-      </div>
-    </div>
-
-    <div class="section-video reveal">
-      <div class="video-caption">&#9654; Watch: how to start subscription-based e-commerce</div>
-      <div class="video-embed video-facade" data-video="Ed8OhMFwlnE" role="button" tabindex="0" aria-label="Play video: how to start subscription-based e-commerce">
-        <img class="thumb" src="https://i.ytimg.com/vi/Ed8OhMFwlnE/hqdefault.jpg" alt="How to start subscription-based e-commerce" loading="lazy" />
-        <div class="play-btn"></div>
-      </div>
-    </div>
-
-    <div class="yes-banner reveal">
-      <div class="big-check">&#10003;</div>
-      <div>
-        <h3>Not a course. A 1-on-1 build.</h3>
-        <p>If you have bought an ecom course before, you know how it goes: a video library, a Discord link, and a dead chat. This is the opposite. You get Bronson's personal phone, three live Zoom calls a week, and your store, ads and product audited by an operator scaling a seven figure brand right now.</p>
-      </div>
-    </div>
-
-    <div id="whats-included" class="stack-block">
-      <span class="eyebrow reveal">What You Get</span>
-      <h2 class="reveal">Everything Inside <span class="accent">Ecom MBA</span></h2>
-      <p class="lead reveal d1">Six months of full access. Two parts: the tangible assets you build with, and direct mentorship from Bronson while you build.</p>
-
-      <div class="stack-head reveal"><span class="stack-part">Part 1</span><h3>The 6 Core Tangible Assets</h3></div>
-      <div class="stack-grid">
-      <div class="stack-card reveal d1">
-        <div class="stack-mark">01</div>
-        <h3>Winning Subscription Product Cheat Sheet</h3>
-        <p>A list of proven subscription products plus my exact criteria for picking ones that actually work on a subscription model so people reorder every 30 days.</p>
-      </div>
-      <div class="stack-card reveal d2">
-        <div class="stack-mark">02</div>
-        <h3>Plug-and-Play Store Templates Proven To Convert</h3>
-        <p>The actual store layouts I use on my own brands. You plug your product in with AI, and your store is live in an afternoon.</p>
-      </div>
-      <div class="stack-card reveal d3">
-        <div class="stack-mark">03</div>
-        <h3>DFY Supplier Connection</h3>
-        <p>The exact supplier I use on my $700k a month brand. They hold the products, put your label on the bottles, and ship in 3 to 5 days. Zero bulk inventory, and you never pack a box.</p>
-      </div>
-      <div class="stack-card reveal d1">
-        <div class="stack-mark">04</div>
-        <h3>Winning Ads Swipe File And Plug-and-Play Ad Account Set Up</h3>
-        <p>The exact ads me and other big brands use, simple video hook scripts, and my exact ad account setup so you can start on a small budget without burning money.</p>
-      </div>
-      <div class="stack-card reveal d2">
-        <div class="stack-mark">05</div>
-        <h3>90-Day Step-by-Step Daily Actions Scaling Roadmap To 1K A Day</h3>
-        <p>Every single day for 90 days, one specific action. Built for people working full-time jobs. 1 to 2 hours a day to reach $1,000/day in recurring revenue.</p>
-      </div>
-      <div class="stack-card reveal d3">
-        <div class="stack-mark">06</div>
-        <h3>14-Day Launch Playbook</h3>
-        <p>Day by day, what to do and when to do it, so you get your store live, your supplier connected, and your first sales in within two weeks.</p>
-      </div>
-      </div>
-
-      <div class="stack-head reveal"><span class="stack-part">Part 2</span><h3>The Direct Mentorship Stack</h3></div>
-      <div class="stack-grid">
-      <div class="stack-card reveal d1">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>1:1 Onboarding Call</h3>
-        <p>Getting inside the program, going through your setup, and building your personalized game plan.</p>
-      </div>
-      <div class="stack-card reveal d2">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>AI Bronson</h3>
-        <p>24/7 access to my custom AI tool trained on my exact ad prompts, store frameworks, and copy so you never get stuck.</p>
-      </div>
-      <div class="stack-card reveal d3">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>3 Coaching Calls A Week With Bronson</h3>
-        <p>Live weekly breakdown of my own brand, open Q&amp;A, and live student brand breakdowns directly with me (not a hired coach).</p>
-      </div>
-      <div class="stack-card reveal d1">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>Monthly Brand Audit Looms</h3>
-        <p>Every 30 days, I personally record a video audit of your store, ads, funnels, and offer to show you exactly what to fix.</p>
-      </div>
-      <div class="stack-card reveal d2">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>Quarterly Mastermind Weekend</h3>
-        <p>A full weekend in-person mastermind with Bronson to help top students grow their brand 1-on-1.</p>
-      </div>
-      <div class="stack-card reveal d3">
-        <div class="stack-mark check">&#10003;</div>
-        <h3>Exit Strategy (With A 10% Profit Split)</h3>
-        <p>We help you grow and sell your brand for 3x to 5x yearly profit. We partner with you on the exit with a 10% profit split.</p>
-      </div>
-      </div>
-    </div>
-
-    <h2 class="reveal" style="margin-top:72px;">Why Most Beginners <span class="accent">Fail</span></h2>
-    <p class="lead reveal d1">If you have tried ecommerce before and walked away thinking you are just bad at it, read this carefully. Most people do not fail because ecommerce is broken. They fail because they never leave the testing loop. That was never you being bad at the business. The old way of dropshipping is a horse and carriage racing people in Ferraris. The vehicle just did not match the era.</p>
-
-    <div class="split-cards">
-      <div class="fail-card reveal d1">
-        <h3><span class="tag">The Losing Pattern</span></h3>
-        <ul>
-          <li>Testing product after product, chasing trend-based winners that pump and die</li>
-          <li>Running generic dropshipping, the middleman between a supplier and the customer, owning nothing</li>
-          <li>Jumping between niches and stores, a little of everything, never enough of anything</li>
-          <li>Buying course after course, watching alone, asking in a dead chat, then quitting</li>
-          <li>No brand, no asset, no exit, just another product to test next week</li>
-        </ul>
-      </div>
-      <div class="win-card reveal d2">
-        <h3><span class="tag">What Real Brand Builders Do</span></h3>
-        <ul>
-          <li>Pick one proven product with data, then commit and stop looking</li>
-          <li>Put their logo and packaging on it from day one, so every day of work builds equity</li>
-          <li>Build on proven pages and proven ad creatives instead of reinventing the wheel</li>
-          <li>Get live 1-on-1 guidance, not a video library and a bot firing off links</li>
-          <li>Build toward something sellable: white label to private label to exit</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="data-note reveal">
-      <strong>The product is usually not the problem. The testing loop is.</strong> Beginners burn months and ad budget hunting for a winner that dies in three weeks. Bronson's fix is the opposite: pick one product on data, put your brand on it, and put one hundred percent of your energy into scaling that one brand. The people who commit to one thing get there faster, not slower.
-    </div>
-
-    <div id="different" class="diff-anchor"></div>
-    <h2 class="reveal" style="margin-top:72px;">What Makes Ecom MBA <span class="accent">Different</span></h2>
-    <p class="lead reveal d1">Comparing programs? Here is the contrast in one place.</p>
-    <div class="diff-grid">
-      <div class="diff-card reveal d1">
-        <h3>Bronson's personal phone</h3>
-        <p><span class="diff-k">What it is</span>Direct access to Bronson by phone, plus three live Zoom calls a week.</p>
-        <p><span class="diff-k">Why it matters</span>Most programs give you a Discord and a support ticket. When you are stuck, you hear from the person who built the brand, not a dead chat.</p>
-      </div>
-      <div class="diff-card reveal d2">
-        <h3>An active operator, not a retired guru</h3>
-        <p><span class="diff-k">What it is</span>Bronson is scaling a seven figure brand right now.</p>
-        <p><span class="diff-k">Why it matters</span>Most teachers made their money years ago and teach from memory. Platforms change every few months, so you get what is working this year.</p>
-      </div>
-      <div class="diff-card reveal d3">
-        <h3>The one-product framework</h3>
-        <p><span class="diff-k">What it is</span>You pick one product on data, put your brand on it, and commit.</p>
-        <p><span class="diff-k">Why it matters</span>Most programs teach testing product after product. That burns months and ad budget. You build one brand from day one instead.</p>
-      </div>
-      <div class="diff-card reveal d4">
-        <h3>A built-in exit strategy</h3>
-        <p><span class="diff-k">What it is</span>We help you grow and sell your brand for 3x to 5x yearly profit, and partner on the exit with a 10% profit split.</p>
-        <p><span class="diff-k">Why it matters</span>Most programs stop at your first sales. We only win big when you sell, so we are building an asset with you, not a job.</p>
-      </div>
-    </div>
+    <span class="eyebrow reveal">The Subscription Layer</span>
+    <h2 class="reveal">The Three Places Your <span class="accent">MRR Leaks</span></h2>
+<div class="model-copy reveal"><p>The cheapest growth I ever found came from customers I had already paid to get.</p><p>If you already run subscriptions, this section is where they are leaking.</p><p>If you do not run one yet, this is what you are leaving on the table every single month.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark">01</div><h3>Leak 1: Opt&#8209;in rate at checkout</h3><p>The share of buyers who take the subscribe option instead of the one time purchase.</p><p>A low opt&#8209;in rate costs you a fortune over twelve months, and it is usually low for a reason you did not choose on purpose.</p><p>Your offer on your website is why.</p></div><div class="stack-card reveal"><div class="stack-mark">02</div><h3>Leak 2: Subscription order value</h3><p>On subscription orders, something caps how much people spend.</p><p>Bundles and post purchase upsells are the fix, and most brands never build them.</p></div><div class="stack-card reveal"><div class="stack-mark">03</div><h3>Leak 3: Churn</h3><p>Churn is the share of subscribers who cancel each month.</p><p>Everybody obsesses over getting new customers. Almost nobody talks about keeping them.</p><p>Churn decides what a customer is worth to you.</p><p>What a customer is worth decides how much you can pay for the next one.</p><p>And that decides how fast you scale.</p></div></div><h3 class="sub-h reveal">The three levers that fix churn</h3><ul class="rhythm-list" style="margin-top:22px;"><li class="reveal"><span class="time">Lever 1</span><div class="what"><strong>Make sure they actually use it</strong><span class="ln">Most people who cancel did not decide the product failed. They forgot to take it.</span><span class="ln">A welcome flow by email and text reminds them to use it and checks in on their progress.</span></div></li><li class="reveal"><span class="time">Lever 2</span><div class="what"><strong>Set the timeline up front</strong><span class="ln">If results take 90 days, say so before they buy.</span><span class="ln">A customer who expects a 90 day journey does not quit in week three.</span></div></li><li class="reveal"><span class="time">Lever 3</span><div class="what"><strong>Make pausing easier than cancelling</strong><span class="ln">Someone on vacation or stocked up from a bundle does not need to leave.</span><span class="ln">A pause keeps the subscription alive. A cancel ends it.</span></div></li></ul><div class="roadmap-note reveal"><p><strong>This is the unglamorous work that makes the big numbers possible.</strong></p><p>Keeping current customers happy adds roughly $100,000 a month to my brand on its own.</p></div><h3 class="sub-h reveal">Answer these three questions for your own store</h3><ol class="play-list reveal" style="margin-top:20px;"><li><div><strong>What is your opt&#8209;in rate at checkout?</strong></div></li><li><div><strong>What is your average subscription order value?</strong></div></li><li><div><strong>What share of your revenue recurs every month?</strong></div></li></ol><div class="model-copy reveal" style="margin-top:22px;"><p>If you cannot answer one of them, that is your first gap.</p><p>And it is probably the reason your growth feels harder than it should.</p></div>
   </div>
 </section>
 
-<!-- ============ ROADMAP ============ -->
-<section class="alt" id="roadmap">
+<section class="alt" id="stalls">
   <div class="wrap">
-    <span class="eyebrow reveal">Product To Live In Two Weeks</span>
-    <h2 class="reveal">The 14-Day <span class="accent">Launch Playbook</span></h2>
-    <p class="lead reveal d1">The exact sequence Bronson AI walks you through, from a product idea to a live store running ads. No guessing what comes next.</p>
-
-    <div class="play-group reveal">Part 1 &middot; Pick the product</div>
-    <ol class="play-list reveal">
-      <li><div><strong>Find a potential product</strong><span>Pull a candidate from the data, not a hunch.</span></div></li>
-      <li><div><strong>Check the data</strong><span>Revenue, sales, and units bought last month. Is the demand real?</span></div></li>
-      <li><div><strong>Research the winner signals</strong><span>Existing content, a visual before-and-after hook, and how the top brands sell it.</span></div></li>
-      <li><div><strong>Look for suppliers</strong><span>Can they brand it, ship it fast, and take a low or zero minimum order?</span></div></li>
-      <li><div><strong>Calculate the costs</strong><span>Product, shipping, fees, and what each fulfilled order actually costs you.</span></div></li>
-      <li><div><strong>Check the margins</strong><span>Does the math leave room to pay for ads and still profit?</span></div></li>
-      <li><div><strong>Score the product</strong><span>Run it through the five rules. It passes all five or you move on.</span></div></li>
-      <li><div><strong>Product selected</strong><span>One product, chosen on data. The testing loop is over.</span></div></li>
-    </ol>
-
-    <div class="play-group reveal" style="margin-top:22px;">Part 2 &middot; Build the brand</div>
-    <ol class="play-list reveal" style="counter-reset: pl 8;">
-      <li><div><strong>Find your ICP</strong><span>Who exactly buys this, and what they need to hear.</span></div></li>
-      <li><div><strong>Create the brand identity</strong><span>Name, logo, packaging, and voice so it reads as a real brand.</span></div></li>
-      <li><div><strong>Build the store with AI</strong><span>Replicate a proven page and edit in your product and offer.</span></div></li>
-      <li><div><strong>Launch ads</strong><span>First creatives live at a controlled budget, with a clear kill and scale rule.</span></div></li>
-    </ol>
-
-    <div class="roadmap-note reveal">
-      <strong>By day 14 you have a live store, a scored product, and ads running.</strong> The 90 day roadmap below is where you turn that launch into consistency.
-    </div>
-
-    <span class="eyebrow reveal" style="margin-top:80px;">Your Next 90 Days</span>
-    <h2 class="reveal">The 90-Day <span class="accent">Scaling Roadmap</span></h2>
-    <p class="lead reveal d1">Once the store is live, the game changes from launching to scaling. This is the path from your first sale to a consistent $1K day.</p>
-
-    <ol class="play-list reveal" style="margin-top:36px;">
-      <li><div><strong>Get your first sale</strong><span>Proof the offer works. Everything after this is optimization, not guesswork.</span></div></li>
-      <li><div><strong>Identify your biggest bottleneck</strong><span>The one thing holding revenue back right now: creative, offer, page, or price.</span></div></li>
-      <li><div><strong>Test angles with AI ads</strong><span>Spin up variations fast and let the data pick the message that lands.</span></div></li>
-      <li><div><strong>Launch your new offer</strong><span>Package the winning angle into an offer that beats the biggest player.</span></div></li>
-      <li><div><strong>Keep scaling with ads</strong><span>Raise budget on what works, cut what does not, on a fixed rule.</span></div></li>
-      <li><div><strong>Find UGC creators</strong><span>Real people using the product on camera. The highest-trust creative there is.</span></div></li>
-      <li><div><strong>Figure out what to double down on</strong><span>The product, angle, and channel doing the heavy lifting.</span></div></li>
-      <li><div><strong>Scale your ads</strong><span>Push spend on the winners and expand into new audiences.</span></div></li>
-      <li><div><strong>Replicate what is winning</strong><span>Take the top creative and make ten more like it, not one new idea.</span></div></li>
-      <li><div><strong>Build a content system machine</strong><span>A repeatable pipeline of creatives and UGC that carries you to $1K a day.</span></div></li>
-    </ol>
-
-    <div class="roadmap-note reveal">
-      <strong>The goal of the first 90 days is consistency, not one huge month.</strong> A live store, a proven product, and a content system that keeps the ads fed. Our guarantee: double your revenue within 6 months, or we work with you for free until you do.
-    </div>
+    <span class="eyebrow reveal">The Five Stalls</span>
+    <h2 class="reveal">Where Growth Actually Stops, And The <span class="accent">Warning Signs</span></h2>
+<div class="model-copy reveal"><p>I lost months at each of these stages working it out alone. That is the honest cost.</p><p>Here are the five points where my growth stopped, and where it usually stops for owners.</p></div><ul class="rhythm-list" style="margin-top:22px;"><li class="reveal"><span class="time">Stall 1</span><div class="what"><strong>$10,000 to $20,000 a month. Ads and offers.</strong><span class="ln">The warning sign is that you raise spend and your ROAS drops hard.</span><span class="ln">For me, the problem was creative volume. I was not feeding the algorithm enough new ads.</span></div></li><li class="reveal"><span class="time">Stall 2</span><div class="what"><strong>$50,000 a month. Winning ads.</strong><span class="ln">The warning sign is a low hit rate. You are not finding new winners to scale the account.</span><span class="ln">For me, the problem was feedback loops. Once I learned to read the numbers and see which parts of my ads worked and which fell short, my hit rate jumped.</span></div></li><li class="reveal"><span class="time">Stall 3</span><div class="what"><strong>$100,000 a month. Cost of goods.</strong><span class="ln">The warning sign is that you have not bought inventory properly yet.</span><span class="ln">When I found the right supplier and purchased inventory, my cost of goods dropped 40 percent. That was a direct 40 percent increase to my bottom line, and it let me scale at a worse case 0.6 ROAS and still print money.</span></div></li><li class="reveal"><span class="time">Stall 4</span><div class="what"><strong>$250,000 a month. Team.</strong><span class="ln">The warning signs are that you need more creative volume and you are still doing too much yourself.</span><span class="ln">I had to learn how to find A players and place them in the business. Hiring someone better than you at one specific area frees you up for higher leverage work.</span></div></li><li class="reveal"><span class="time">Stall 5</span><div class="what"><strong>$500,000 a month. Cash flow.</strong><span class="ln">The warning signs show up in your P and L before they show up anywhere else.</span><span class="ln">Growth eats cash before it gives any back. Lines of credit, negotiated supplier terms, and the right cash back card changed this for me. A mentor showed me how to leverage other people's money the right way, and I found a way to get access to capital and get paid to use it.</span></div></li></ul><h3 class="sub-h reveal">The one stall nobody sees coming</h3><div class="model-copy reveal"><p>After I cleared $500,000 a month, I sat at $600,000 for four months.</p><p>Nothing was on fire. The ads worked. The product moved. The money came in. It just did not grow.</p><p>The manufacturer itself became the problem. Costs climbing, timelines slipping, and every month I was paying more to wait longer for product I had already sold.</p><p>From the outside, $600,000 a month looks like winning.</p><p>And notice the pattern, because this is the whole page in one story.</p><p>At $100,000 a month, the problem was how I bought inventory.</p><p>At $600,000 a month, the problem was the inventory itself.</p><p>Same category. Different problem. One level apart.</p></div><div class="data-note reveal"><p><strong>What got you here will not get you to the next level.</strong></p><p>The question is not whether you will hit a stall. The question is whether you will recognize it in weeks instead of months.</p></div>
   </div>
 </section>
 
-<!-- ============ FAQ VIDEOS ============ -->
-<section class="alt" id="faq-videos">
+<section id="whats-included">
   <div class="wrap">
-    <span class="eyebrow reveal">Watch Before Your Call</span>
-    <h2 class="reveal">FAQ <span class="accent">Videos</span></h2>
-    <p class="lead reveal d1">Watch these before your call so we can skip the basics and get straight to your plan.</p>
-    <div class="faq-video-grid">
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6a9ad8a26da0a5d6529f2b17" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6a9ad8a26da0a5d6529f2b17/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 1 of 13</span>
-          <h3>Can I still do this with a <span class="accent">full-time job?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6a9ad8854aec89632d6bb643" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6a9ad8854aec89632d6bb643/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 2 of 13</span>
-          <h3>Past <span class="accent">student results</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6a9ad87af1a29e85749dcf37" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6a9ad87af1a29e85749dcf37/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 3 of 13</span>
-          <h3>Transparently showing our <span class="accent">transaction history</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6a9ad8959cf2cc1e3b21473c" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6a9ad8959cf2cc1e3b21473c/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 4 of 13</span>
-          <h3>My <span class="accent">personal results</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb21004e0ef3afbc4628" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb21004e0ef3afbc4628/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 5 of 13</span>
-          <h3>Is e-commerce <span class="accent">saturated?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb1c59383dc004ee030d" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb1c59383dc004ee030d/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 6 of 13</span>
-          <h3>What are the expenses <span class="accent">and margins?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb163ce680b34e9ded2e" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb163ce680b34e9ded2e/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 7 of 13</span>
-          <h3>How in-depth is <span class="accent">the coaching?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb0ea1db2408a3672783" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb0ea1db2408a3672783/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 8 of 13</span>
-          <h3>Is this a <span class="accent">long-term business?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb073ce680b34e9ded1c" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb073ce680b34e9ded1c/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 9 of 13</span>
-          <h3>How long does it take <span class="accent">to see results?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cb01c7321bec2b3e8b34" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cb01c7321bec2b3e8b34/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 10 of 13</span>
-          <h3>Do you need experience <span class="accent">to start MRR?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3cafc001bd48bd8d88ecd" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3cafc001bd48bd8d88ecd/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 11 of 13</span>
-          <h3>One vs. <span class="accent">multiple products?</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3caf85a97daff67845264" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3caf85a97daff67845264/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 12 of 13</span>
-          <h3>MRR vs. <span class="accent">regular dropshipping</span></h3>
-        </div>
-      </div>
-      <div class="interview-card">
-        <vturb-smartplayer id="vid-6ae3caf1223b14491598641a" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6ae3caf1223b14491598641a/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
-        <div class="interview-info">
-          <span class="resource-num">FAQ video 13 of 13</span>
-          <h3>Do you need <span class="accent">inventory?</span></h3>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STUDENT INTERVIEWS ============ -->
-<section id="interviews">
-  <div class="wrap">
-    <span class="eyebrow reveal">In Their Own Words</span>
-    <h2 class="reveal">Student <span class="accent">Interviews</span></h2>
-    <p class="lead reveal d1">Ryan ran the framework and built a real brand. Hear it from him.</p>
-    <div class="section-video reveal" style="margin-top:36px;">
-      <div class="video-caption">&#9654; Watch: Ryan's interview</div>
-      <div class="video-embed video-facade" data-video="MiQ-4VLC-fo" role="button" tabindex="0" aria-label="Play video: Ryan's interview">
-        <img class="thumb" src="https://i.ytimg.com/vi/MiQ-4VLC-fo/hqdefault.jpg" alt="Ryan's interview" loading="lazy" />
-        <div class="play-btn"></div>
-      </div>
-      <p style="text-align:center; font-size:14px; color:var(--text-mut); max-width:620px; margin:2px auto 0;">Ryan came from commercial real estate with no e-commerce experience. Nine months in, one branded product, roughly $20K a month and zero financial stress.</p>
-    </div>
+    <span class="eyebrow reveal">What You Get</span>
+    <h2 class="reveal">The <span style="white-space:nowrap;">7&#8209;Figure</span> <span class="accent">Scaling Accelerator</span></h2>
+<div class="model-copy reveal"><p>Before I show you what is inside, I want to tell you what it actually is.</p><p>It is not a course and it is not generic coaching.</p><p>It is a room of brand owners already past your ceiling, plus advanced one on one coaching inside.</p></div><div class="yes-banner reveal"><div class="big-check">&#10003;</div><div><h3>Not a course.</h3><p>If you have compared programs, you already know the difference.</p><p>Most of them hand you a thousand hours of videos and you barely ever reach the founders.</p><p>This is the opposite. You get direct access to me, an operator scaling a seven figure brand right now, and eyes on your business every single week.</p></div></div><div class="model-copy reveal" style="margin-top:28px;"><p>There is a minimum revenue threshold to join, because the room only works when everybody in it can add value.</p><p>Everything inside sits on four pillars.</p></div><div class="stack-head reveal"><span class="stack-part">Pillar 1</span><h3>The System</h3></div><div class="model-copy reveal"><p><strong>Your scale roadmap, built around your bottleneck.</strong></p><p>Most programs hand everyone the same plan. Your numbers, your margins, your team and your goals are not the next owner's.</p><p>When we start, I look at where your brand is today and build your roadmap around the one bottleneck capping you, in order.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Scale Roadmap by Bottleneck</h3><p>Your plan, built for your brand.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Subscription Conversion Playbook</h3><p>Turns one time buyers into subscribers.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Private Label Transition Blueprint</h3><p>The playbook for when your manufacturer becomes the problem, so you never get squeezed again.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Exit Readiness</h3><p>Everything gets built to be worth something to a buyer, not just profitable.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The full curriculum</h3><p>Everything I did to get my brand to $700,000 a month.</p><p>Current and step by step. Nothing in it is three years old.</p></div></div><div class="stack-head reveal"><span class="stack-part">Pillar 2</span><h3>The Assets</h3></div><div class="model-copy reveal"><p>You should not have to build from scratch. These are tested and ready to load.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Email Vault</h3><p>Retention flows, abandoned cart sequences, win backs, launch emails.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Page Vault</h3><p>Product pages, offer pages, and checkout structures converting right now.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Offer Swipe File</h3><p>The subscription offer structure, so you are not staring at a blank page.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Ad Swipe File</h3><p>Every ad that is working. Hooks, primary texts, creatives.</p><p>Take one, swap in your product, and launch.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Tool discounts</h3><p>Including our partner playbooks for AI ads and UGC creators, the two biggest sources of ads in my brand right now.</p></div></div><div class="stack-head reveal"><span class="stack-part">Pillar 3</span><h3>The Support</h3></div><div class="model-copy reveal"><p>This is where the room earns its keep.</p><p>Three live calls every week, and each call solves one specific problem.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Conversion Call</h3><p>Creative and ads. Your cost per acquisition climbing? Your hit rate dropping? Winners fatiguing?</p><p>You bring your account, we break it down live.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Retention Call</h3><p>Subscription, offer and MRR. Opt&#8209;in rate at checkout, subscription order value, churn, and the offer itself.</p><p>If repeat purchase is the lever capping you, this is the call that moves it.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The Cash Call</h3><p>P and L, cash flow and operations. What credit you can draw on, what your cards are earning, when you last renegotiated your cost of goods, and what your numbers actually say.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Monthly brand audits</h3><p>Every month, I look at your brand and tell you exactly what to fix, before it costs you money.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Bronson AI</h3><p>Hit a roadblock at midnight and do not want to wait for the next call?</p><p>You have answers around the clock, trained on my exact frameworks.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>One on ones, tiered by level</h3><p>This is real access to me, not a hired coach reading a script.</p></div></div><div class="stack-head reveal"><span class="stack-part">Pillar 4</span><h3>The Network</h3></div><div class="model-copy reveal"><p>The most common reason owners stay stuck is not information. It is that they have not seen people actually fix the problem.</p><p>You never want to be the smartest person in the room.</p></div><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The community</h3><p>A community of store owners doing six figures a month and beyond.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Supplier and funding connections</h3><p>Done for you. The suppliers I trust and the lenders I have used.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>Team placement</h3><p>Assistants, VAs, customer service, media buyers.</p></div><div class="stack-card reveal"><div class="stack-mark check">&#10003;</div><h3>The in person weekend</h3><p>On a call you get the strategy.</p><p>In the room you see how I think, how I make decisions, and you build relationships that last past the program.</p></div></div><h3 class="sub-h reveal">The Engine underneath it all</h3><div class="model-copy reveal"><p>Everything above runs in four steps.</p></div><ul class="rhythm-list" style="margin-top:22px;"><li class="reveal"><span class="time">Step 1</span><div class="what"><strong>Diagnose</strong><span class="ln">Find the one bottleneck capping your brand. That is your roadmap and the audits.</span></div></li><li class="reveal"><span class="time">Step 2</span><div class="what"><strong>Systemize</strong><span class="ln">Turn one time buyers into subscribers. That is the playbook and the vaults.</span></div></li><li class="reveal"><span class="time">Step 3</span><div class="what"><strong>Scale</strong><span class="ln">Fix your margin and unlock capital. That is the blueprint, the funding connections and the coaching.</span></div></li><li class="reveal"><span class="time">Step 4</span><div class="what"><strong>Exit</strong><span class="ln">Build the brand so it is worth something to a buyer. That is Exit Readiness.</span></div></li></ul><h3 class="sub-h reveal">The promise</h3><div class="data-note reveal"><p><strong>I help you double your monthly revenue in six months.</strong></p><p>If we do not get there, I keep working with you for free for another six months, until we do.</p><p>We do not walk away.</p><p>The people who do the work get results, so I am betting on you doing the work.</p></div><h3 class="sub-h reveal">The three levels</h3><div class="stack-grid"><div class="stack-card reveal"><div class="stack-mark">01</div><h3>Level one</h3><p>There is a level with the coaching, the community and the full curriculum.</p></div><div class="stack-card reveal"><div class="stack-mark">02</div><h3>Level two</h3><p>There is a level that adds monthly one on ones with me, the monthly brand audits and the in person weekend.</p></div><div class="stack-card reveal"><div class="stack-mark">03</div><h3>Level three</h3><p>And there is a top level with a one on one every two weeks, plus assistant and ops access.</p></div></div><div class="model-copy reveal" style="margin-top:22px;"><p>The investment is in the four to low five figure range, depending on the level.</p><p>Everyone's situation is different, so we find the right level together on the call.</p><p>Payments can be broken up, and financing is available if you need it.</p></div><div class="split-cards"><div class="fail-card reveal"><h3><span class="tag">Who this is not for</span></h3><ul><li>Anyone who wants results without doing the work.</li><li>Anyone who is not willing to be a student of the game.</li><li>Anyone who will not use the resources.</li></ul></div><div class="win-card reveal"><h3><span class="tag">Who this is for</span></h3><div class="model-copy reveal" style="margin-top:0;"><p>This is for owners already doing at least $10,000 a month who want to scale and are ready to move.</p><p>If that is not you, no hard feelings. Take what I showed you on this page and use it on your own.</p></div></div></div>
   </div>
 </section>
 
 <!-- ============ STUDENT TESTIMONIALS ============ -->
 <section class="alt" id="students">
   <div class="wrap">
-    <span class="eyebrow reveal">Real Results</span>
-    <h2 class="reveal">Student <span class="accent">Wins</span></h2>
-    <p class="lead reveal d1">Different starting points, same framework. First sales, first $1K days, first profitable months. Their screenshots, not ours.</p>
+    <span class="eyebrow reveal">Proof</span>
+    <h2 class="reveal">Real numbers, <span class="accent">from real brands</span></h2>
+    <div class="model-copy reveal"><p>My brand, documented publicly from day one, now at $700,000 a month in revenue.</p><p>Member brands scaling on the same framework.</p></div>
     <p class="students-disclaim reveal" style="color:#0f172a; font-size:14px;">Grouped by the size of the result in each screenshot. These groups are not a measured average of all students. Results are not typical.</p>
     <h3 class="tier-title reveal"><span style="white-space:nowrap;">Cherry-Picked</span> Winners</h3>
     <div class="testimonials">
@@ -1362,7 +795,6 @@
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-349.webp" alt="Student result: Over $5,000 in revenue and 100 orders" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-358.webp" alt="Student win: 6.5 ROI In 3 Weeks" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/pre1on1prep/3.webp" alt="Student win: member result" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-359.webp" alt="Student win: $1,200 Day" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-357.webp" alt="Student result: $1,020 in sales over the last 30 days" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-352.webp" alt="Student result: Ryan at $968 in sales halfway through the day" loading="lazy" /></div>
     </div>
@@ -1372,14 +804,7 @@
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-353.webp" alt="Student result: $184 day with 3 orders" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-354.webp" alt="Student result: $112 on day 3 of running ads" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-364.webp" alt="Student win: 20 ROAS" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-360.webp" alt="Student win: First Sales" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-351.webp" alt="Student result: First sale came through" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-350.webp" alt="Student result: 2 orders, $59.98 in the last 30 days" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-348.webp" alt="Student result: First sale came through" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-361.webp" alt="Student win: First Order" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-355.webp" alt="Student result: First sale after a few weeks of work" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-362.webp" alt="Student win: First Order In A Week" loading="lazy" /></div>
-      <div class="t-card reveal"><img src="https://www.ad-ventur.com/wins/win-356.webp" alt="Student result: First couple orders, 2 weeks in" loading="lazy" /></div>
       <div class="t-card reveal"><img src="https://www.ad-ventur.com/pre1on1prep/2.webp" alt="Student win: member result" loading="lazy" /></div>
     </div>
     <h3 class="tier-title reveal">Member Messages</h3>
@@ -1391,131 +816,31 @@
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap">
-    <div style="text-align:center;">
-      <span class="eyebrow reveal">Before You Ask</span>
-      <h2 class="reveal">Frequently Asked <span class="accent">Questions</span></h2>
-      <p class="lead reveal d1" style="margin:0 auto;">The questions that come up on almost every call. Bring anything not covered here and we will go through it together.</p>
-    </div>
-
-    <div class="faq-list" id="faqList">
-      <div class="faq-item reveal">
-        <button class="faq-q">What is MRR, in simple terms?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Monthly recurring revenue. You sell a product people use up, like a supplement, and they buy it on a subscription instead of one time. Their card is charged and the next order ships every 30 days until they cancel.</p><p>You pay to acquire that customer once and they keep paying you. That is why revenue stacks month over month instead of resetting, and why a subscription brand is worth far more to a buyer than a one-time store. The full breakdown is in <a href="#model" style="color:var(--blue); font-weight:700; text-decoration:none;">The Business Model</a> section above.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What happens when subscribers cancel?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Some will. Every subscription business has churn, and anyone who says otherwise is not being straight with you. The model still stacks at a 30 to 40 percent churn rate, because the customers who stay keep billing on top of the new ones you add.</p><p>Churn is also something you work on directly: reminding customers to use the product, telling them up front how long results take, and making it easier to pause than to cancel. We go through your retention setup with you so it is built in from the start, not patched on later.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Do I need experience to start?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Not at all. Some of the best students came in with no e-commerce background at all. Ryan came from commercial real estate and had never run a store. Nine months later he was doing around $20K a month with one branded product.</p><p>It works for beginners because the structure teaches from the ground up: picking the product with data, sourcing it, building the page, making the ads, and scaling. You are never thrown in unprepared. Whether you have run stores for two years or two weeks, the system meets you where you are.</p><p>When I got started I had no e-commerce experience either. I was working construction in college. Most of my students start without any marketing, AI, or online skills. They come from blue-collar or 9-to-5 jobs, mostly physical labor that does not translate to the online space. If you are dedicated and put the time in, you can find success on the other end.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">How much money do I need to start?<span class="plus">+</span></button>
-        <div class="faq-a"><p>You need a real budget to do this properly. The framework is built around suppliers with low or zero minimum order quantity, so the money does not go into buying thousands of units up front. It goes into ad spend to test and then scale the offer, plus the software and samples to launch a brand that looks legitimate. This is a business, not a side hustle you bootstrap on nothing. We will go through the exact numbers for your situation on the call so you know what you are committing to before you start.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">How much time do I need to put in each day?<span class="plus">+</span></button>
-        <div class="faq-a"><p>You do not need to be in your Shopify dashboard all day, and I would tell you not to. New store owners refresh the sales page a hundred times a day and it changes nothing.</p><p>Most members put in one to three intentional hours a day: going through the curriculum, working on the store or the creatives, attending the calls, or reviewing their numbers. It is about quality reps, not more hours. When you follow the structure, the time you sit down turns into progress.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What if I lose money on ads?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Some ad spend that does not convert is part of launching, and any program that tells you otherwise is not being honest. What you control is how much. You launch at a controlled daily budget with a clear kill rule, so a bad test is a number you chose in advance, not a surprise. You also do not launch alone. Your product, page, and creatives get reviewed before you spend, so you are not burning budget on something that was never going to work.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What is the worst-case scenario?<span class="plus">+</span></button>
-        <div class="faq-a"><p>The worst case is the one you control. The people who have a bad experience join motivated and then go quiet. They stop going through the modules, stop showing up to the calls, stop bringing their store and their ads for review, and never ask for help. Months later they say it did not work. We message them, we check their progress, we ask what they need, and nothing comes back. There is only so much we can do with that.</p><p>To stop that from happening, the onboarding is deliberately simple: what to do first, what to do second, step by step, with someone checking in on your progress. We will never leave you stuck, and we will work with you for as long as it takes. What we will not do is guarantee a result. If you do not put in the work, you lose money on ads. That is as honest as it gets.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What if it does not work for me?<span class="plus">+</span></button>
-        <div class="faq-a"><p>You are covered. Double your revenue within 6 months, or we work with you for free until you do.</p><p>The guarantee is there for the people who show up and do the work. Go through the modules, come to the calls, and bring your store and ads for review, and we stay with you until the number is hit.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What makes this different from everything else out there?<span class="plus">+</span></button>
-        <div class="faq-a"><p>The access and how current it is. You are not getting tossed a few videos and a Discord link. You get Bronson's personal phone, three live calls a week, and real audits of your store, funnel, ads, and product. We hold you accountable and give you feedback on what you are actually building. You cannot hide here.</p><p>Bronson is also an active operator scaling a seven figure brand right now, not a retired guru teaching from memory. The strategies, platforms, and tools are what is working this year, not three years ago.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">How long will it take to see results?<span class="plus">+</span></button>
-        <div class="faq-a"><p>It depends almost entirely on what is in your control: how fast you get through onboarding, how much time you commit each week, whether you show up to the calls, whether you ask questions or sit back, how fast you get the store live. People who show up and execute get results faster than people who log in once a week. That is how learning any skill works.</p><p>Ryan had product ready about three months in and his first profitable month a few months after that. Some move faster, some slower. I cannot promise your exact timeline, because I do not control your effort or the market. What I can tell you is that the members who move fastest are the ones who finish the modules, attend the calls, use the text access, and ship.</p><p>Broken down by steps: finding your first winning product can take days. It took me 2 days using the system I was taught. Building the store takes a week or two at most, including your subscriptions, getting your store approved, writing a few ads, and going live.</p><p>The goal of the program is a $1K-a-day revenue e-commerce business in under 180 days. We have seen people do it, and the game plan and roadmap are built around hitting it. That is not a promise, but if you follow the step-by-step daily action plan we give you, you will have full clarity on what it takes to get there.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Is e-commerce dead or saturated?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Absolutely not. I have seen thousands of stores generating a lot of money.</p><p>What is dead is the regular dropshipping model you see online: finding a random cheap product on Alibaba, like an air diffuser or an iPhone case, and testing dozens of products until one hits. That does not work, and it probably did not work that well back then either. Those creators get hundreds of thousands of views, so a lot of people follow them straight to a dead end.</p><p>If you build a real business around a real product that solves a problem, which is what we teach, it is not saturated at all. Very few people teach how to build a real e-commerce business. Almost everybody is selling a quick side hustle, which is why most people fail and get stuck in that trap.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">How is this different from regular dropshipping?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Regular dropshipping, the kind you may have seen or tried, means finding a product on Alibaba and dressing it up with flashy AI tools to make it look fancy. You test a new product every month, sometimes several a month, and repeat with cheap products like iPhone cases that are not relevant or trendy.</p><p>We focus on building a long-term business. We find an evergreen product, one that will keep selling for years, that has strong demand and solves a real problem. That is what makes the business sustainable and reliable. iPhone cases, fidget spinners, and products like them will not get you anywhere. That is why people run pump-and-dump stores, fail dozens of times, and burn through their money: they focus on the wrong thing.</p><p>We work in niches like pet, health, supplements, and beauty, which will always have demand. Then we put a spin on the product, like changing the formula, which lets us enter the market and build a brand that lasts.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Is this a long-term business?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Yes, absolutely. This is not the get-rich-quick scheme people online promise you. We are playing the long game, not trying to get as rich as possible in the first year.</p><p>Everything is set up from the beginning to build a sustainable, reliable source of income for years to come, and eventually to position your brand for an exit. That can be a huge payday, often around three times your yearly profit.</p><p>That is why we do not do pump-and-dump dropshipping stores: cheap products from Alibaba or Temu, a new store every month, or three products running at once on repeat. That is not what we do at all.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">What are the expenses and margins?<span class="plus">+</span></button>
-        <div class="faq-a"><p>The expenses are simple. A Shopify subscription runs about $50 a month. A few AI tools come to $100 to $200 a month if you use all of them at once. The majority of your spend goes to ads, because that is how you grow the business.</p><p>Margins can be as low as 15%, but that is at scale, once your store is already making a lot of money, typically six or even seven figures a month. From what I have seen they can go as high as 45%. It depends on your market and how much your store is generating. I always teach you to keep healthy margins.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Should I sell one product or multiple?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Always focus on one product. You have laser focus on making one thing work, and that is what let me grow my business fast compared to the average person in e-commerce. It is like trying to catch two or three rabbits at once instead of focusing on catching one.</p><p>That focus is why my students get great results in a healthy time frame: one product, one business. Can you eventually build multiple stores with different products? Yes, but I would not recommend it at the start at all.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Do I have to hold inventory or ship products?<span class="plus">+</span></button>
-        <div class="faq-a"><p>No, you do not. When you start, you follow the dropshipping model, so the manufacturer ships the product and handles that for you.</p><p>Once your brand has proven itself for months, I recommend moving to white label. That means crafting your own formula, adding different ingredients to your product, and so on, which takes a different agreement with your manufacturer. It still does not mean holding inventory in your house or renting storage, like you typically would with Amazon FBA or other product-based businesses.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">How in-depth is the one-on-one coaching?<span class="plus">+</span></button>
-        <div class="faq-a"><p>The program is built in step-by-step order, taking you from not even having a product or any experience to a real e-commerce brand generating four figures a day in revenue.</p><p>First the basics: finding a product and building a store. Then ads: optimizing them, reading the numbers properly, what to look for, and where to go from there. Then the high-level strategies I am using right now on my own brand, which is making $700,000 a month.</p><p>I help you with the basic and intermediate steps, and you can learn the really advanced material from me too. The order is laid out for you. How fast you move and grow is up to you.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q">Can my partner join the call?<span class="plus">+</span></button>
-        <div class="faq-a"><p>If you share finances, your partner MUST be on the call with you. We will not offer a spot if your decision-maker is not on the line</p></div>
-      </div>
-    </div>
+    <span class="eyebrow reveal">Before You Ask</span>
+    <h2 class="reveal">The questions owners like you <span class="accent">ask us most</span></h2>
+<div class="faq-list" id="faqList"><div class="faq-item reveal"><button class="faq-q">I do not have the time.<span class="plus">+</span></button><div class="faq-a"><p>You are not adding hours. You are replacing the hours you already lose guessing.</p><p>The three weekly calls and the roadmap exist so you stop spending your week on the wrong problem.</p><p>Most members put their existing working time to better use, not more time in.</p></div></div><div class="faq-item reveal"><button class="faq-q">My niche is not a subscription niche.<span class="plus">+</span></button><div class="faq-a"><p>The subscription layer touches your offer, your product page and your checkout. Whatever you sell.</p><p>If people use it up, it fits. If you sell clothing, there is a version of it too.</p><p>And the backend and the bottlenecks apply to any brand either way.</p></div></div><div class="faq-item reveal"><button class="faq-q">Can my partner join the call?<span class="plus">+</span></button><div class="faq-a"><p>If you share finances, your partner must be on the call with you.</p><p>We will not offer a spot if your decision maker is not on the line.</p></div></div></div>
   </div>
 </section>
 
-<!-- ============ EXECUTIVE SUMMARY ============ -->
 <section class="alt" id="summary">
   <div class="wrap">
     <span class="eyebrow reveal">If You Only Read One Section</span>
     <h2 class="reveal">Executive <span class="accent">Summary</span></h2>
-    <div class="summary-grid">
-      <div class="sum-card reveal d1"><span class="k">Monthly recurring revenue</span>Customers <strong>subscribe and are billed every month</strong>. You pay to acquire them once, and they keep paying.</div>
-      <div class="sum-card reveal d1"><span class="k">Growth that compounds</span>Last month's subscribers bill again on top of this month's new ones, so <strong>the same effort produces more revenue</strong> every month.</div>
-      <div class="sum-card reveal d1"><span class="k">Churn is the number to watch</span>Keeping subscribers decides what each one is worth, and that decides <strong>how fast you can scale</strong>.</div>
-      <div class="sum-card reveal d1"><span class="k">One product</span>Picked on <strong>numbers, data, and facts</strong>, not gut feeling or trends. It passes five rules once, then you commit and never test another.</div>
-      <div class="sum-card reveal d1"><span class="k">$2.5M first year</span>What Bronson did on a single product with his brand on it from day one, <strong>documented publicly</strong>. Month one was $9k.</div>
-      <div class="sum-card reveal d2"><span class="k">1-on-1, not a course</span>Bronson's <strong>personal phone 24/7</strong>, three Zoom calls a week, and your store, ads, and product audited by a real operator.</div>
-      <div class="sum-card reveal d2"><span class="k">Built to be sold</span>White label to private label to <strong>exit</strong>. A real brand you own, not a store you rent from a supplier.</div>
-      <div class="sum-card reveal d3"><span class="k">A structured path</span>A <strong>14 day launch playbook</strong> to get the store live, then a <strong>90 day scaling roadmap</strong> from first sale to a consistent $1K day.</div>
-      <div class="sum-card reveal d3"><span class="k">Accountability built in</span>Weekly number reviews, audits on your site, ads, and product, and direct access when you are stuck. <strong>You cannot hide here.</strong></div>
-    </div>
-    <div class="roadmap-note reveal" style="margin-top:28px;">
-      <strong>This is not about one big month.</strong> It is about building a brand that has real value, one you could sell. The call is where Bronson's team learns your goals and you both decide if this is the right fit.<br><br><strong>The guarantee:</strong> double your revenue within 6 months, or we work with you for free until you do.
-    </div>
+<div class="summary-grid"><div class="sum-card reveal"><span class="k">Every level breaks something different</span>What got you to $50,000 a month will not get you to $250,000. The binding lever flips from conversion and order value to repeat purchase around $100,000 a month.</div><div class="sum-card reveal"><span class="k">The compounding engine</span>The subscription layer. Opt&#8209;in rate, subscription order value and churn decide what a customer is worth, and that decides how fast you can scale.</div><div class="sum-card reveal"><span class="k">The five stalls have warning signs</span>Ads and offers at $10 to $20K. Winning ads at $50K. Cost of goods at $100K. Team at $250K. Cash flow at $500K. Recognizing them in weeks instead of months is the whole game.</div><div class="sum-card reveal"><span class="k">An operator finds yours faster</span>An operator who has been through every stall finds yours faster. I have hit every level on this map, documented publicly, flat months and mistakes included.</div><div class="sum-card reveal"><span class="k">Real access, not a course</span>Three named weekly calls, monthly brand audits, one on ones, and a room of owners at and above your level.</div><div class="sum-card reveal"><span class="k">Built to be sold</span>Exit Readiness and the Private Label Transition Blueprint mean everything you build is worth something to a buyer, not just profitable this month.</div><div class="sum-card reveal"><span class="k">The promise</span>Double your monthly revenue within six months, or I keep working with you for free until you do.</div><div class="sum-card reveal"><span class="k">A structured path</span>Your scale roadmap built around your bottleneck, then the Engine: Diagnose, Systemize, Scale, Exit.</div></div><div class="roadmap-note reveal" style="margin-top:28px;"><p><strong>This is not about one big month.</strong> It is about building a brand that compounds every month and is worth something at the end.</p><p>The call is where my team learns your brand and we both decide if this is the right fit.</p></div>
   </div>
 </section>
 
-<!-- ============ NEXT STEPS ============ -->
 <section class="next-section" id="next">
   <div class="wrap">
     <span class="eyebrow reveal">What Happens Next</span>
     <h2 class="reveal">Prep For Your Call</h2>
-    <p class="lead reveal d1" style="margin:0 auto; max-width:640px;">The call runs about 30 to 45 minutes. We cover where you are now, where you want to go, and whether the program is the right fit to get you there. It is a two-way fit check: we are deciding if we can get you the result, and you are deciding if we are the right people to build with. Check each item off as you go:</p>
-
-    <div class="checklist reveal d2">
+<p class="lead reveal" style="margin:0 auto 10px; max-width:640px;">The call runs about 30 to 45 minutes.</p><p class="lead reveal" style="margin:0 auto 10px; max-width:640px;">We cover where your brand is now, where you want to take it, and whether the program is the right fit to get you there.</p><p class="lead reveal" style="margin:0 auto 10px; max-width:640px;">It is a two way fit check. We are deciding if we can get you the result, and you are deciding if we are the right people to build with.</p><p class="lead reveal" style="margin:0 auto 10px; max-width:640px;">Check each item off as you go:</p>
+    <div class="checklist reveal">
       <div class="check-progress" id="checkProgress"><strong>0 of 6</strong> complete</div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Read through this guide (you are doing it right now)</div></div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Look through the <a href="#students">student wins</a> and find a result that sounds like the one you want</div></div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Watch the <a href="#interviews">student interviews</a> to see how members actually built their brand</div></div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Watch the two <a href="#model">resource videos</a> on how the MRR model works</div></div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Write down 3 questions you want answered on the call</div></div>
-      <div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Come ready to talk about your budget, your timeline, and your goals</div></div>
+<div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Read through this guide (you are doing it right now)</div></div><div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Write down your opt&#8209;in rate, your subscription order value, your churn share, and your cost per unit. If you do not know one of them, that is fine. That is exactly what we will look at together.</div></div><div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Write down which level you are at on the ceiling map: $10K, $50K, $100K, $250K, or $500K a month</div></div><div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Look through the <a href="#students">member results</a> and find a brand that looks like yours</div></div><div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Write down 3 questions you want answered on the call</div></div><div class="check-item" data-check><div class="box">&#10003;</div><div class="txt">Come ready to talk about your numbers, your timeline, and your goals</div></div>
     </div>
-
     <div class="signature reveal">See you on the call.</div>
     <div class="signature-role reveal">Bronson &middot; Founder, Ecom MBA</div>
   </div>
@@ -1590,7 +915,7 @@ document.querySelectorAll(".faq-item").forEach(item => {
 const checks = document.querySelectorAll("[data-check]");
 const progressEl = document.getElementById("checkProgress");
 let saved = [];
-try { saved = JSON.parse(localStorage.getItem("adventurGuideChecklist") || "[]"); } catch (e) {}
+try { saved = JSON.parse(localStorage.getItem("adventurScaleGuideChecklist") || "[]"); } catch (e) {}
 function refreshProgress() {
   const done = document.querySelectorAll(".check-item.done").length;
   progressEl.innerHTML = "<strong>" + done + " of " + checks.length + "</strong> complete" + (done === checks.length ? ". You're ready." : "");
@@ -1602,7 +927,7 @@ checks.forEach((c, i) => {
     c.classList.toggle("done");
     const state = [];
     checks.forEach((cc, ii) => { if (cc.classList.contains("done")) state.push(ii); });
-    try { localStorage.setItem("adventurGuideChecklist", JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem("adventurScaleGuideChecklist", JSON.stringify(state)); } catch (e) {}
     refreshProgress();
   });
 });
