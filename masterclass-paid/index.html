@@ -1180,6 +1180,7 @@
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_kIZ766rWDuENXY");whop.track("page");</script>
   <style>
     .partners { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 20px; width: fit-content; max-width: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 9px 22px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); }
+    .hero-vsl { width: 100%; max-width: 720px; margin: 16px auto 8px; border-radius: 14px; overflow: hidden; }
     body .tix + .partners { margin: 16px auto 0; }
     .partners-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0f172a; white-space: nowrap; }
     .partners-logos { display: flex; align-items: center; gap: 24px; }
@@ -1316,6 +1317,14 @@
     @media (max-width: 600px) { .x-story { padding: 20px 17px; } .x-story p { font-size: 1.01rem; line-height: 1.65; } .x-story p.x-story-lead { font-size: 1.22rem; } .x-story p.x-story-end { font-size: 1.08rem; } }
   </style>
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6b19e35847f0d0c98a389d6a/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/6b19e226713d6d94ec46bc84/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
 </head>
 <body>
 
@@ -1721,13 +1730,20 @@
     // The hero button carries the start time under its label, with the VIP gift line below the button.
     if (id === 'form-card-top') {
       var heroBtn = optin.querySelector('.cta-btn');
-      heroBtn.parentNode.insertAdjacentHTML('afterend', '<div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses </p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team </b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li> <li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording </b>Permanent recording access, so you can rewatch it anytime.</span></li> <li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist </b>Check your financing, cards, and cost of goods.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic </b>Find what is stalling you at your current revenue level.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Audit </b>One attendee&rsquo;s store, broken down live.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee </b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><div class="partners"><span class="partners-label">Partnered with</span><div class="partners-logos"><span class="partner"><img src="/masterclass/partners/higgsfield.png" alt="" width="26" height="26" />Higgsfield</span><span class="partner"><img class="partner-word" src="/masterclass/partners/whop.svg" alt="Whop" width="101" height="22" /></span><span class="partner"><img src="/masterclass/partners/trybe.png" alt="" width="28" height="28" />Trybe</span></div></div>');
+      heroBtn.parentNode.insertAdjacentHTML('afterend', '<div class="hero-vsl"><vturb-smartplayer id="vid-6b19e35847f0d0c98a389d6a" style="display: block; margin: 0 auto; width: 100%;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer></div><div class="tix"><p class="tix-title">&#127873; Your Ticket Bonuses </p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team </b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li> <li><span class="tix-ic" aria-hidden="true">&#127909;</span><span><b>The Recording </b>Permanent recording access, so you can rewatch it anytime.</span></li> <li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist </b>Check your financing, cards, and cost of goods.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic </b>Find what is stalling you at your current revenue level.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Audit </b>One attendee&rsquo;s store, broken down live.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128737;&#65039;</span><span><b><span style="white-space: nowrap;">30-Day</span> Guarantee </b>Apply one principle. If your conversion doesn&rsquo;t measurably improve, you&rsquo;ll get a full refund. You keep everything.</span></li></ul></div><div class="partners"><span class="partners-label">Partnered with</span><div class="partners-logos"><span class="partner"><img src="/masterclass/partners/higgsfield.png" alt="" width="26" height="26" />Higgsfield</span><span class="partner"><img class="partner-word" src="/masterclass/partners/whop.svg" alt="Whop" width="101" height="22" /></span><span class="partner"><img src="/masterclass/partners/trybe.png" alt="" width="28" height="28" />Trybe</span></div></div>');
       // Registration countdown under the trust badges (hero only; the bottom form has its own).
       optin.querySelector('.trust-row').insertAdjacentHTML('afterend',
         '<div class="reg-close"><div class="reg-close-when"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="js-event-date">Thursday, December 10 &middot; 7:00 PM EST</span></div>' +
         '<p class="reg-close-lbl">Registrations Close In</p><div class="countdown js-countdown"></div></div>');
     }
     card.appendChild(optin);
+    // VSL player script loads only once its element is on the page.
+    if (id === 'form-card-top') {
+      var vsl = document.createElement('script');
+      vsl.src = "https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/6b19e35847f0d0c98a389d6a/v4/player.js";
+      vsl.async = true;
+      document.head.appendChild(vsl);
+    }
   });
 
   var seatModal = document.querySelector('.js-seat-modal');
