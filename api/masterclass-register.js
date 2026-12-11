@@ -1,11 +1,11 @@
 // Masterclass lead step for /masterclass and /masterclass-paid. The masterclass is free. This saves the
 // lead (name, email, phone) and the page's UTMs, then the page sends them to the confirmation page.
-// NOTE: nothing here registers the lead in Zoom yet. The only Zoom registration automation is the Whop
-// purchase workflow (n8n QB3LzXpdwDfbDEbn), which no longer fires. A free-signup Zoom registration step
-// has to be added before the pages go live as free.
+// Free signup: the lead goes to the opt-in workflow (GHL, Discord, Kit) and to n8n WT6oZO7atV7Rnpo3, which
+// registers them in the next Zoom session and saves the join link to GHL and Kit.
 // UTMs go to Airtable by email first, so the lead can later be marked Paid or Organic.
 
 const UTM_TABLE = 'https://api.airtable.com/v0/appiMw8gpaLv2WITA/Masterclass%20Form%20UTMs';
+const ZOOM_WEBHOOK = 'https://kauaoliveira06.app.n8n.cloud/webhook/masterclass-free-register';
 const LEAD_WEBHOOK = 'https://kauaoliveira06.app.n8n.cloud/webhook/masterclass-optin';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
@@ -86,5 +86,7 @@ export default async function handler(req, res) {
     masterclassDate: body.masterclassDate, masterclassLabel: body.masterclassLabel, pageUrl: body.pageUrl, source: 'masterclass',
   });
   if (!sent) console.error('Masterclass lead not sent to n8n', email);
+  const zoom = await post(ZOOM_WEBHOOK, { 'Content-Type': 'application/json' }, { name: firstName, email, phone });
+  if (!zoom) console.error('Masterclass Zoom registration not sent to n8n', email);
   return res.status(200).json({ ok: true, phone });
 }
