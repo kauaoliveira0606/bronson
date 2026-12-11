@@ -1,8 +1,9 @@
-// Masterclass lead step for /masterclass and /masterclass-paid. The masterclass is paid ($47 on Whop),
-// so this no longer registers anyone. It saves the lead (name, email, phone) and the page's UTMs, then
-// the page shows the embedded Whop checkout. The Whop purchase webhook (n8n QB3LzXpdwDfbDEbn) registers
-// the buyer in the next Zoom session and sends the join link.
-// UTMs go to Airtable by email first; the purchase workflow reads them to mark the buyer Paid or Organic.
+// Masterclass lead step for /masterclass and /masterclass-paid. The masterclass is free. This saves the
+// lead (name, email, phone) and the page's UTMs, then the page sends them to the confirmation page.
+// NOTE: nothing here registers the lead in Zoom yet. The only Zoom registration automation is the Whop
+// purchase workflow (n8n QB3LzXpdwDfbDEbn), which no longer fires. A free-signup Zoom registration step
+// has to be added before the pages go live as free.
+// UTMs go to Airtable by email first, so the lead can later be marked Paid or Organic.
 
 const UTM_TABLE = 'https://api.airtable.com/v0/appiMw8gpaLv2WITA/Masterclass%20Form%20UTMs';
 const LEAD_WEBHOOK = 'https://kauaoliveira06.app.n8n.cloud/webhook/masterclass-optin';
@@ -73,7 +74,7 @@ export default async function handler(req, res) {
   const utms = {};
   UTM_KEYS.forEach((k) => { if (body[k]) utms[k] = String(body[k]).slice(0, 500); });
 
-  // The checkout opens whether or not these saves work: a lead must never be stopped from paying.
+  // The lead moves on to the confirmation page whether or not these saves work.
   if (Object.keys(utms).length) {
     const saved = await post(UTM_TABLE, { Authorization: 'Bearer ' + process.env.AIRTABLE_TOKEN, 'Content-Type': 'application/json' }, {
       records: [{ fields: { Email: email.toLowerCase(), ...utms, Page: page, 'Created At': new Date().toISOString() } }],
