@@ -1331,8 +1331,6 @@
 <div class="nav-sticky">
   <div class="mc-bar">
     <span class="mc-item"><span class="mc-dot"></span><b>Masterclass Date:</b> <span class="mc-date js-bar-date">Thursday, December 10th @ 7:00 PM EST</span></span>
-    <span class="mc-sep" aria-hidden="true">|</span>
-    <span class="mc-item"><b>Starts In:</b> <span class="mc-cd js-bar-cd">00d : 00h : 00m : 00s</span></span>
   </div>
 </div>
 
@@ -1590,8 +1588,6 @@
     <div class="form-card" id="form-card-bottom">
       <div class="form-head">
         <div class="event-date js-event-date">Thursday, December 10 &middot; 7:00 PM EST</div>
-        <p class="cd-label">Registrations Close In</p>
-        <div class="countdown js-countdown"></div>
         <div class="tix"><p class="tix-title">&#127873; Your Bonuses </p><ul><li><span class="tix-ic" aria-hidden="true">&#128722;</span><span><b>Abandoned Cart VA Team </b>They reach out to everyone who added your product to the cart but never bought, and close them for you.</span></li> <li><span class="tix-ic" aria-hidden="true">&#9989;</span><span><b>Unsexy Backend Checklist </b>Check your financing, cards, and cost of goods.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128202;</span><span><b>Revenue Ceiling Diagnostic </b>Find what is stalling you at your current revenue level.</span></li> <li><span class="tix-ic" aria-hidden="true">&#128269;</span><span><b>Live Bottleneck Audit </b>One attendee&rsquo;s store, broken down live.</span></li></ul></div>
       </div>
     </div>
@@ -1716,7 +1712,7 @@
       // Registration countdown under the trust badges (hero only; the bottom form has its own).
       optin.querySelector('.trust-row').insertAdjacentHTML('afterend',
         '<div class="reg-close"><div class="reg-close-when"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="js-event-date">Thursday, December 10 &middot; 7:00 PM EST</span></div>' +
-        '<p class="reg-close-lbl">Registrations Close In</p><div class="countdown js-countdown"></div></div>');
+        '</div>');
     }
     card.appendChild(optin);
     // VSL player script loads only once its element is on the page.
