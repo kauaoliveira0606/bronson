@@ -454,9 +454,12 @@
     .vid { max-width: 420px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px rgba(15,23,42,0.14); background: #0f172a; }
     .vid.wide { max-width: 760px; }
     .faqv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 30px; text-align: left; }
-    .faqv .q { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
+    .faqv .q { background: #ffffff; border: 1px solid #f1e4da; border-radius: 16px; padding: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
     .faqv .q p { font-weight: 800; color: #0f172a; font-size: 1rem; margin: 0 0 12px; line-height: 1.35; }
-    .faqv .q .v { border-radius: 12px; overflow: hidden; }
+    .faqv .q .vsl { margin: 0; border-radius: 12px; box-shadow: none; gap: 10px; }
+    .faqv .q .vsl-play { width: 54px; height: 54px; box-shadow: 0 0 0 7px rgba(247,97,44,0.25); }
+    .faqv .q .vsl-play svg { width: 24px; height: 24px; }
+    .faqv .q .vsl-label { font-size: 0.9rem; }
     .faqv .q.last { grid-column: 1 / -1; max-width: calc(50% - 11px); margin: 0 auto; width: 100%; }
     .ready { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
     .ready span { background: #ffffff; border: 1px solid #fed7c3; color: #0f172a; font-weight: 700; font-size: 0.92rem; padding: 9px 16px; border-radius: 100px; }
@@ -647,22 +650,22 @@
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- FAQ VIDEOS -->
 <section class="tint">
   <div class="wrap center">
-    <span class="eyebrow">Before your call</span>
+    <span class="eyebrow">Watch before your call</span>
     <h2>Your Questions, <span class="nw">Answered</span></h2>
-    <div class="faq" style="text-align:left;">
-      <details><summary>What's the catch? How is this $0?<span class="pm">+</span></summary><div class="a">A billion dollar AI company pays me to teach people how to use their tool the right way. That covers the program. The only thing you need is that one AI tool, the same one I use.</div></details>
-      <details><summary>Do I have to pay for anything?<span class="pm">+</span></summary><div class="a">The course, the store setup and the tools cost you nothing. The one thing you pay for is the AI tool subscription that builds your store. Later on you'll want a few hundred dollars for ads. My team walks you through all of it on your call.</div></details>
-      <details><summary><span>What is MRR <span class="nw">e-commerce</span>?</span><span class="pm">+</span></summary><div class="a">MRR stands for monthly recurring revenue. You sell one product people use up, like a supplement or skincare, with subscribe and save. Each customer you get keeps ordering every month, so your revenue builds on itself.</div></details>
-      <details><summary>Isn't this just dropshipping?<span class="pm">+</span></summary><div class="a">Dropshipping is only how a product gets shipped. Amazon ships that way too. MRR is the business model: one proven product, your own brand, and customers who rebill every month.</div></details>
-      <details><summary>Do I need experience or tech skills?<span class="pm">+</span></summary><div class="a">No. No degree and no tech background. AI handles most of the store build and the research. If you're willing to follow the steps, this is where you start.</div></details>
-      <details><summary>Can I do this with a full time job?<span class="pm">+</span></summary><div class="a">Yes. I built mine on the side. An hour or two in the evening is enough to start. Build it up first, then decide what to do with your job.</div></details>
-      <details><summary>Isn't a subscription just a trap for customers?<span class="pm">+</span></summary><div class="a">No. It's the same subscribe and save button you've probably used for coffee or vitamins. It's not a membership fee. Customers get something they already use, for less, and they can skip or cancel anytime. Keep cancelling easy. Hard cancels lead to chargebacks.</div></details>
-      <details><summary>If your store makes this much, why teach it?<span class="pm">+</span></summary><div class="a">Because nobody showed me. The road here was lonely and I figured it out the hard way. I still run my brand every day. The numbers I share are from my store right now, not from three years ago.</div></details>
-      <details><summary>What happens after I fill out the form?<span class="pm">+</span></summary><div class="a">Someone from my team calls you within 5 to 10 minutes to get you set up with the AI tool and into the course. Keep your phone close and pick up.</div></details>
-      <details><summary>Is this legit?<span class="pm">+</span></summary><div class="a">Fair question. You get a real course, a real store and a real person from my team on a call with you. The only thing you pay for is the AI tool, and I'm telling you that up front. If it's not for you, say no on the call. That's it.</div></details>
+    <p class="lead">Quick videos on the questions almost everyone asks before getting started.</p>
+    <div class="faqv">
+      <div class="q"><p>What's the catch? Is this too good to be true?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>How much does it actually cost to get started?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>Subscription based <span class="nw">e-commerce</span>, explained</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>What results can I realistically expect?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>I've never sold a product online. Can I still make this work?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>Can I do this with a full time job?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>I'm not tech savvy. Can I still do this?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q"><p>Can I do this if I don't know a lot about AI?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
+      <div class="q last"><p>Isn't dropshipping saturated?</p><div class="vsl" aria-label="Video placeholder"><div class="vsl-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><span class="vsl-label">Video coming soon</span></div></div>
     </div>
   </div>
 </section>
