@@ -819,7 +819,7 @@
       var btn = e.target.querySelector('button[type="submit"]');
       btn.textContent = 'Sending...'; btn.disabled = true;
       var done = false;
-      function go() { if (done) return; done = true; window.location.href = '/receiveaccess?name=' + encodeURIComponent(name); }
+      function go() { if (done) return; done = true; window.location.href = '/claim?name=' + encodeURIComponent(name); }
       var digits = phone.replace(/[^\d+]/g, '');
       var xhr = new XMLHttpRequest();
       xhr.open('POST', '/api/collect-lead', true);
