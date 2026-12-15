@@ -52,7 +52,7 @@
     .nw { white-space: nowrap; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     .narrow { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 84px 0; }
+    section { padding: 60px 0; }
     .tint { background: linear-gradient(180deg, #fdf6f0 0%, #faf7f4 100%); }
     .white { background: #ffffff; }
 
@@ -79,21 +79,11 @@
     .green { color: #f7612c; }
 
     /* Top bar */
-    .topbar {
-      background: #0f172a;
-      color: #ffffff;
-      text-align: center;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 10px 16px;
-    }
-    .topbar b { color: #fb923c; }
-
     /* Hero */
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 56px 0 72px;
+      padding: 30px 0 48px;
       text-align: center;
       background:
         radial-gradient(900px 480px at 18% 0%, rgba(249,115,22,0.20), transparent 62%),
@@ -137,10 +127,10 @@
       font-weight: 600;
       color: #0f172a;
       max-width: 600px;
-      margin: 0 auto 26px;
+      margin: 0 auto 18px;
     }
     .sub2 { font-size: 1.05rem; font-weight: 500; }
-    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
     .pill {
       background: #ffffff;
       border: 1px solid #fbd5c0;
@@ -153,7 +143,7 @@
     }
     .pill::before { content: "\2713"; color: #f7612c; font-weight: 800; margin-right: 7px; }
 
-    .vsl { position: relative; max-width: 720px; margin: 0 auto 30px; aspect-ratio: 16 / 9; border-radius: 18px; background: #0f172a; box-shadow: 0 18px 50px rgba(15,23,42,0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
+    .vsl { position: relative; max-width: 720px; margin: 0 auto 22px; aspect-ratio: 16 / 9; border-radius: 18px; background: #0f172a; box-shadow: 0 18px 50px rgba(15,23,42,0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
     .vsl-play { width: 78px; height: 78px; border-radius: 50%; background: #f7612c; color: #0b0b0b; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(247,97,44,0.25); }
     .vsl-play svg { width: 34px; height: 34px; margin-left: 4px; }
     .vsl-label { color: #ffffff; font-weight: 800; font-size: 1rem; letter-spacing: 0.02em; }
@@ -432,11 +422,11 @@
 
     @media (max-width: 860px) {
       .grid3, .steps { grid-template-columns: 1fr; }
-      section { padding: 64px 0; }
+      section { padding: 44px 0; }
     }
     @media (max-width: 640px) {
       body { font-size: 16px; }
-      .hero { padding: 40px 0 56px; }
+      .hero { padding: 22px 0 38px; }
       .letter { padding: 28px 22px; }
       .proofbar { flex-direction: column; text-align: center; gap: 12px; }
       .stack-row, .stack-total { padding: 14px 18px; font-size: 0.95rem; }
@@ -454,7 +444,6 @@
 </head>
 <body>
 
-<div class="topbar">Our partner covers the cost of the program right now. <b>$0 today.</b></div>
 
 <!-- HERO -->
 <header class="hero">
