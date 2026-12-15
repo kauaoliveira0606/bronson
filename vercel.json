@@ -3,6 +3,14 @@
     {
       "source": "/.well-known/apple-developer-merchantid-domain-association",
       "destination": "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
+    },
+    {
+      "source": "/portal",
+      "destination": "https://bronson-portal.vercel.app/portal"
+    },
+    {
+      "source": "/portal-api/:path*",
+      "destination": "https://bronson-portal.vercel.app/api/:path*"
     }
   ],
   "crons": [
