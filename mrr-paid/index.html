@@ -827,7 +827,7 @@
       xhr.onloadend = go;
       xhr.onerror = go;
       setTimeout(go, 6000);
-      xhr.send(JSON.stringify({ name: name, email: email, phone: digits.charAt(0) === '+' ? digits : country + digits, webhook: 'lt' }));
+      xhr.send(JSON.stringify({ name: name, email: email, phone: digits.charAt(0) === '+' ? digits : country + digits, webhook: 'paid' }));
     });
   })();
 </script>
