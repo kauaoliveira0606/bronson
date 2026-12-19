@@ -25,7 +25,7 @@
 <meta name="description" content="Finish this quick quiz to unlock my free program at the end.">
 <meta name="theme-color" content="#fff4ec">
 <link rel="icon" type="image/png" href="/ecom-mark-180.png">
-<link rel="preload" href="/quiz/bronson-quiz.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/quiz/bronson-quiz-2.jpg" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -95,8 +95,8 @@ button{cursor:pointer}
 .chip{position:absolute;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,255,255,.95);border:1.5px solid var(--ink);font-size:12px;font-weight:700;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .chip svg{width:15px;height:15px}
 .chip--tl{top:8px;right:8px;transform:rotate(-3deg);animation:bob 4s ease-in-out infinite}
-.chip--br{bottom:12px;left:10px;background:var(--soft);transform:rotate(2deg);animation:bob 4s 1.3s ease-in-out infinite}
-@media (max-width:420px){.chip{font-size:10px;padding:4px 9px 4px 7px;gap:5px}.chip svg{width:12px;height:12px}.chip--tl{top:7px;right:7px}.chip--br{bottom:9px;left:8px}}
+.chip--br{top:52%;right:10px;background:var(--soft);transform:rotate(2deg);animation:bob 4s 1.3s ease-in-out infinite}
+@media (max-width:420px){.chip{font-size:10px;padding:4px 9px 4px 7px;gap:5px}.chip svg{width:12px;height:12px}.chip--tl{top:7px;right:7px}.chip--br{top:52%;right:8px}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 .start-note{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0 0 6px;transform:rotate(-2deg);font-weight:700;font-style:italic;font-size:15px;color:#c2410c}
 .start-note svg{width:36px;height:30px;margin-bottom:-10px}
@@ -192,7 +192,7 @@ button{cursor:pointer}
 .glow-day b{display:inline-block;min-width:.6em;font-weight:700;color:var(--sky);text-shadow:0 0 18px rgba(251,146,60,.5)}
 .glow.is-done .glow-day b{animation:dayPop .5s var(--spring)}
 @keyframes dayPop{50%{transform:scale(1.25) rotate(-4deg)}}
-.glow-goal{margin:6px 0 0;font-weight:700;font-size:clamp(12.5px,3.7vw,14px);line-height:1.22;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .45s .15s,transform .45s .15s var(--ease)}
+.glow-goal{text-wrap:balance;margin:6px 0 0;font-weight:700;font-size:clamp(12.5px,3.7vw,14px);line-height:1.22;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .45s .15s,transform .45s .15s var(--ease)}
 .glow.is-done .glow-goal{opacity:1;transform:none}
 .glow-labels{position:absolute;inset:0;pointer-events:none}
 .glow-label{position:absolute;margin:9px 0 0 2px;padding-right:6px;opacity:0;transform:translateY(6px) scale(.92);transform-origin:left top;transition:opacity .35s,transform .45s var(--spring)}
@@ -233,7 +233,7 @@ button{cursor:pointer}
 
       <div id="intro">
         <figure class="hero" style="margin-left:0;margin-right:0">
-          <img src="/quiz/bronson-quiz.jpg" alt="Bronson, full MRR program, 7 modules. His own store did $703,549 in total sales in 30 days" width="900" height="900">
+          <img src="/quiz/bronson-quiz-2.jpg" alt="Bronson holding a supplement bottle. The full MRR program. His own store did $703,549 in total sales in 30 days" width="900" height="900">
           <span class="chip chip--tl">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
             4 quick taps
@@ -426,7 +426,7 @@ button{cursor:pointer}
     res.innerHTML =
       '<p class="confirmed"><i>' + TICK + '</i>Quiz done: you’re a fit</p>' +
       '<h1 class="display"><span class="ln">You’re A Fit.</span> <span class="ln">Your <span class="pop">Free Program</span></span> <span class="ln">Is Ready.</span></h1>' +
-      '<p class="sub">Here’s the path you’ll follow, one module at a time.</p>' +
+      '<p class="sub">Here’s your path from today to a store that’s making sales.</p>' +
       GLOW + mapped + (REPLIES[answers.quiz_blocker] ? '<p class="answer">' + REPLIES[answers.quiz_blocker] + '</p>' : '') +
       '<a class="btn" id="unlock" href="' + NEXT_URL + qs() + '">Unlock My Free Program ' + ARROW + '</a>' +
       '<p class="fine">The program is free. The one thing you pay for is the AI tool it uses, and later on a few hundred dollars for ads. A partner pays Ecom MBA when you sign up for that tool. Results vary and are not guaranteed.</p>';
@@ -439,8 +439,8 @@ button{cursor:pointer}
     glow(document.getElementById('glow'));
   }
 
-  var GLOW = '<figure class="glow" id="glow" aria-label="Your 7 module path: start today, build your store with AI in module 3, find your supplier in module 5, and finish module 7 with a store built for repeat orders.">' +
-    '<div class="glow-plot"><div class="glow-head" aria-hidden="true"><small>Your 7 module path</small><p class="glow-day">Module <b id="glow-day">0</b></p><p class="glow-goal">A store built for repeat orders</p></div>' +
+  var GLOW = '<figure class="glow" id="glow" aria-label="Your 30 day path: start today, build with AI by day 7, supplier ready by day 14, store built and making sales by day 30.">' +
+    '<div class="glow-plot"><div class="glow-head" aria-hidden="true"><small>Your 30 day path</small><p class="glow-day">Day <b id="glow-day">0</b></p><p class="glow-goal">Store built and making sales</p></div>' +
     '<svg class="glow-svg" viewBox="0 0 320 214" aria-hidden="true"><defs>' +
     '<linearGradient id="g-stroke" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="296" y2="0"><stop offset="0" stop-color="#fb923c"/><stop offset=".55" stop-color="#f7612c"/><stop offset="1" stop-color="#ffedd5"/></linearGradient>' +
     '<linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7612c" stop-opacity=".55"/><stop offset="1" stop-color="#f7612c" stop-opacity="0"/></linearGradient>' +
@@ -458,8 +458,8 @@ button{cursor:pointer}
 
   function glow(g) {
     var NS = 'http://www.w3.org/2000/svg';
-    var STOPS = [{ t: 0, k: 'Today', v: 'Start here', now: true }, { t: 0.43, k: 'Module 3', v: 'Build with AI' }, { t: 0.71, k: 'Module 5', v: 'Find your supplier' }];
-    var VB_W = 320, VB_H = 214, DUR = 2900, DAYS = 7;
+    var STOPS = [{ t: 0, k: 'Today', v: 'Start here', now: true }, { t: 0.43, k: 'Day 7', v: 'Build with AI' }, { t: 0.71, k: 'Day 14', v: 'Supplier ready' }];
+    var VB_W = 320, VB_H = 214, DUR = 2900, DAYS = [[0, 0], [0.43, 7], [0.71, 14], [1, 30]];
     var line = document.getElementById('glow-line'), blur = g.querySelector('.glow-line--blur'), comet = document.getElementById('glow-comet');
     var reveal = document.getElementById('g-reveal-rect'), dayEl = document.getElementById('glow-day');
     var sparks = document.getElementById('glow-sparks'), nodesG = document.getElementById('glow-nodes'), labelsBox = document.getElementById('glow-labels');
@@ -478,6 +478,13 @@ button{cursor:pointer}
       lab.innerHTML = '<small>' + s.k + '</small><b>' + s.v + '</b>';
       labelsBox.appendChild(lab); nodes.push(n); labels.push(lab);
     });
+    function dayAt(t) {
+      for (var i = 1; i < DAYS.length; i++) if (t <= DAYS[i][0]) {
+        var a = DAYS[i - 1], b = DAYS[i];
+        return Math.round(a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]));
+      }
+      return 30;
+    }
     function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     function spark(x, y) {
       if (calm || !sparks.animate) return;
@@ -494,7 +501,7 @@ button{cursor:pointer}
       [line, blur].forEach(function (p) { p.style.strokeDashoffset = String(L - len); });
       comet.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
       reveal.setAttribute('width', String(t >= 1 ? 420 : pt.x + 20));
-      dayEl.textContent = String(Math.round(t * DAYS));
+      dayEl.textContent = String(dayAt(t));
       STOPS.forEach(function (s, i) { var on = t >= s.t - 0.001; nodes[i].classList.toggle('is-on', on); labels[i].classList.toggle('is-on', on); });
       if (now - lastSpark > 28 && t > 0 && t < 1) { lastSpark = now; spark(pt.x, pt.y); spark(pt.x, pt.y); }
     }
