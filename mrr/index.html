@@ -138,7 +138,7 @@
       margin: 0 auto 18px;
     }
     .sub2 { font-size: 1.05rem; font-weight: 500; }
-    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+    .pills { display: flex; flex-wrap: nowrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
     .pill {
       background: #ffffff;
       border: 1px solid #fbd5c0;
@@ -149,6 +149,8 @@
       color: #0f172a;
       box-shadow: 0 2px 8px rgba(15,23,42,0.05);
     }
+    .pills .pill { white-space: nowrap; font-size: clamp(0.64rem, 3.25vw, 0.92rem); padding: 8px clamp(9px, 2.6vw, 16px); }
+    @media (max-width: 640px) { .pills .pill::before { margin-right: 5px; } }
     .pill::before { content: "\2713"; color: #f7612c; font-weight: 800; margin-right: 7px; }
 
     .vsl { position: relative; max-width: 720px; margin: 0 auto 22px; aspect-ratio: 16 / 9; border-radius: 18px; background: #0f172a; box-shadow: 0 18px 50px rgba(15,23,42,0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
@@ -464,7 +466,6 @@
     <div class="pills">
       <span class="pill">No tech skills needed</span>
       <span class="pill">No experience required</span>
-      <span class="pill">A coach sets you up</span>
     </div>
     <div class="vsl-player">
       <vturb-smartplayer id="vid-6b2455d12d8f6cd01c3c55ae" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
