@@ -306,9 +306,6 @@ body{background:#fff!important;background-image:none!important}
 .r-lbar i{display:block;height:100%;width:0;background:var(--r-ink);border-radius:99px}
 .r-lstep{border-radius:12px;padding:16px;text-align:center;font-weight:700;font-size:15px;color:#fff;background:var(--r-accent-soft);margin-bottom:12px;transition:background .3s}
 .r-lstep.on{background:var(--r-accent)}
-.r-fine{color:var(--r-muted);font-size:11px;line-height:1.5;margin:30px auto 0;text-align:center;max-width:440px}
-.r-fine a{color:inherit}
-.r-step[data-step="0"].active ~ .r-fine{margin-top:64px}
 .r-result{font-family:var(--ui);color:var(--ink)}
 @media (max-width:640px){
   .r-step[data-step="0"]{padding-top:16px}
@@ -418,12 +415,15 @@ body{background:#fff!important;background-image:none!important}
     <div class="card" id="result"></div>
   </section>
 
-  <div class="r-fine">
-    <p>Income disclaimer: results are not typical and are not a guarantee of earnings. This is an educational course, not a business opportunity. Building a business takes consistent work over time, and your results will vary.</p>
-    <p>Not affiliated with or endorsed by Meta, TikTok or any platform mentioned. You must be 18 or older.</p>
-    <p>© <span id="yr">2026</span> Ecom MBA · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>
-  </div>
 </div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="links">© <span id="yr">2026</span> Ecom MBA · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>
+    <p><strong>Income disclaimer:</strong> results are not typical and are not a guarantee of earnings. This is an educational course, not a business opportunity. Building a business takes consistent work over time, and your results will vary.</p>
+    <p>Not affiliated with or endorsed by Meta, TikTok or any platform mentioned. You must be 18 or older.</p>
+  </div>
+</footer>
 
 <script>
 (function () {
