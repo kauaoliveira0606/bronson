@@ -131,6 +131,15 @@ button{cursor:pointer}
 .choice.is-picked{background:var(--soft);border-color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:translateY(-1px)}
 .choice.is-picked kbd{background:var(--ink);color:#fff}
 .choice.is-picked .tick{transform:scale(1)}
+.choice kbd.ico{background:none;font-size:20px;width:30px}
+.choice.is-picked kbd.ico{background:none}
+.q .lead{margin:-6px 0 12px;font-size:15.5px;line-height:1.45;font-weight:700;color:var(--ink-2)}
+.q .ask{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ink)}
+.q .hint{margin:-8px 0 14px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.q .go{margin-top:14px}
+.q .go[disabled]{opacity:.45;pointer-events:none}
+.nudge{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--tint);border:1px solid var(--soft-2);font-size:15.5px;line-height:1.45;font-weight:600;color:var(--ink);text-align:center;animation:qIn .3s var(--ease) both}
+.nudge .btn{margin-top:12px}
 .other{margin-top:10px;display:grid;gap:10px;animation:qIn .3s var(--ease) both}
 .field{width:100%;min-height:54px;padding:14px 16px;background:var(--paper);border:1.5px solid var(--soft-2);border-radius:16px;font-family:var(--ui);font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
 .field::placeholder{color:#1e293b;opacity:1}
@@ -236,7 +245,7 @@ button{cursor:pointer}
           <img src="/quiz/bronson-quiz-2.jpg" alt="Bronson holding a supplement bottle. The full MRR program. His own store did $703,549 in total sales in 30 days" width="900" height="900">
           <span class="chip chip--tl">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
-            4 quick taps
+            7 quick taps
           </span>
           <span class="chip chip--br">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.8-1.2"/></svg>
@@ -250,7 +259,7 @@ button{cursor:pointer}
           Start Now
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-        <p class="trust"><b>Free</b> · 4 questions · 20 seconds</p>
+        <p class="trust"><b>Free</b> · 7 questions · 20 seconds</p>
       </div>
 
       <div class="quiz" id="quiz" hidden>
@@ -259,7 +268,7 @@ button{cursor:pointer}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
           </button>
           <div class="quiz-track" aria-hidden="true"><i id="quiz-bar"></i></div>
-          <span class="quiz-count" id="quiz-count" aria-live="polite">1 / 4</span>
+          <span class="quiz-count" id="quiz-count" aria-live="polite">1 / 7</span>
         </div>
         <div id="quiz-stage"></div>
       </div>
@@ -281,14 +290,25 @@ button{cursor:pointer}
   var NEXT_URL = '/quiz-activate';
 
   var QUESTIONS = [
-    { key: 'quiz_role', q: 'What do you do right now?', other: true,
-      a: ['Full time job', 'Trades or construction', 'Student', 'Between jobs', 'I run a business'] },
-    { key: 'quiz_experience', q: 'Have you ever tried selling online?',
-      a: ['No, this is new to me', 'I looked into it but never started', 'Yes, but nothing stuck', 'Yes, I have a store now'] },
-    { key: 'quiz_hours', q: 'How many hours a week could you give to this?',
-      a: ['Under 5 hours', '5 to 10 hours', '10 to 20 hours', '20+ hours'] },
-    { key: 'quiz_blocker', q: 'What’s the main thing holding you back from building your own store?',
-      a: ['No tech skills', 'Don’t know what to sell', 'Products I tried didn’t last', 'Not enough time', 'Don’t know where to start'] }
+    { key: 'quiz_commit', q: '🎁 Congrats! You’re getting the full MRR program free at the end of this quiz.',
+      lead: 'Want the free program? Finish the next few steps to unlock it.',
+      ask: 'Do you commit to finishing this quick quiz?',
+      a: ['Yes', 'No'], ic: ['✅', '🚫'],
+      nudge: { on: 'No', text: 'If you can’t stay to the end, you don’t really want it. It takes 20 seconds.', btn: 'Okay, I’m in' } },
+    { key: 'quiz_gender', q: 'You are?', a: ['Man', 'Woman'], ic: ['🧔', '👩'] },
+    { key: 'quiz_age', q: 'How old are you?', a: ['18 - 21', '22 - 25', '26 - 30', '31+'] },
+    { key: 'quiz_goal', q: 'What’s your main goal right now?',
+      a: ['Start my first online business', 'Break the cycle for my family', 'Stop trading my time for a paycheck', 'Build something I can sell one day', 'Make money online the right way'],
+      ic: ['🚀', '👨‍👩‍👦', '⏰', '🏗️', '⚡'] },
+    { key: 'quiz_why_now', q: 'What’s pushing you to start now?', hint: 'Pick all that apply.', multi: true,
+      a: ['I’m hungry, I want this', 'My parents work too hard', 'Everybody my age is doing stuff online', 'I want to prove people wrong', 'I want something that’s mine'],
+      ic: ['🔥', '👪', '📱', '💪', '🏆'] },
+    { key: 'quiz_tried', q: 'Have you tried ecom or dropshipping before?',
+      a: ['Never, this is my first time', 'I started a store and it flopped', 'I bought a course and didn’t finish it', 'I’ve made some sales'],
+      ic: ['🌱', '🔁', '😮‍💨', '📈'] },
+    { key: 'quiz_time', q: 'How much time per day can you put into this?',
+      a: ['10-30 min (start slow)', '1-2 hours (ideal for progress)', '2-3 hours (serious)', '4+ hours (all in)'],
+      ic: ['⏱️', '🔥', '💪', '🚀'] }
   ];
   // One line on the result screen that answers what they said is holding them back.
   var REPLIES = {
@@ -329,18 +349,28 @@ button{cursor:pointer}
     var box = el('div', 'q' + (dir === 'back' ? ' is-back' : ''));
     var id = 'q-' + step;
     box.appendChild(el('h2', null, esc(Q.q))).id = id;
+    if (Q.lead) box.appendChild(el('p', 'lead', esc(Q.lead)));
+    if (Q.ask) box.appendChild(el('p', 'ask', esc(Q.ask)));
+    if (Q.hint) box.appendChild(el('p', 'hint', esc(Q.hint)));
     var list = el('ul', 'choices'); list.setAttribute('aria-labelledby', id);
     var options = Q.a.slice(); if (Q.other) options.push('Other');
     options.forEach(function (label, i) {
       var li = el('li');
-      var b = el('button', 'choice', '<kbd>' + LETTERS[i] + '</kbd><span>' + esc(label) + '</span><i class="tick">' + TICK + '</i>');
+      var mark = Q.ic && Q.ic[i] ? '<kbd class="ico" aria-hidden="true">' + Q.ic[i] + '</kbd>' : '<kbd>' + LETTERS[i] + '</kbd>';
+      var b = el('button', 'choice', mark + '<span>' + esc(label) + '</span><i class="tick">' + TICK + '</i>');
       b.type = 'button';
       var prev = answers[Q.key];
-      if (prev === label || (label === 'Other' && prev && Q.a.indexOf(prev) < 0)) b.classList.add('is-picked');
+      if (prev === label || (Q.multi && prev && prev.indexOf(label) > -1) || (label === 'Other' && prev && Q.a.indexOf(prev) < 0)) b.classList.add('is-picked');
       b.addEventListener('click', function () { pick(Q, label, b, box); });
       li.appendChild(b); list.appendChild(li);
     });
     box.appendChild(list);
+    if (Q.multi) {
+      var go = el('button', 'btn btn--ghost go', 'Continue ' + ARROW); go.type = 'button';
+      go.disabled = !(answers[Q.key] && answers[Q.key].length);
+      go.addEventListener('click', function () { if (answers[Q.key] && answers[Q.key].length) advance(box); });
+      box.appendChild(go);
+    }
     stage.innerHTML = ''; stage.appendChild(box);
     progress();
     if (step === 0) track('QuizStart');
@@ -351,7 +381,24 @@ button{cursor:pointer}
 
   function pick(Q, label, btn, box) {
     if (busy) return;
+    if (Q.multi) {
+      btn.classList.toggle('is-picked');
+      var sel = Q.a.filter(function (t, i) { return box.querySelectorAll('.choice')[i].classList.contains('is-picked'); });
+      answers[Q.key] = sel;
+      box.querySelector('.go').disabled = !sel.length;
+      return;
+    }
     box.querySelectorAll('.choice').forEach(function (c) { c.classList.toggle('is-picked', c === btn); });
+    var nd = box.querySelector('.nudge');
+    if (Q.nudge && label === Q.nudge.on) {
+      if (!nd) {
+        nd = el('div', 'nudge', esc(Q.nudge.text) + '<button class="btn btn--ghost" type="button">' + esc(Q.nudge.btn) + ' ' + ARROW + '</button>');
+        nd.querySelector('button').addEventListener('click', function () { answers[Q.key] = 'Yes'; advance(box); });
+        box.appendChild(nd);
+      }
+      return;
+    }
+    if (nd) nd.remove();
     if (label === 'Other') { askOther(Q, box); return; }
     var o = box.querySelector('.other'); if (o) o.remove();
     answers[Q.key] = label;
@@ -419,8 +466,7 @@ button{cursor:pointer}
     track('QuizFit');
     head.hidden = true; quiz.hidden = true;
     var chips = [];
-    if (answers.quiz_role) chips.push(answers.quiz_role);
-    if (answers.quiz_hours) chips.push(answers.quiz_hours.replace(/ hours$/, ' hrs') + ' a week');
+    if (answers.quiz_time) chips.push(answers.quiz_time.replace(/ \(.*\)$/, '') + ' a day');
     var mapped = chips.length ? '<ul class="mapped"><li>Mapped for</li>' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '';
     var res = el('div', 'result');
     res.innerHTML =
