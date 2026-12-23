@@ -250,92 +250,186 @@ button{cursor:pointer}
 
 @media (min-width:600px){.display{font-size:33px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.btn::after{display:none}.glow-twinkle{display:none}}
+
+/* ===== reference quiz format ===== */
+body{background:#fff!important;background-image:none!important}
+.rq{--r-ink:#0b0b0f;--r-muted:#6b7280;--r-line:#e7e7ea;--r-track:#e6e6e9;--r-chip:#f3f4f6;--r-accent:#f7612c;--r-accent-soft:#fdba74;--r-accent-shadow:rgba(247,97,44,.34);--r-sel:#fff4ec;
+  max-width:552px;margin:0 auto;padding:14px 16px 40px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--r-ink)}
+.r-bar{height:7px;background:var(--r-track);border-radius:99px;overflow:hidden;margin:0 auto;max-width:520px}
+.r-bar i{display:block;height:100%;width:10%;background:var(--r-ink);border-radius:99px;transition:width .4s ease}
+.r-back{position:fixed;top:34px;left:16px;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--r-line);color:var(--r-ink);font-size:17px;line-height:1;cursor:pointer;display:none;place-items:center;z-index:5;padding:0}
+.r-back.show{display:grid}
+.r-step{display:none;padding-top:22px;animation:r-in .25s ease both}
+.r-step.active{display:block}
+.r-step[data-step="0"]{animation:none}
+@keyframes r-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.r-q.active,.r-mid.active{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 60px);padding-top:0}
+.r-q.active>*,.r-mid.active>*{width:100%}
+.rq h1.r-h1{font-size:clamp(30px,8vw,36.4px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;text-align:center}
+.rq mark{background:var(--r-accent);color:#fff;border-radius:7px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rq h2.r-h2{font-size:clamp(23px,6.4vw,27px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 18px;text-align:center}
+.r-sub{color:var(--r-muted);font-size:17px;line-height:1.45;margin:0 0 22px;text-align:center}
+.r-hint{color:var(--r-muted);font-size:15px;margin:-10px 0 16px;text-align:center}
+.r-accent{color:var(--r-accent);font-weight:700;font-size:15px;margin:-6px 0 22px;text-align:center}
+.r-ask{font-weight:700;font-size:17px;text-align:center;margin:0 0 14px}
+.r-photo{max-width:520px;margin:0 auto 18px;border-radius:18px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.16);height:clamp(190px,calc(100svh - var(--phTop,300px) - 158px),560px)}
+.r-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;max-width:none}
+.r-cta{display:block;width:100%;max-width:440px;margin:0 auto;border:0;border-radius:16px;cursor:pointer;background:var(--r-accent);color:#fff;font:800 17px/1.2 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:18px 24px;box-shadow:0 12px 28px var(--r-accent-shadow);transition:transform .08s ease,opacity .2s}
+.r-cta:active{transform:scale(.98)}
+.r-cta[disabled]{opacity:.4;cursor:not-allowed}
+.r-cta.big{max-width:520px;min-height:66px;padding:21px 24px;font-size:21px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;border-radius:18px}
+.r-opts{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.r-opts.two{grid-template-columns:1fr 1fr}
+.r-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;color:var(--r-ink);border:1px solid var(--r-line);border-radius:16px;font:600 16px/1.3 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:18px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+@media (hover:hover){.r-opt:hover{border-color:#cfcfd6}}
+.r-opt:active{transform:scale(.99)}
+.r-opt.sel{border-color:var(--r-accent);background:var(--r-sel)}
+.r-ico{flex:0 0 34px;height:34px;border-radius:9px;background:var(--r-chip);display:grid;place-items:center;font-size:18px}
+.r-letter{flex:0 0 34px;height:34px;border-radius:9px;background:var(--r-chip);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--r-muted)}
+.r-opt.sel .r-letter{background:var(--r-accent);color:#fff}
+.r-tick{margin-left:auto;flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #d4d4da;display:grid;place-items:center}
+.r-opt.sel .r-tick{background:var(--r-accent);border-color:var(--r-accent)}
+.r-opt.sel .r-tick::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.r-opts.two .r-opt{justify-content:center;font-weight:700}
+.r-opt.tall{flex-direction:column;gap:8px;padding:26px 12px}
+.r-opt.tall .r-big{font-size:40px;line-height:1}
+.r-opts.yn .r-opt{justify-content:center;padding:20px 12px}
+.r-opts.yn .r-opt.yes{border-color:rgba(22,163,74,.2);font-weight:700}
+.r-opts.yn .r-opt.no{color:var(--r-muted)}
+.r-next{margin-top:20px}
+.r-nudge{display:none;max-width:520px;margin:18px auto 0;background:var(--r-sel);border-radius:14px;padding:16px;font-size:15px;line-height:1.45;text-align:center}
+.r-nudge.show{display:block;animation:r-in .25s ease both}
+.r-nudge .r-cta{margin-top:14px}
+.r-loader{max-width:420px;margin:0 auto}
+.r-lrow{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
+.r-lbar{height:9px;background:var(--r-track);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.r-lbar i{display:block;height:100%;width:0;background:var(--r-ink);border-radius:99px}
+.r-lstep{border-radius:12px;padding:16px;text-align:center;font-weight:700;font-size:15px;color:#fff;background:var(--r-accent-soft);margin-bottom:12px;transition:background .3s}
+.r-lstep.on{background:var(--r-accent)}
+.r-fine{color:var(--r-muted);font-size:11px;line-height:1.5;margin:30px auto 0;text-align:center;max-width:440px}
+.r-fine a{color:inherit}
+.r-step[data-step="0"].active ~ .r-fine{margin-top:64px}
+.r-result{font-family:var(--ui);color:var(--ink)}
+@media (max-width:640px){
+  .r-step[data-step="0"]{padding-top:16px}
+  .r-step[data-step="0"] h1.r-h1{font-size:clamp(25px,7.4vw,31px);line-height:1.1;margin-bottom:10px}
+  .r-step[data-step="0"] .r-sub{font-size:16px;margin-bottom:14px}
+}
 </style>
 </head>
 <body>
+<div class="rq">
+  <div class="r-bar"><i id="fill"></i></div>
+  <button class="r-back" id="back" type="button" aria-label="Back">←</button>
 
-<div style="height:8px"></div>
-<main>
-  <div class="wrap">
-    <section class="card card--intro" id="card">
-      <span class="sparkle sparkle--a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span>
-      <span class="sparkle sparkle--b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span>
+  <section class="r-step active" data-step="0">
+    <h1 class="r-h1">Discover The Secret <mark>MRR E-commerce Model</mark> Where The Same Customers Pay You Every Month</h1>
+    <p class="r-sub">Finish this quick quiz to unlock my free program at the end.</p>
+    <div class="r-photo"><img src="/quiz/bronson-quiz-2.jpg" alt="Bronson holding a supplement bottle" width="900" height="900"></div>
+    <button class="r-cta big" type="button" data-go="next">START NOW →</button>
+  </section>
 
-      <div id="head">
-        <h1 class="display">Discover The Secret MRR E-commerce Model Where The Same Customers Pay You Every Month</h1>
-        <p class="sub">Finish this quick quiz to unlock my free program at the end.</p>
-      </div>
+  <section class="r-step r-q" data-step="1" data-q="quiz_commit" data-type="single">
+    <h2 class="r-h2">🎁 Congrats! You’re getting the full MRR program free at the end of this quiz.</h2>
+    <p class="r-accent">Want the free program? Finish the next few steps to unlock it.</p>
+    <p class="r-ask">Do you commit to finishing this quick quiz?</p>
+    <div class="r-opts two yn">
+      <button class="r-opt yes" type="button" data-v="Yes">✅ Yes</button>
+      <button class="r-opt no" type="button" data-v="No">🚫 No</button>
+    </div>
+    <div class="r-nudge" id="nudge">
+      If you can’t stay to the end, you don’t really want it. It takes 20 seconds.
+      <button class="r-cta" type="button" data-go="next" data-commit>Okay, I’m in →</button>
+    </div>
+  </section>
 
-      <div id="intro">
-        <figure class="hero" style="margin-left:0;margin-right:0">
-          <img src="/quiz/bronson-quiz-2.jpg" alt="Bronson holding a supplement bottle. The full MRR program. His own store did $703,549 in total sales in 30 days" width="900" height="900">
-          <span class="chip chip--tl">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
-            7 quick taps
-          </span>
-          <span class="chip chip--br">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.8-1.2"/></svg>
-            Free at the end
-          </span>
-        </figure>
-        <p class="start-note"><span>takes 20 seconds, promise</span>
-          <svg viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6c22 2 38 14 40 36"/><path d="M34 32l12 12 8-15"/></svg>
-        </p>
-        <button class="btn" type="button" data-start>
-          Start Now
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <p class="trust"><b>Free</b> · 7 questions · 20 seconds</p>
-      </div>
+  <section class="r-step r-q" data-step="2" data-q="quiz_gender" data-type="single">
+    <h2 class="r-h2">You are?</h2>
+    <div class="r-opts two">
+      <button class="r-opt tall" type="button" data-v="Man"><span class="r-big">🧔</span>Man</button>
+      <button class="r-opt tall" type="button" data-v="Woman"><span class="r-big">👩</span>Woman</button>
+    </div>
+  </section>
 
-      <div class="quiz" id="quiz" hidden>
-        <div class="quiz-top">
-          <button class="quiz-back" id="quiz-back" type="button" aria-label="Previous question" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-          </button>
-          <div class="quiz-track" aria-hidden="true"><i id="quiz-bar"></i></div>
-        </div>
-        <div id="quiz-stage"></div>
-      </div>
-    </section>
-  </div>
-</main>
+  <section class="r-step r-q" data-step="3" data-q="quiz_age" data-type="single">
+    <h2 class="r-h2">How old are you?</h2>
+    <div class="r-opts">
+      <button class="r-opt" type="button" data-v="18 - 21"><span class="r-letter">A</span>18 - 21</button>
+      <button class="r-opt" type="button" data-v="22 - 25"><span class="r-letter">B</span>22 - 25</button>
+      <button class="r-opt" type="button" data-v="26 - 30"><span class="r-letter">C</span>26 - 30</button>
+      <button class="r-opt" type="button" data-v="31+"><span class="r-letter">D</span>31+</button>
+    </div>
+  </section>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="links">© <span id="yr">2026</span> Ecom MBA · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>
-    <p><strong>Income disclaimer:</strong> results are not typical and are not a guarantee of earnings. This is an educational course, not a business opportunity. Building a business takes consistent work over time, and your results will vary.</p>
+  <section class="r-step r-q" data-step="4" data-q="quiz_goal" data-type="single">
+    <h2 class="r-h2">What’s your main goal right now?</h2>
+    <div class="r-opts">
+      <button class="r-opt" type="button" data-v="Start my first online business"><span class="r-ico">🚀</span>Start my first online business</button>
+      <button class="r-opt" type="button" data-v="Break the cycle for my family"><span class="r-ico">👨‍👩‍👦</span>Break the cycle for my family</button>
+      <button class="r-opt" type="button" data-v="Stop trading my time for a paycheck"><span class="r-ico">⏰</span>Stop trading my time for a paycheck</button>
+      <button class="r-opt" type="button" data-v="Build something I can sell one day"><span class="r-ico">🏗️</span>Build something I can sell one day</button>
+      <button class="r-opt" type="button" data-v="Make money online the right way"><span class="r-ico">⚡</span>Make money online the right way</button>
+    </div>
+  </section>
+
+  <section class="r-step r-q" data-step="5" data-q="quiz_why_now" data-type="multi">
+    <h2 class="r-h2">What’s pushing you to start now?</h2>
+    <p class="r-hint">Pick all that apply.</p>
+    <div class="r-opts">
+      <button class="r-opt" type="button" data-v="I’m hungry, I want this"><span class="r-ico">🔥</span>I’m hungry, I want this<span class="r-tick"></span></button>
+      <button class="r-opt" type="button" data-v="My parents work too hard"><span class="r-ico">👪</span>My parents work too hard<span class="r-tick"></span></button>
+      <button class="r-opt" type="button" data-v="Everybody my age is doing stuff online"><span class="r-ico">📱</span>Everybody my age is doing stuff online<span class="r-tick"></span></button>
+      <button class="r-opt" type="button" data-v="I want to prove people wrong"><span class="r-ico">💪</span>I want to prove people wrong<span class="r-tick"></span></button>
+      <button class="r-opt" type="button" data-v="I want something that’s mine"><span class="r-ico">🏆</span>I want something that’s mine<span class="r-tick"></span></button>
+    </div>
+    <button class="r-cta r-next" type="button" data-go="next" disabled>Continue →</button>
+  </section>
+
+  <section class="r-step r-q" data-step="6" data-q="quiz_tried" data-type="single">
+    <h2 class="r-h2">Have you tried ecom or dropshipping before?</h2>
+    <div class="r-opts">
+      <button class="r-opt" type="button" data-v="Never, this is my first time"><span class="r-ico">🌱</span>Never, this is my first time</button>
+      <button class="r-opt" type="button" data-v="I started a store and it flopped"><span class="r-ico">🔁</span>I started a store and it flopped</button>
+      <button class="r-opt" type="button" data-v="I bought a course and didn’t finish it"><span class="r-ico">😮‍💨</span>I bought a course and didn’t finish it</button>
+      <button class="r-opt" type="button" data-v="I’ve made some sales"><span class="r-ico">📈</span>I’ve made some sales</button>
+    </div>
+  </section>
+
+  <section class="r-step r-q" data-step="7" data-q="quiz_time" data-type="single">
+    <h2 class="r-h2">How much time per day can you put into this?</h2>
+    <div class="r-opts">
+      <button class="r-opt" type="button" data-v="10-30 min (start slow)"><span class="r-ico">⏱️</span>10-30 min (start slow)</button>
+      <button class="r-opt" type="button" data-v="1-2 hours (ideal for progress)"><span class="r-ico">🔥</span>1-2 hours (ideal for progress)</button>
+      <button class="r-opt" type="button" data-v="2-3 hours (serious)"><span class="r-ico">💪</span>2-3 hours (serious)</button>
+      <button class="r-opt" type="button" data-v="4+ hours (all in)"><span class="r-ico">🚀</span>4+ hours (all in)</button>
+    </div>
+  </section>
+
+  <section class="r-step r-mid" data-step="8">
+    <div class="r-loader">
+      <div class="r-lrow"><span>Analyzing your answers</span><span id="pct">0%</span></div>
+      <div class="r-lbar"><i id="lfill"></i></div>
+      <div class="r-lstep" id="l1">Matching you with the right model</div>
+      <div class="r-lstep" id="l2">Setting up your free access</div>
+    </div>
+  </section>
+
+  <section class="r-step r-result" data-step="9">
+    <div class="card" id="result"></div>
+  </section>
+
+  <div class="r-fine">
+    <p>Income disclaimer: results are not typical and are not a guarantee of earnings. This is an educational course, not a business opportunity. Building a business takes consistent work over time, and your results will vary.</p>
     <p>Not affiliated with or endorsed by Meta, TikTok or any platform mentioned. You must be 18 or older.</p>
+    <p>© <span id="yr">2026</span> Ecom MBA · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>
   </div>
-</footer>
+</div>
 
 <script>
 (function () {
   // Where "Unlock My Free Program" goes: the video + opt-in page. The visitor's query string (utm_*, fbclid) is carried over.
   var NEXT_URL = '/quiz-activate';
-
-  var QUESTIONS = [
-    { key: 'quiz_commit', q: '🎁 Congrats! You’re getting the full MRR program free at the end of this quiz.',
-      lead: 'Want the free program? Finish the next few steps to unlock it.',
-      ask: 'Do you commit to finishing this quick quiz?',
-      a: ['Yes', 'No'], ic: ['✅', '🚫'], yn: true,
-      nudge: { on: 'No', text: 'If you can’t stay to the end, you don’t really want it. It takes 20 seconds.', btn: 'Okay, I’m in' } },
-    { key: 'quiz_gender', q: 'You are?', a: ['Man', 'Woman'], ic: ['🧔', '👩'], tall: true },
-    { key: 'quiz_age', q: 'How old are you?', a: ['18 - 21', '22 - 25', '26 - 30', '31+'] },
-    { key: 'quiz_goal', q: 'What’s your main goal right now?',
-      a: ['Start my first online business', 'Break the cycle for my family', 'Stop trading my time for a paycheck', 'Build something I can sell one day', 'Make money online the right way'],
-      ic: ['🚀', '👨‍👩‍👦', '⏰', '🏗️', '⚡'] },
-    { key: 'quiz_why_now', q: 'What’s pushing you to start now?', hint: 'Pick all that apply.', multi: true,
-      a: ['I’m hungry, I want this', 'My parents work too hard', 'Everybody my age is doing stuff online', 'I want to prove people wrong', 'I want something that’s mine'],
-      ic: ['🔥', '👪', '📱', '💪', '🏆'] },
-    { key: 'quiz_tried', q: 'Have you tried ecom or dropshipping before?',
-      a: ['Never, this is my first time', 'I started a store and it flopped', 'I bought a course and didn’t finish it', 'I’ve made some sales'],
-      ic: ['🌱', '🔁', '😮‍💨', '📈'] },
-    { key: 'quiz_time', q: 'How much time per day can you put into this?',
-      a: ['10-30 min (start slow)', '1-2 hours (ideal for progress)', '2-3 hours (serious)', '4+ hours (all in)'],
-      ic: ['⏱️', '🔥', '💪', '🚀'] }
-  ];
-  // One line on the result screen that answers what they said is holding them back.
+  var LAST_Q = 7, LOADER = 8, RESULT = 9;
   var REPLIES = {
     'No tech skills': 'You don’t need tech skills. AI does most of the store build, and my team helps you get set up.',
     'Don’t know what to sell': 'Module 2 shows you how to find a product people already buy again and again.',
@@ -343,157 +437,94 @@ button{cursor:pointer}
     'Not enough time': 'I built mine on the side. An hour or two in the evening is enough to start.',
     'Don’t know where to start': 'Start at Module 1 and go in order. Each one builds on the last.'
   };
-  var LETTERS = 'ABCDEFG';
   var TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-  var card = document.getElementById('card'), head = document.getElementById('head'), intro = document.getElementById('intro');
-  var quiz = document.getElementById('quiz'), stage = document.getElementById('quiz-stage');
-  var bar = document.getElementById('quiz-bar'), back = document.getElementById('quiz-back');
   var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var answers = {}, step = 0, busy = false, fired = {};
+
+  var steps = [].slice.call(document.querySelectorAll('.r-step'));
+  var back = document.getElementById('back'), fill = document.getElementById('fill');
+  var answers = {}, history = [0], current = 0, fired = {};
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // tracking: Meta custom events, each once per page load. Nothing personal is sent.
-  function track(name, std) {
+  function track(name) {
     if (fired[name]) return; fired[name] = true;
     try { if (window.fbq) fbq('trackCustom', name); } catch (e) {}
   }
   function qs() { return location.search || ''; }
-  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function progress() {
-    bar.style.width = (10 + (step / QUESTIONS.length) * 80) + '%';
-    back.disabled = step === 0;
+  function show(n, push) {
+    steps.forEach(function (s) { s.classList.toggle('active', +s.dataset.step === n); });
+    current = n;
+    if (push !== false) history.push(n);
+    back.classList.toggle('show', n >= 1 && n <= LAST_Q);
+    fill.style.width = (n === 0 ? 10 : n <= LAST_Q ? 10 + (n / LAST_Q) * 80 : 100) + '%';
+    window.scrollTo(0, 0);
+    if (n >= 1 && n <= LAST_Q) track('QuizStep' + n);
+    if (n === LOADER) { track('QuizComplete'); try { sessionStorage.setItem('ecom_quiz', JSON.stringify(answers)); } catch (e) {} runLoader(); }
+    if (n === RESULT) showResult();
   }
+  function next() { show(current + 1); }
 
-  function render(dir) {
-    var Q = QUESTIONS[step];
-    var box = el('div', 'q' + (dir === 'back' ? ' is-back' : ''));
-    var id = 'q-' + step;
-    box.appendChild(el('h2', null, esc(Q.q))).id = id;
-    if (Q.lead) box.appendChild(el('p', 'lead', esc(Q.lead)));
-    if (Q.ask) box.appendChild(el('p', 'ask', esc(Q.ask)));
-    if (Q.hint) box.appendChild(el('p', 'hint', esc(Q.hint)));
-    var two = Q.a.length === 2;
-    var list = el('ul', 'choices' + (two ? ' two' : '') + (Q.yn ? ' yn' : '') + (Q.tall ? ' tall' : '') + (Q.multi ? ' multi' : '')); list.setAttribute('aria-labelledby', id);
-    var options = Q.a.slice(); if (Q.other) options.push('Other');
-    options.forEach(function (label, i) {
-      var li = el('li');
-      var mark = two && Q.ic ? '<i class="em" aria-hidden="true">' + Q.ic[i] + '</i>' : Q.ic && Q.ic[i] ? '<kbd class="ico" aria-hidden="true">' + Q.ic[i] + '</kbd>' : '<kbd>' + LETTERS[i] + '</kbd>';
-      var b = el('button', 'choice', mark + '<span>' + esc(label) + '</span><i class="tick">' + TICK + '</i>');
-      b.type = 'button';
-      var prev = answers[Q.key];
-      if (prev === label || (Q.multi && prev && prev.indexOf(label) > -1) || (label === 'Other' && prev && Q.a.indexOf(prev) < 0)) b.classList.add('is-picked');
-      b.addEventListener('click', function () { pick(Q, label, b, box); });
-      li.appendChild(b); list.appendChild(li);
-    });
-    box.appendChild(list);
-    if (Q.multi) {
-      var go = el('button', 'btn btn--ghost go', 'Continue ' + ARROW); go.type = 'button';
-      go.disabled = !(answers[Q.key] && answers[Q.key].length);
-      go.addEventListener('click', function () { if (answers[Q.key] && answers[Q.key].length) advance(box); });
-      box.appendChild(go);
-    }
-    stage.innerHTML = ''; stage.appendChild(box);
-    progress();
-    if (step === 0) track('QuizStart');
-    track('QuizStep' + (step + 1));
-    var r = card.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) quiz.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-  }
-
-  function pick(Q, label, btn, box) {
-    if (busy) return;
-    if (Q.multi) {
-      btn.classList.toggle('is-picked');
-      var sel = Q.a.filter(function (t, i) { return box.querySelectorAll('.choice')[i].classList.contains('is-picked'); });
-      answers[Q.key] = sel;
-      box.querySelector('.go').disabled = !sel.length;
-      return;
-    }
-    box.querySelectorAll('.choice').forEach(function (c) { c.classList.toggle('is-picked', c === btn); });
-    var nd = box.querySelector('.nudge');
-    if (Q.nudge && label === Q.nudge.on) {
-      if (!nd) {
-        nd = el('div', 'nudge', esc(Q.nudge.text) + '<button class="btn btn--ghost" type="button">' + esc(Q.nudge.btn) + ' ' + ARROW + '</button>');
-        nd.querySelector('button').addEventListener('click', function () { answers[Q.key] = 'Yes'; advance(box); });
-        box.appendChild(nd);
-      }
-      return;
-    }
-    if (nd) nd.remove();
-    if (label === 'Other') { askOther(Q, box); return; }
-    var o = box.querySelector('.other'); if (o) o.remove();
-    answers[Q.key] = label;
-    advance(box);
-  }
-
-  function askOther(Q, box) {
-    if (box.querySelector('.other')) { box.querySelector('.other input').focus(); return; }
-    var wrap = el('form', 'other');
-    var prev = answers[Q.key] && Q.a.indexOf(answers[Q.key]) < 0 ? answers[Q.key] : '';
-    wrap.innerHTML = '<label class="sr-only" for="q-other">Tell me what you do</label>' +
-      '<input class="field" id="q-other" type="text" maxlength="80" placeholder="Type your answer" value="' + esc(prev) + '">' +
-      '<button class="btn btn--ghost" type="submit">Next ' + ARROW + '</button>';
-    box.appendChild(wrap);
-    var input = wrap.querySelector('input'); input.focus();
-    wrap.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = input.value.trim();
-      if (!v) { input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      answers[Q.key] = v; advance(box);
-    });
-    input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); });
-  }
-
-  function advance(box) {
-    busy = true;
-    setTimeout(function () {
-      box.classList.add('is-leaving');
-      setTimeout(function () {
-        busy = false; step++;
-        if (step >= QUESTIONS.length) { finish(); return; }
-        render('next');
-      }, calm ? 0 : 200);
-    }, calm ? 0 : 320);
-  }
-
-  back.addEventListener('click', function () { if (busy || step === 0) return; step--; render('back'); });
-
-  document.addEventListener('keydown', function (e) {
-    if (quiz.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-    var i = LETTERS.indexOf(String(e.key).toUpperCase());
-    if (i < 0) return;
-    var b = stage.querySelectorAll('.choice')[i];
-    if (b) { e.preventDefault(); b.click(); }
+  back.addEventListener('click', function () {
+    if (history.length < 2) return;
+    history.pop();
+    show(history[history.length - 1], false);
   });
 
-  function finish() {
-    track('QuizComplete');
-    bar.style.width = '100%'; back.disabled = true;
-    try { sessionStorage.setItem('ecom_quiz', JSON.stringify(answers)); } catch (e) {}
+  [].forEach.call(document.querySelectorAll('[data-go=next]'), function (b) {
+    b.addEventListener('click', function () {
+      if (current === 0) track('QuizStart');
+      if (b.hasAttribute('data-commit')) answers.quiz_commit = 'Yes';
+      next();
+    });
+  });
 
+  steps.forEach(function (step) {
+    var q = step.dataset.q, type = step.dataset.type;
+    if (!q) return;
+    var opts = [].slice.call(step.querySelectorAll('.r-opt'));
+    var cont = step.querySelector('.r-next');
+    opts.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        if (type === 'multi') {
+          opt.classList.toggle('sel');
+          answers[q] = opts.filter(function (o) { return o.classList.contains('sel'); }).map(function (o) { return o.dataset.v; });
+          cont.disabled = answers[q].length === 0;
+          return;
+        }
+        opts.forEach(function (o) { o.classList.toggle('sel', o === opt); });
+        answers[q] = opt.dataset.v;
+        var nudge = document.getElementById('nudge');
+        if (q === 'quiz_commit' && opt.dataset.v === 'No') { nudge.classList.add('show'); return; }
+        if (q === 'quiz_commit') nudge.classList.remove('show');
+        setTimeout(next, 220);
+      });
+    });
+  });
 
-    var lines = ['Your answers are saved', 'Your starting point is mapped', 'Your free program is unlocked'];
-    var box = el('div', 'checking'); box.setAttribute('role', 'status');
-    box.innerHTML = '<div class="ring" aria-hidden="true"></div><h2>Checking Your Answers</h2><ul class="checklist">' +
-      lines.map(function (l) { return '<li><i>' + TICK + '</i>' + l + '</li>'; }).join('') + '</ul>';
-    stage.innerHTML = ''; stage.appendChild(box);
-    box.querySelectorAll('li').forEach(function (li, i) { setTimeout(function () { li.classList.add('is-in'); }, calm ? 0 : 450 + i * 520); });
-    setTimeout(showResult, calm ? 300 : 2300);
+  function runLoader() {
+    var pct = document.getElementById('pct'), lfill = document.getElementById('lfill');
+    var l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+    l1.classList.remove('on'); l2.classList.remove('on');
+    var p = 0;
+    var id = setInterval(function () {
+      p = Math.min(100, p + 2);
+      pct.textContent = p + '%'; lfill.style.width = p + '%';
+      if (p >= 20) l1.classList.add('on');
+      if (p >= 70) l2.classList.add('on');
+      if (p >= 100) { clearInterval(id); setTimeout(function () { if (current === LOADER) show(RESULT); }, 300); }
+    }, calm ? 5 : 60);
   }
 
-  // ---- result: you're a fit + 7-day path --------------------------------------
+  // ---- result: you're a fit + 30-day path (unchanged) --------------------------
   function showResult() {
     track('QuizFit');
-    head.hidden = true; quiz.hidden = true;
     var chips = [];
     if (answers.quiz_time) chips.push(answers.quiz_time.replace(/ \(.*\)$/, '') + ' a day');
     var mapped = chips.length ? '<ul class="mapped"><li>Mapped for</li>' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '';
-    var res = el('div', 'result');
+    var res = document.getElementById('result');
     res.innerHTML =
       '<p class="confirmed"><i>' + TICK + '</i>Quiz done: you’re a fit</p>' +
       '<h1 class="display"><span class="ln">You’re A Fit.</span> <span class="ln">Your <span class="pop">Free Program</span></span> <span class="ln">Is Ready.</span></h1>' +
@@ -501,12 +532,7 @@ button{cursor:pointer}
       GLOW + mapped + (REPLIES[answers.quiz_blocker] ? '<p class="answer">' + REPLIES[answers.quiz_blocker] + '</p>' : '') +
       '<a class="btn" id="unlock" href="' + NEXT_URL + qs() + '">Unlock My Free Program ' + ARROW + '</a>' +
       '<p class="fine">The program is free. The one thing you pay for is the AI tool it uses, and later on a few hundred dollars for ads. A partner pays Ecom MBA when you sign up for that tool. Results vary and are not guaranteed.</p>';
-    card.classList.remove('card--intro');
-    stage.innerHTML = ''; stage.appendChild(res); quiz.hidden = false;
-    quiz.querySelector('.quiz-top').hidden = true;
-    quiz.style.marginTop = '4px';
     document.getElementById('unlock').addEventListener('click', function () { track('QuizUnlockClick'); });
-    window.scrollTo({ top: 0, behavior: 'auto' });
     glow(document.getElementById('glow'));
   }
 
@@ -592,11 +618,11 @@ button{cursor:pointer}
     g.addEventListener('click', play);
   }
 
-  function start() {
-    head.hidden = true;
-    intro.hidden = true; quiz.hidden = false; step = 0; render('next');
-  }
-  document.querySelectorAll('[data-start]').forEach(function (b) { b.addEventListener('click', start); });
+
+  // landing photo fills the space left between the headline and the button
+  var landingPhoto = document.querySelector('.r-step[data-step="0"] .r-photo');
+  function fitPhoto() { if (landingPhoto && current === 0) document.documentElement.style.setProperty('--phTop', Math.round(landingPhoto.getBoundingClientRect().top + scrollY) + 'px'); }
+  fitPhoto(); addEventListener('resize', fitPhoto); if (document.fonts) document.fonts.ready.then(fitPhoto);
 })();
 </script>
 </body>
