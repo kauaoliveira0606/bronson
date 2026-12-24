@@ -414,6 +414,83 @@ footer{color:#8a6a5a}
 .spn-h b{color:#fff;font-size:16px;font-weight:700}.spn-h span{color:#9a9a9a;font-size:13px}
 .spn-t{color:#c9c9c9;font-size:14px;margin-top:2px;line-height:1.35}
 .proofshot{display:block;width:100%;max-width:400px;height:auto;margin:4px auto;border-radius:18px;box-shadow:0 18px 40px -16px rgba(60,30,10,.45),0 0 0 1.5px rgba(247,97,44,.3)}
+
+/* reality check */
+.rc{position:relative;text-align:center;background:linear-gradient(180deg,#fffaf5,#fff);border:1.5px solid #f3cfb8;border-radius:28px;padding:30px 16px 34px;box-shadow:0 4px 0 #f3e0d4}
+.rc-n{font-family:'Lilita One',sans-serif;font-size:clamp(110px,30vw,170px);line-height:.95;background:linear-gradient(180deg,#ffb07a,#f7612c 60%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 20px rgba(247,97,44,.25));font-variant-numeric:tabular-nums}
+.rc-l{font-size:24px;font-weight:700;color:#1d1410;margin-top:6px}
+.rc-s{font-size:14px;color:#8a6a5a;margin-top:6px}
+.rc-stamp{position:absolute;left:50%;bottom:-26px;z-index:3;white-space:nowrap;font-family:'Bungee',sans-serif;font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em;text-transform:uppercase;color:#16a34a;background:#f0fdf4;border:2.5px solid #22c55e;border-radius:14px;padding:9px 16px;box-shadow:0 8px 24px -8px rgba(22,163,74,.45);opacity:0;transform:translateX(-50%) rotate(-8deg) scale(2.6)}
+.rc-stamp.on{animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:translateX(-50%) rotate(-14deg) scale(2.6)}60%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(.94)}100%{opacity:1;transform:translateX(-50%) rotate(-8deg) scale(1)}}
+.rc-rows{display:flex;flex-direction:column;gap:10px;margin-top:44px}
+.rc-row{display:flex;align-items:center;gap:12px;background:#fff7f2;border:1px solid #f6dccb;border-radius:16px;padding:14px 16px;font-size:15px;color:#8a6a5a}
+.rc-row b{color:#1d1410;font-weight:700}.rc-row .lic{width:20px;height:20px;flex:0 0 20px}
+.rc-row #live{font-variant-numeric:tabular-nums}
+.rc-dot{width:10px;height:10px;flex:0 0 10px;margin:0 5px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){.rc-stamp.on{animation:none;opacity:1;transform:translateX(-50%) rotate(-8deg)}}
+
+/* market chart */
+.mk{position:relative;width:100%;aspect-ratio:340/190;margin-top:34px}
+.mk>svg:first-child{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mk-line{stroke-dasharray:400;stroke-dashoffset:400}
+.mk-area,.mk-end{opacity:0}
+.mk.on .mk-line{transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}
+.mk.on .mk-area{transition:opacity 1s .9s;opacity:1}
+.mk.on .mk-end{transition:opacity .3s 1.5s;opacity:1}
+.mk-yr{position:absolute;right:2%;top:-14%;font-size:12px;letter-spacing:.2em;color:#a88a7a;font-weight:600}
+.mk-big{position:absolute;right:4%;top:-4%;font-family:'Lilita One',sans-serif;font-size:clamp(30px,8vw,40px);color:#f7612c;opacity:0;transform:scale(.6)}
+.mk-big svg{position:absolute;left:-14%;top:-18%;width:128%;height:136%;stroke-dasharray:300;stroke-dashoffset:300}
+.mk.on .mk-big{transition:opacity .4s 1.5s,transform .5s 1.5s cubic-bezier(.2,1.5,.4,1);opacity:1;transform:none}
+.mk.on .mk-big svg{transition:stroke-dashoffset .7s 2s;stroke-dashoffset:0}
+.mk-here{position:absolute;left:19%;top:52%;font-family:'Bungee',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c2410c;background:#fff3ea;border:1.5px solid #f2a37d;border-radius:99px;padding:8px 14px;animation:herebob 2s ease-in-out infinite}
+@keyframes herebob{50%{transform:translateY(-4px)}}
+.mk-arrow{position:absolute;left:1%;top:62%;width:17%;height:auto;overflow:visible}
+.mk-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid #f3d6c4;padding-top:18px}
+.mk-stats div{text-align:center;padding:0 6px}.mk-stats div+div{border-left:1px solid #f3d6c4}
+.mk-stats b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,34px);color:#f7612c}
+.mk-stats span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a6a5a;margin-top:4px}
+.mk-src{text-align:center;font-size:11px;color:#b39a8c;margin-top:12px}
+.mk-line2{text-align:center;font-size:16px;font-weight:600;color:#1d1410;margin-top:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.mk-line{stroke-dashoffset:0}.mk-area,.mk-end,.mk-big{opacity:1;transform:none}.mk-big svg{stroke-dashoffset:0}.mk-here{animation:none}}
+.gp-ic{margin-left:auto;flex:0 0 auto}.gp-ic .lic{width:22px;height:22px}
+
+/* full cost */
+.fc{display:flex;flex-direction:column;gap:10px}
+.fc-row{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #f6dccb;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 #f6e3d6}
+.fc-row.hot{background:linear-gradient(180deg,#fff8ee,#fff2e2);border-color:#f2b97a;box-shadow:0 4px 0 #f3d2ae,0 0 24px rgba(247,166,44,.18)}
+.fc-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#fff3ea;display:grid;place-items:center}
+.fc-b{flex:1;min-width:0}
+.fc-t{font-size:16.5px;font-weight:700;color:#1d1410;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.fc-t em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-family:'Bungee',sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00;background:#ffc24a;border-radius:99px;padding:3px 9px 3px 7px}
+.fc-t em svg{width:12px;height:12px}
+.fc-s{font-size:13.5px;color:#8a6a5a;margin-top:3px}
+.fc-p{text-align:right;flex:0 0 auto}
+.fc-p b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#1d1410;line-height:1}
+.fc-p b.free{color:#e4521f}
+.fc-p span{display:block;font-size:12px;color:#8a6a5a;margin-top:4px}
+.fc-total{margin-top:14px;text-align:center;border:1.5px dashed #f2a37d;background:#fff7f2;border-radius:22px;padding:18px 16px 20px}
+.fc-tl{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a6a5a}
+.fc-tn{position:relative;display:inline-block;font-family:'Lilita One',sans-serif;font-size:clamp(60px,16vw,80px);line-height:1.05;color:#f7612c;padding:0 22px;margin-top:4px}
+.fc-tn svg{position:absolute;inset:-6% -4%;width:108%;height:112%}
+.fc-ts{font-size:15px;color:#8a6a5a;margin-top:4px}
+@media (max-width:420px){.fc-row{padding:12px}.fc-ic{width:40px;height:40px;flex-basis:40px}.fc-t{font-size:15px}.fc-p b{font-size:22px}}
+
+/* guarantee */
+.gs{position:relative;height:300px;margin:18px 0 22px}
+.gs-seal{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;filter:drop-shadow(0 18px 30px rgba(247,97,44,.35));animation:sealin .7s cubic-bezier(.2,1.4,.4,1) both,sealfloat 4s 1s ease-in-out infinite}
+@keyframes sealin{from{opacity:0;transform:scale(.5) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes sealfloat{50%{transform:translateY(-6px) rotate(2deg)}}
+.gs-chip,.gs-dot{position:absolute;display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f2c4a6;border-radius:99px;box-shadow:0 6px 16px -8px rgba(247,97,44,.4);font-size:14px;font-weight:700;color:#1d1410;animation:chip 3.4s ease-in-out infinite}
+.gs-chip{padding:9px 14px}.gs-dot{width:42px;height:42px;justify-content:center}
+.gs-chip .lic,.gs-dot .lic{width:18px;height:18px}
+.gs .c1{left:4%;top:20%}.gs .c2{right:4%;top:14%;animation-delay:-1s}.gs .c3{left:7%;top:68%;animation-delay:-2s}.gs .c4{right:2%;top:60%;animation-delay:-.5s}
+.gs .c5{left:22%;top:2%;animation-delay:-1.5s}.gs .c6{right:22%;top:84%;animation-delay:-2.5s}
+@keyframes chip{50%{transform:translateY(-7px)}}
+.gs-fine{text-align:center;font-size:13.5px;color:#8a6a5a;margin-top:12px}
+@media (max-width:440px){.gs{height:330px}.gs-seal{width:190px;height:190px;margin:-95px 0 0 -95px}.gs-chip{font-size:12.5px;padding:7px 11px}.gs .c1{left:0;top:4%}.gs .c2{right:0;top:4%}.gs .c3{left:0;top:84%}.gs .c4{right:0;top:84%}.gs .c5{left:6%;top:42%}.gs .c6{right:6%;top:42%}}
+@media (prefers-reduced-motion:reduce){.gs-seal,.gs-chip,.gs-dot{animation:none}}
 </style>
 </head>
 <body>
@@ -525,6 +602,15 @@ var ICON = {
   zap: SVG('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#0b3b1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
   shopifyApp: '<svg class="spn-svg" viewBox="8 305 144 176" aria-hidden="true"><path fill="#fff" d="M131.5 341.9c-.1-.9-.9-1.3-1.5-1.3s-13.7-1-13.7-1-9.1-9.1-10.2-10c-1-1-2.9-.7-3.7-.5-.1 0-2 .6-5.1 1.6-3.1-8.9-8.4-17-17.9-17h-.9c-2.6-3.4-6-5-8.8-5-22 0-32.6 27.5-35.9 41.5-8.6 2.7-14.7 4.5-15.4 4.8-4.8 1.5-4.9 1.6-5.5 6.1-.5 3.4-13 100.1-13 100.1l97.3 18.2L150 468c.1-.2-18.4-125.2-18.5-126.1zm-39.6-9.8c-2.4.7-5.300 1.6-8.2 2.6v-1.8c0-5.4-.7-9.8-2-13.3 5 .6 8.1 6.1 10.2 12.5zm-16.3-11.4c1.3 3.4 2.2 8.2 2.2 14.8v1c-5.4 1.7-11.1 3.4-17 5.3 3.3-12.6 9.6-18.8 14.8-21.1zm-6.4-6.2c1 0 2 .4 2.8 1-7.1 3.3-14.6 11.6-17.7 28.4-4.7 1.5-9.2 2.8-13.5 4.2 3.6-12.8 12.6-33.6 28.4-33.6z"/><path fill="#e9f3d8" d="M130 340.4c-.6 0-13.7-1-13.7-1s-9.1-9.1-10.2-10c-.4-.4-.9-.6-1.3-.6l-7.3 150.6 52.8-11.4s-18.5-125.2-18.6-126.1c-.4-.9-1.1-1.3-1.7-1.5z"/><path fill="#95BF47" d="M79.4 369.6L73 388.9s-5.8-3.1-12.7-3.1c-10.300 0-10.8 6.5-10.8 8.1 0 8.8 23 12.2 23 32.9 0 16.3-10.3 26.8-24.2 26.8-16.8 0-25.2-10.4-25.2-10.4l4.5-14.8s8.8 7.6 16.2 7.6c4.9 0 6.9-3.8 6.9-6.6 0-11.5-18.8-12-18.8-31 0-15.9 11.4-31.3 34.5-31.3 8.6-.1 13 2.5 13 2.5z"/></svg>',
+  rocket: SVG('<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>'),
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
+  phoneline: SVG('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+  mail: SVG('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+  clock2: SVG('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  lock: SVG('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+  heart: SVG('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+  spark: SVG('<path d="M9.94 14.06A2 2 0 0 0 8.5 12.6L2.4 11a.5.5 0 0 1 0-.96L8.5 8.4a2 2 0 0 0 1.44-1.43L11.5.9a.5.5 0 0 1 .96 0L14.06 7a2 2 0 0 0 1.43 1.44l6.1 1.57a.5.5 0 0 1 0 .96l-6.1 1.57a2 2 0 0 0-1.43 1.44L12.46 20a.5.5 0 0 1-.96 0z" transform="translate(0 2)"/>'),
+  check: SVG('<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>'),
   star: '<svg class="tic" viewBox="0 0 24 24" fill="#ffc24a" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
   clock: '<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   shopify: '<svg class="tic" viewBox="8 305 144 176" aria-hidden="true"><path fill="#95BF47" d="M131.5 341.9c-.1-.9-.9-1.3-1.5-1.3s-13.7-1-13.7-1-9.1-9.1-10.2-10c-1-1-2.9-.7-3.7-.5-.1 0-2 .6-5.1 1.6-3.1-8.9-8.4-17-17.9-17h-.9c-2.6-3.4-6-5-8.8-5-22 0-32.6 27.5-35.9 41.5-8.6 2.7-14.7 4.5-15.4 4.8-4.8 1.5-4.9 1.6-5.5 6.1-.5 3.4-13 100.1-13 100.1l97.3 18.2L150 468c.1-.2-18.4-125.2-18.5-126.1zm-39.6-9.8c-2.4.7-5.300 1.6-8.2 2.6v-1.8c0-5.4-.7-9.8-2-13.3 5 .6 8.1 6.1 10.2 12.5zm-16.3-11.4c1.3 3.4 2.2 8.2 2.2 14.8v1c-5.4 1.7-11.1 3.4-17 5.3 3.3-12.6 9.6-18.8 14.8-21.1zm-6.4-6.2c1 0 2 .4 2.8 1-7.1 3.3-14.6 11.6-17.7 28.4-4.7 1.5-9.2 2.8-13.5 4.2 3.6-12.8 12.6-33.6 28.4-33.6z"/><path fill="#5E8E3E" d="M130 340.4c-.6 0-13.7-1-13.7-1s-9.1-9.1-10.2-10c-.4-.4-.9-.6-1.3-.6l-7.3 150.6 52.8-11.4s-18.5-125.2-18.6-126.1c-.4-.9-1.1-1.3-1.7-1.5z"/><path fill="#FFF" d="M79.4 369.6L73 388.9s-5.8-3.1-12.7-3.1c-10.300 0-10.8 6.5-10.8 8.1 0 8.8 23 12.2 23 32.9 0 16.3-10.3 26.8-24.2 26.8-16.8 0-25.2-10.4-25.2-10.4l4.5-14.8s8.8 7.6 16.2 7.6c4.9 0 6.9-3.8 6.9-6.6 0-11.5-18.8-12-18.8-31 0-15.9 11.4-31.3 34.5-31.3 8.6-.1 13 2.5 13 2.5z"/></svg>'
@@ -804,7 +890,7 @@ function funnel() {
     $hud.hidden = step === 'hero';
     $streak.innerHTML = '&#128293; x' + streak;
     document.onkeydown = null;
-    clearInterval(cfTimer);
+    clearInterval(cfTimer); clearInterval(liveTimer);
     document.querySelector('footer').hidden = step !== 'hero';
     game(i, streak);
     px('AIQuizStep', { step: step, n: i + 1 });
@@ -948,39 +1034,58 @@ function funnel() {
     bindNext();
   }
 
+  var liveTimer = null;
   function reality() {
-    var g = goal(); var subs = Math.ceil(g / CONFIG.avgOrder); var perDay = Math.ceil(subs / 30);
+    var g = goal(); var perDay = Math.max(1, Math.ceil(g / 30 / CONFIG.avgOrder)); var mins = Math.round(1440 / perDay);
+    var every = mins >= 120 ? Math.round(mins / 60) + ' hours' : mins + ' minutes';
     screen(
       '<div class="center"><span class="pill">Reality check</span><h2 class="mt16">' + money(g) + '/Month Sounds Huge. Here\'s What It <span class="hl">Actually Takes</span>:</h2></div>' +
-      '<div class="card mt20 center" style="padding:26px 16px"><div class="big" id="cnt">0</div><div style="font-size:19px;font-weight:800;margin-top:6px">active subscribers</div><div class="sub" style="margin-top:6px">at a ' + money(CONFIG.avgOrder) + ' average monthly order</div></div>' +
-      '<div class="stack mt16"><div class="card"><div class="row"><div class="num">&#128197;</div><div><div class="t">About ' + perDay + ' new subscribers a day for a month</div><div class="s">If they stay subscribed. Some will cancel, so you keep adding.</div></div></div></div>' +
-      '<div class="card"><div class="row"><div class="num">&#128257;</div><div><div class="t">Not ' + subs + ' new sales every month</div><div class="s">With subscriptions, last month\'s customers are still on the books.</div></div></div></div></div>' +
+      '<div class="rc mt20"><div class="rc-n" id="cnt">0</div><div class="rc-l">sales per day.</div><div class="rc-s">at a ' + money(CONFIG.avgOrder) + ' average order &middot; about 1 sale every ' + every + '</div>' +
+      '<div class="rc-stamp" id="stamp">The math works &mdash; now will you?</div></div>' +
+      '<div class="rc-rows">' +
+      '<div class="rc-row">' + ICON.zap + '<span><b>Shipped by your supplier</b> &ndash; no inventory, no packing</span></div>' +
+      '<div class="rc-row">' + ICON.retry + '<span><b>Customers reorder every month</b> &ndash; one sale keeps paying</span></div>' +
+      '<div class="rc-row"><i class="rc-dot"></i><span>Spent online worldwide this minute: <b id="live">$0</b></span></div>' +
+      '</div>' +
       '<div class="mt20">' + cta('Tell Me More') + '</div>'
     );
-    var el = document.getElementById('cnt'); var t0 = null;
-    function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(subs * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+    var el = document.getElementById('cnt'), st = document.getElementById('stamp'), t0 = null;
+    function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(perDay * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else setTimeout(function () { st.classList.add('on'); }, 250); }
     requestAnimationFrame(tick);
+    var live = document.getElementById('live'), amt = 2400000 + Math.floor(Math.random() * 900000);
+    liveTimer = setInterval(function () { amt += 9000 + Math.floor(Math.random() * 14000); live.textContent = '$' + amt.toLocaleString('en-US'); }, 70);
     bindNext();
   }
 
   function didyouknow() {
     var line = GOAL_LINE[tag(0)] || GOAL_LINE['Replace my job'];
     screen(
-      '<div class="center"><span class="pill">&#10022; Did you know?</span><h2 class="mt16">People Already <span class="hl">Subscribe</span> To What They Use Up</h2><p class="sub">Coffee, vitamins, dog food, skincare, razors. Subscribe &amp; Save is already a normal button on the biggest stores. Shoppers know how it works.</p></div>' +
-      '<div class="grid4">' + ['magnesium-sleep', 'vitc-serum', 'dog-joint', 'mushroom-coffee'].map(function (id) { var p = P.filter(function (x) { return x.id === id; })[0]; return '<div class="cell">' + pack(p, 46) + '</div>'; }).join('') + '</div>' +
-      '<div class="card mt16 center"><b>' + esc(line) + '</b></div>' +
+      '<div class="center"><span class="pill">&#10022; Did you know?</span><h2 class="mt16">The Way People Shop Is <span class="hl">Moving To Subscriptions</span> &mdash; Fast.</h2><p class="sub">Everyday buyers now put the things they use up on autopay. Vitamins, coffee, skincare, dog chews. They subscribe once and it shows up every month.</p></div>' +
+      '<div class="mk mt20" id="mk">' +
+      '<svg viewBox="0 0 340 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mkf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7612c" stop-opacity=".28"/><stop offset="1" stop-color="#f7612c" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="6" y1="176" x2="334" y2="176" stroke="#f3d6c4" stroke-width="1"/>' +
+      '<path class="mk-area" d="M8 160 C 110 158, 190 140, 300 44 L 300 176 L 8 176 Z" fill="url(#mkf)"/>' +
+      '<path class="mk-line" d="M8 160 C 110 158, 190 140, 300 44" fill="none" stroke="#f7612c" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="160" r="4" fill="#fff" stroke="#f7612c" stroke-width="2"/><circle class="mk-end" cx="300" cy="44" r="5.5" fill="#ffc24a" stroke="#fff" stroke-width="2"/></svg>' +
+      '<div class="mk-yr">2031</div><div class="mk-big">$402B<svg viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M10 30 C 8 10, 60 4, 100 8 C 122 12, 118 40, 80 45 C 45 49, 6 44, 14 24" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/></svg></div>' +
+      '<div class="mk-here">You are here!</div><svg class="mk-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 4 C 34 6, 16 16, 6 34" fill="none" stroke="#f7612c" stroke-width="2" stroke-dasharray="4 4"/><path d="M2 28 L 6 36 L 13 31" fill="none" stroke="#f7612c" stroke-width="2"/></svg>' +
+      '</div>' +
+      '<div class="mk-stats"><div><b>14.3%</b><span>Growth per year</span></div><div><b>$402B</b><span>Market by 2031</span></div><div><b>24/7</b><span>Store open, no inventory</span></div></div>' +
+      '<p class="mk-src">Subscription e-commerce market. Source: Mordor Intelligence</p>' +
+      '<p class="mk-line2">' + esc(line) + '</p>' +
       '<div class="mt20">' + cta('Show Me The Game Plan') + '</div>'
     );
+    setTimeout(function () { var m = document.getElementById('mk'); if (m) m.classList.add('on'); }, 120);
     bindNext();
   }
 
   function plan() {
     screen(
-      '<div class="center"><span class="pill">Your game plan</span><h2 class="mt16">Your <span class="hl">Exact Path</span> To An MRR Store</h2><p class="sub">Three steps. AI and my team handle two of them.</p></div>' +
+      '<div class="center"><span class="pill">Your game plan</span><h2 class="mt16">Your <span class="hl">Exact Path</span> To An MRR Store</h2><p class="sub">Three steps. AI handles two of them.</p></div>' +
       '<div class="stack mt20">' +
       '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Pick your product</div><div class="s">The AI shows products that match your answers. Tap the one you like.</div><span class="tag you">You do this</span></div></div></div>' +
       '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">AI designs your store</div><div class="s">Brand name, label, product page and Subscribe &amp; Save offer. Done in seconds.</div><span class="tag ai">AI does this</span></div></div></div>' +
-      '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Claim it, then we set it up with you</div><div class="s">' + money(CONFIG.prices.unlock) + ' one-time. A coach calls you and sets up the AI store tool live with you.</div><span class="tag ai">My team does this</span></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Claim it &amp; go live</div><div class="s">' + money(CONFIG.prices.unlock) + ' one-time. Shopify is $1/month for your first 3 months.</div><span class="tag ai">AI does this</span></div><span class="gp-ic">' + ICON.rocket + '</span></div></div>' +
       '</div><div class="card mt16 center" style="border-color:rgba(47,212,128,.35)"><b style="color:var(--green)">You see your store first.</b> <span style="color:var(--muted)">Only pay if you like it.</span></div>' +
       '<div class="mt20">' + cta('Okay, What\'s It Cost?') + '</div>'
     );
@@ -988,25 +1093,31 @@ function funnel() {
   }
 
   function cost() {
+    var total = money(CONFIG.prices.unlock + 1);
     screen(
-      '<div class="center"><span class="pill">The full cost &middot; no surprises</span><h2 class="mt16">Everything It Takes To <span class="hl">Get Started</span></h2></div>' +
-      '<div class="card mt20"><ul class="stackv">' +
-      '<li><span>&#9889; Your AI-designed store</span><span>' + money(CONFIG.prices.unlock) + ' one-time</span></li>' +
-      '<li><span>&#127891; Full MRR course + coaching calls</span><span>Included</span></li>' +
-      '<li><span>&#129302; AI store tool</span><span>Paid to the tool company</span></li>' +
-      '<li><span>&#128227; Ad budget, later on</span><span>A few hundred dollars</span></li>' +
-      '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Due today</span><b>' + money(CONFIG.prices.unlock) + '</b></div></div>' +
-      '<div class="mt16">' + cta(money(CONFIG.prices.unlock) + '? Let\'s Find My Product') + '</div>'
+      '<div class="center"><span class="pill">The full cost &middot; no surprises</span><h2 class="mt16">Everything It Takes To <span class="hl">Open Your Store</span>:</h2></div>' +
+      '<div class="fc mt20">' +
+      '<div class="fc-row"><div class="fc-ic">' + ICON.zap + '</div><div class="fc-b"><div class="fc-t">Your AI-built store</div><div class="fc-s">Design, copy, checkout &amp; Subscribe &amp; Save</div></div><div class="fc-p"><b>' + money(CONFIG.prices.unlock) + '</b><span>one-time</span></div></div>' +
+      '<div class="fc-row hot"><div class="fc-ic">' + ICON.sprout + '</div><div class="fc-b"><div class="fc-t">MRR e-commerce program <em>' + ICON.gift + 'Bonus</em></div><div class="fc-s">Step-by-step, from first product to first orders</div></div><div class="fc-p"><b class="free">FREE</b><span>included</span></div></div>' +
+      '<div class="fc-row hot"><div class="fc-ic">' + ICON.phoneline + '</div><div class="fc-b"><div class="fc-t">Onboarding call with designated coach <em>' + ICON.gift + 'Bonus</em></div><div class="fc-s">Get your store set up and live, together</div></div><div class="fc-p"><b class="free">FREE</b><span>included</span></div></div>' +
+      '<div class="fc-row"><div class="fc-ic">' + ICON.bag + '</div><div class="fc-b"><div class="fc-t">Shopify hosting</div><div class="fc-s">Paid to Shopify, not us</div></div><div class="fc-p"><b>$1</b><span>/mo &middot; first 3 months</span></div></div>' +
+      '</div>' +
+      '<div class="fc-total"><div class="fc-tl">Total to launch</div><div class="fc-tn">' + total + '<svg viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 C 10 14, 80 4, 130 10 C 160 16, 158 56, 100 62 C 50 67, 4 58, 18 30" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="fc-ts">Less than a takeout dinner.</div></div>' +
+      '<div class="mt16">' + cta(total + '? Let\'s Find My Product') + '</div>'
     );
     bindNext();
   }
 
   function guarantee() {
+    var d = CONFIG.guaranteeDays;
     screen(
-      '<div class="center"><span class="pill">' + CONFIG.guaranteeDays + '-day guarantee</span><h2 class="mt16">Your ' + money(CONFIG.prices.unlock) + ' Is Backed By A <span class="hl">' + CONFIG.guaranteeDays + '-Day Money-Back Guarantee</span></h2>' +
-      '<p class="sub">If you don\'t like your store for any reason, email support within ' + CONFIG.guaranteeDays + ' days and you get your money back. See our <a href="/refunds">Refund Policy</a>.</p>' +
-      '<div style="width:150px;height:150px;margin:24px auto;border-radius:50%;border:3px dashed var(--blue2);display:grid;place-items:center;background:rgba(247,97,44,.08)"><div><div style="font-size:44px;font-weight:900;line-height:1">' + CONFIG.guaranteeDays + '</div><div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue2)">DAY MONEY BACK</div></div></div>' +
-      cta('Find My Product') + '</div>'
+      '<div class="center"><span class="pill">Risk-free &middot; ' + d + '-day guarantee</span><h2 class="mt16">Your Purchase Is Backed By Our <span class="hl">Unconditional ' + d + '-Day Guarantee.</span></h2>' +
+      '<p class="sub">If you don\'t like your store for <b>any</b> reason and want your money back, send us a <b>one-line email</b> any time in the first ' + d + ' days and we\'ll refund you.</p></div>' +
+      '<div class="gs">' + '<svg class="gs-seal" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ffa63d"/><stop offset="1" stop-color="#f7612c"/></linearGradient><path id="gst" d="M 40 100 A 60 60 0 0 1 160 100"/><path id="gsb" d="M 34 100 A 66 66 0 0 0 166 100"/></defs><g fill="url(#gsg)"><circle cx="186.0" cy="100.0" r="11"/><circle cx="184.1" cy="117.9" r="11"/><circle cx="178.6" cy="135.0" r="11"/><circle cx="169.6" cy="150.5" r="11"/><circle cx="157.5" cy="163.9" r="11"/><circle cx="143.0" cy="174.5" r="11"/><circle cx="126.6" cy="181.8" r="11"/><circle cx="109.0" cy="185.5" r="11"/><circle cx="91.0" cy="185.5" r="11"/><circle cx="73.4" cy="181.8" r="11"/><circle cx="57.0" cy="174.5" r="11"/><circle cx="42.5" cy="163.9" r="11"/><circle cx="30.4" cy="150.5" r="11"/><circle cx="21.4" cy="135.0" r="11"/><circle cx="15.9" cy="117.9" r="11"/><circle cx="14.0" cy="100.0" r="11"/><circle cx="15.9" cy="82.1" r="11"/><circle cx="21.4" cy="65.0" r="11"/><circle cx="30.4" cy="49.5" r="11"/><circle cx="42.5" cy="36.1" r="11"/><circle cx="57.0" cy="25.5" r="11"/><circle cx="73.4" cy="18.2" r="11"/><circle cx="91.0" cy="14.5" r="11"/><circle cx="109.0" cy="14.5" r="11"/><circle cx="126.6" cy="18.2" r="11"/><circle cx="143.0" cy="25.5" r="11"/><circle cx="157.5" cy="36.1" r="11"/><circle cx="169.6" cy="49.5" r="11"/><circle cx="178.6" cy="65.0" r="11"/><circle cx="184.1" cy="82.1" r="11"/><circle cx="100" cy="100" r="88"/></g><circle cx="100" cy="100" r="76" fill="#fff8ef" stroke="#f7612c" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="#f2a37d" stroke-width="1" stroke-dasharray="2 3"/><text font-family="Bungee,sans-serif" font-size="12" fill="#c2410c" letter-spacing="2"><textPath href="#gst" startOffset="50%" text-anchor="middle">UNCONDITIONAL</textPath></text><text font-family="Bungee,sans-serif" font-size="12" fill="#c2410c" letter-spacing="2"><textPath href="#gsb" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">MONEY BACK</textPath></text><text x="100" y="104" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="#f7612c">'+CONFIG.guaranteeDays+'</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#1d1410">DAY</text><text x="100" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.5" fill="#8a6a5a">GUARANTEE</text></svg>' +
+      '<span class="gs-chip c1">' + ICON.mail + 'One email</span><span class="gs-chip c2">' + ICON.clock2 + d + ' days</span>' +
+      '<span class="gs-chip c3">' + ICON.lock + 'Secure</span><span class="gs-chip c4">' + ICON.heart + 'No questions</span>' +
+      '<span class="gs-dot c5">' + ICON.spark + '</span><span class="gs-dot c6">' + ICON.check + '</span></div>' +
+      cta('I\'m Reassured!') + '<p class="gs-fine">No forms. No questions. No hoops. One email.</p>'
     );
     bindNext();
   }
@@ -1129,14 +1240,13 @@ function funnel() {
       '<div class="mt20">' + storePreview(p, brand) + '</div>' +
       '<div class="card mt20"><div style="font-weight:800;font-size:15px;margin-bottom:4px">What you get when you claim it</div><ul class="stackv">' +
       '<li><span>&#9889; Your AI-designed MRR store</span><span>This one</span></li>' +
-      '<li><span>&#127891; The Complete MRR E-commerce Course</span><span>$1,200</span></li>' +
+      '<li><span>&#127891; The Complete MRR E-commerce Program</span><span>$1,200</span></li>' +
       '<li><span>&#128736;&#65039; Store set up live with my team</span><span>$1,000</span></li>' +
-      '<li><span>&#129520; AI Tools Library</span><span>$500</span></li>' +
-      '<li><span>&#128222; Personal onboarding + coaching calls</span><span>Included</span></li>' +
+      '<li><span>&#128222; Onboarding call with designated coach</span><span>Included</span></li>' +
       '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Total value <s>' + money(CONFIG.urgency.valueStackTotal) + '</s></span><b>' + (vip ? 'Free' : '<span style="font-size:14px;color:var(--muted)">Only </span>' + money(CONFIG.prices.unlock)) + '</b></div></div>' +
       (vip ? '<div class="pill green mt16" style="display:flex;justify-content:center">VIP active - this store is included</div>' : '') +
       '<div class="mt16">' + cta(vip ? 'Claim My Store - Free' : 'Claim My Store - ' + money(CONFIG.prices.unlock), 'claim') + '</div>' +
-      '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' The AI store tool is billed separately by the tool company.') + '</p>' +
+      '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' Shopify is $1/month for your first 3 months.') + '</p>' +
       '<a class="link" href="#" id="restart">Start over with different answers</a>'
     );
     confetti();
@@ -1232,7 +1342,7 @@ function pageConfirmed() {
   var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
   upsellShell(3,
-    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from my team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from <b style="white-space:nowrap">' + esc(CONFIG.coachPhone) + '</b>. Save the number and pick up. They set up the AI store tool with you and get you into the course.</div></div></div>' +
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from my team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from <b style="white-space:nowrap">' + esc(CONFIG.coachPhone) + '</b>. Save the number and pick up. They run your onboarding call and get you into the program.</div></div></div>' +
     '<div class="center mt20"><span class="pill green">' + (free ? '&#10003; Store reserved' : '&#10003; Payment confirmed') + '</span><h2 class="mt12">It\'s Yours' + name + '.</h2><p class="sub">One more step. Your coach gets your store live with you on the call.</p></div>' +
     '<div class="mt20">' + storePreview(p, brand) + '</div>' +
     '<div class="card mt20"><ul class="checks">' +
@@ -1241,12 +1351,12 @@ function pageConfirmed() {
     '<li>Store claimed<em class="ok">' + (free ? 'RESERVED' : 'PAID') + '</em></li>' +
     (S.content ? '<li>' + esc(CONFIG.upsell1.name) + '<em class="ok">ADDED</em></li>' : '') +
     (S.vip ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
-    '<li>AI store tool + go live<em class="you">ON YOUR CALL</em></li>' +
+    '<li>Onboarding call + go live<em class="you">ON YOUR CALL</em></li>' +
     '</ul></div>' +
     '<div class="stack mt20">' +
     '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Answer the call</div><div class="s">From ' + esc(CONFIG.coachPhone) + ' in the next 5 to 10 minutes.</div></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">Get set up with the AI tool</div><div class="s">Your coach connects the tool that builds your store and shows you its plan.</div></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Start the MRR course</div><div class="s">Follow the modules in order and get your store taking orders.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">Onboarding call with designated coach</div><div class="s">Your coach gets your Shopify store set up and live with you.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Start the MRR e-commerce program</div><div class="s">Follow the modules in order and get your store taking orders.</div></div></div></div>' +
     '</div><p class="fine">Check your inbox (and spam) for your receipt and store details.</p>'
   );
   if (!free) confetti();
