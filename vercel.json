@@ -5,6 +5,10 @@
       "destination": "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
     },
     {
+      "source": "/ai/(oto|oto-2|confirmed)",
+      "destination": "/ai/index.html"
+    },
+    {
       "source": "/portal",
       "destination": "https://bronson-portal.vercel.app/portal"
     },

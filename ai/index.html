@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI Builds Your Subscription Store | Ecom MBA</title>
+<meta name="description" content="Answer a few quick questions. AI matches you with a product people reorder every month and designs your store. See it before you pay." />
+<link rel="icon" type="image/png" href="/ecom-mark-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<!-- Meta Pixel (Ecom MBA) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','916226760764876');fbq('track','PageView');
+</script>
+<!-- Whop tracking (same scope as /base44) -->
+<script>
+!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_jiQZ0uCr9AAj7O");whop.track("page");
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b14;--bg2:#0d1424;--card:#111a2e;--card2:#16213a;--line:rgba(255,255,255,.09);
+  --text:#f3f6fb;--muted:#9aa6bd;--quiet:#6c7891;
+  --blue:#1A83F2;--blue2:#5cb0ff;--green:#2fd480;--red:#ff5d5d;--gold:#ffc24a;
+  --r:18px;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:var(--blue2)}
+.bgglow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(600px 400px at 50% -10%,rgba(26,131,242,.28),transparent 70%),
+  radial-gradient(500px 360px at 100% 100%,rgba(26,131,242,.10),transparent 70%)}
+.app{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.back{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.back[hidden]{visibility:hidden;display:grid}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.logo img{width:26px;height:26px;border-radius:7px}
+.logo .ai{font-size:10px;font-weight:800;background:var(--blue);color:#fff;border-radius:6px;padding:2px 6px}
+.streak{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.bar{height:3px;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .5s ease}
+main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;justify-content:center}
+.screen{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--blue2);background:rgba(26,131,242,.12);border:1px solid rgba(26,131,242,.35);border-radius:99px;padding:6px 12px}
+.pill.green{color:var(--green);background:rgba(47,212,128,.1);border-color:rgba(47,212,128,.35)}
+.center{text-align:center}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(30px,8vw,44px)}
+h2{font-size:clamp(25px,6.6vw,34px)}
+.hl{background:linear-gradient(90deg,var(--blue2),#9fd2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;margin-top:12px}
+.sub b{color:var(--text)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;background:linear-gradient(180deg,#2b93ff,#1572d6);color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 30px -8px rgba(26,131,242,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.cta .arr{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.22);display:grid;place-items:center;font-size:16px}
+.link{display:block;margin:14px auto 0;color:var(--quiet);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.fine{color:var(--quiet);font-size:11.5px;line-height:1.5;text-align:center;margin-top:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(26,131,242,.5)}
+.opt.sel{border-color:var(--blue);background:rgba(26,131,242,.12)}
+.opt .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:20px}
+.opt .t{font-weight:700;font-size:15.5px}
+.opt .s{color:var(--muted);font-size:12.5px;margin-top:3px}
+.opt .dot{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 20px}
+.opt.sel .dot{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:rgba(26,131,242,.15);color:var(--blue2);display:grid;place-items:center;font-weight:800;font-size:14px}
+.row .t{font-weight:700;font-size:15px}
+.row .s{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 7px;margin-top:8px}
+.tag.you{background:rgba(255,194,74,.12);color:var(--gold)}
+.tag.ai{background:rgba(47,212,128,.12);color:var(--green)}
+.notif{display:flex;gap:10px;align-items:center;background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.notif .app{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#06210f;font-weight:900;font-size:14px;min-height:0}
+.notif .nt{font-size:12.5px;font-weight:700}
+.notif .ns{font-size:11.5px;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp .col{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--card)}
+.cmp .col.win{border-color:var(--blue);background:rgba(26,131,242,.08)}
+.cmp h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cmp .col.win h4{color:var(--blue2)}
+.cmp .k{font-size:10.5px;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+.cmp .v{font-size:13.5px;font-weight:700;margin-top:3px}
+.cmp .col:not(.win) .v{color:var(--muted)}
+.big{font-size:clamp(70px,22vw,104px);font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff,#8cc6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.circles{position:relative;width:250px;height:250px;margin:18px auto 6px}
+.circles span{position:absolute;width:130px;height:130px;border-radius:50%;border:1.5px solid rgba(92,176,255,.55);background:rgba(26,131,242,.07);display:flex;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--blue2);padding:18px}
+.circles .c1{left:60px;top:0;align-items:flex-start;justify-content:center}
+.circles .c2{left:0;top:60px;align-items:center;justify-content:flex-start}
+.circles .c3{left:120px;top:60px;align-items:center;justify-content:flex-end}
+.circles .c4{left:60px;top:120px;align-items:flex-end;justify-content:center}
+.circles .you{position:absolute;left:95px;top:95px;width:60px;height:60px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:0 0 30px rgba(26,131,242,.7)}
+.scan li{list-style:none;display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--quiet);font-size:14px;font-weight:600;transition:color .3s}
+.scan li.done{color:var(--text)}
+.scan li .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;flex:0 0 20px}
+.scan li.done .ck{background:var(--green);border-color:var(--green);color:#06210f}
+.scan li.on .ck{border-color:var(--blue2);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 4px 30px}
+.chips span{font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;background:var(--card2);color:var(--blue2);border:1px solid var(--line)}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .4s ease}
+/* product packs */
+.pack{--c:#1A83F2;--c2:#0d4f99;--lab:#fff;position:relative;margin:0 auto}
+.pack .body{position:absolute;inset:0;border-radius:18px 18px 22px 22px;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:inset -10px 0 20px rgba(0,0,0,.25),inset 8px 0 14px rgba(255,255,255,.12),0 18px 30px -12px rgba(0,0,0,.6)}
+.pack .lid{position:absolute;left:12%;right:12%;top:-12%;height:16%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f2f2f2,#bdbdbd)}
+.pack .label{position:absolute;left:9%;right:9%;top:26%;bottom:18%;border-radius:10px;background:var(--lab);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
+.pack .label .b{font-size:var(--fb,11px);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.pack .label .n{font-size:var(--fn,8px);font-weight:700;margin-top:3px;color:#333;line-height:1.15}
+.pack .label .q{font-size:var(--fq,6.5px);font-weight:600;margin-top:3px;color:#666;letter-spacing:.05em;text-transform:uppercase}
+.pack.bottle .body{border-radius:14px}
+.pack.bottle .lid{left:32%;right:32%;top:-22%;height:24%;background:linear-gradient(180deg,#222,#000)}
+.pack.pouch .body{border-radius:10px 10px 18px 18px}
+.pack.pouch .lid{left:0;right:0;top:0;height:9%;border-radius:10px 10px 0 0;background:rgba(0,0,0,.25)}
+.pack.tin .body{border-radius:12px}
+.pack.tin .lid{left:-3%;right:-3%;top:-6%;height:12%;border-radius:8px;background:linear-gradient(180deg,#e9e9e9,#a9a9a9)}
+.packs{display:flex;justify-content:center;align-items:flex-end;gap:14px;height:170px;margin-top:26px}
+.packs .pack{animation:float 4s ease-in-out infinite}
+.packs .pack:nth-child(2){animation-delay:-1.3s}.packs .pack:nth-child(3){animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* product card */
+.pcard{background:var(--card);border:1px solid rgba(26,131,242,.3);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(26,131,242,.45)}
+.pcard .stage{height:210px;display:grid;place-items:center;background:radial-gradient(260px 180px at 50% 60%,rgba(26,131,242,.22),transparent 70%),var(--bg2);position:relative}
+.pcard .stage .badge{position:absolute;left:12px;top:12px}
+.pcard .stage .cnt{position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;color:var(--muted);background:rgba(0,0,0,.45);border-radius:99px;padding:5px 9px}
+.pcard .info{padding:16px}
+.pcard .cat{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+.pcard .nm{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.pcard .bl{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv .k{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--quiet)}
+.kv .v{font-size:15px;font-weight:800;margin-top:4px}
+.statrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.statrow span{font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;background:var(--bg2);border:1px solid var(--line)}.st-m{color:var(--green)}.st-t{color:var(--blue2)}.st-r{color:var(--gold)}
+.timer{position:sticky;top:64px;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(40,12,16,.92);border:1px solid rgba(255,93,93,.45);color:#ffb3b3;border-radius:12px;padding:10px;font-size:13px;font-weight:700}.timer b{color:#fff;font-variant-numeric:tabular-nums;font-size:15px}
+.addrate{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green);background:rgba(47,212,128,.1);border:1px solid rgba(47,212,128,.35);border-radius:99px;padding:6px 12px;margin-top:12px}
+.price s{color:var(--quiet);font-size:20px;font-weight:700}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mtags span{font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;background:rgba(47,212,128,.1);color:var(--green)}
+.mtags span.alt{background:var(--card2);color:var(--muted)}
+.btn2{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px}
+/* form */
+.field{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:54px}
+.field:focus-within{border-color:var(--blue)}
+.field input,.field select{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0}
+.field select{flex:0 0 auto;color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:12.5px;margin:-4px 2px 0;display:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--quiet);text-align:left}
+.consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
+.mini{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mini .lock{margin-left:auto;font-size:11px;font-weight:800;color:var(--green)}
+/* store preview */
+.phone{max-width:300px;margin:0 auto;border-radius:34px;border:8px solid #1c2537;background:#fff;color:#111;overflow:hidden;box-shadow:0 40px 80px -30px rgba(26,131,242,.55)}
+.phone .url{background:#eef1f6;font-size:10.5px;color:#556;padding:7px 10px;text-align:center;font-weight:600}
+.phone .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eee}
+.phone .nav b{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.phone .nav span{font-size:10px;color:#777}
+.phone .hero{padding:18px 14px 4px;display:grid;place-items:center}
+.phone .pi{padding:6px 14px 16px}
+.phone .pt{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.phone .pp{font-size:12px;color:#555;margin-top:4px}
+.phone .sub-opt{border:1.5px solid #111;border-radius:10px;padding:9px 10px;margin-top:10px;font-size:12px;display:flex;justify-content:space-between;font-weight:700}
+.phone .sub-opt.off{border-color:#ddd;color:#666;font-weight:600;margin-top:6px}
+.phone .atc{margin-top:10px;background:#111;color:#fff;border-radius:10px;text-align:center;padding:11px;font-size:13px;font-weight:800}
+.phone ul{margin-top:10px;font-size:11px;color:#444;padding-left:16px;line-height:1.7}
+.stackv li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.stackv li span:first-child{display:flex;gap:8px}
+.stackv li span:last-child{color:var(--muted);font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.total s{color:var(--quiet);font-weight:700}
+.total b{font-size:28px;font-weight:900}
+.steps3{display:flex;justify-content:center;gap:8px;align-items:center;font-size:11px;font-weight:700;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em}
+.steps3 .s{display:flex;align-items:center;gap:6px}
+.steps3 .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:11px}
+.steps3 .s.ok .d{background:var(--green);border-color:var(--green);color:#06210f}
+.steps3 .s.on{color:var(--text)}
+.steps3 .s.on .d{border-color:var(--blue);color:var(--blue2)}
+.steps3 .ln{width:22px;height:1.5px;background:var(--line)}
+.price{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:14px}
+.price b{font-size:44px;font-weight:900;letter-spacing:-.03em}
+.checks li{list-style:none;display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.checks li em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em}
+.checks .ok{color:var(--green)}.checks .you{color:var(--gold)}
+.callbox{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,194,74,.4);background:rgba(255,194,74,.07);border-radius:16px;padding:14px}
+.callbox .t{font-weight:800;font-size:15px}
+.callbox .s{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.callbox .s b{color:var(--text)}
+.wins{display:grid;gap:10px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.win .h{font-weight:800;font-size:16px}
+.win .w{color:var(--muted);font-size:13px;margin-top:4px}
+.stars{color:var(--gold);letter-spacing:2px}
+.testbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffc24a;color:#2b1d00;font-size:12px;font-weight:800;text-align:center;padding:6px}
+footer{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:10px 18px 26px;color:var(--quiet);font-size:10.5px;line-height:1.55;text-align:center}
+footer a{color:var(--quiet)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.grid4 .cell{height:92px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:end center;padding-bottom:10px}
+</style>
+</head>
+<body>
+<div class="bgglow"></div>
+<div class="app">
+  <header class="top">
+    <div class="topin">
+      <button class="back" id="back" aria-label="Go back" hidden>&#8249;</button>
+      <div class="logo"><img src="/ecom-mark-180.png" alt="" />Ecom MBA <span class="ai">AI</span></div>
+      <div class="streak" id="streak" hidden>&#128293; x0</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <main id="main"></main>
+  <footer>
+    &copy; <span id="yr"></span> Ad Ventur (dba Ecom MBA) &middot; <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a><br />
+    Income disclaimer: results are not typical and are not a guarantee of earnings. Revenue goals and example math on this page are illustrations, not projections. Most new stores take time and many never make money. This is an educational program, not a business opportunity. Not affiliated with or endorsed by Meta or any platform mentioned. You must be 18 or older.
+  </footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   CONFIG - edit this block
+   checkout: Whop checkout links for each product. Leave '' until ready.
+     - unlock  : $20 store claim. In Whop, set its after-purchase redirect to
+                 https://ecom-mba.com/ai/oto
+     - upsell1 : Upsell 1. Redirect to https://ecom-mba.com/ai/oto-2?u1=1
+     - upsell2 : Upsell 2. Redirect to https://ecom-mba.com/ai/confirmed?u2=1
+   If unlock is empty, "Claim my store" runs the free path (lead + coach call).
+   If an upsell link is empty, that upsell page is skipped.
+   Add ?test=1 to any /ai URL to click through every page without paying.
+   Upsell copy: replace every [BRACKETED] placeholder in upsell1 / upsell2.
+   {product} and {brand} are filled in with the visitor's pick.
+   ===================================================================== */
+var CONFIG = {
+  checkout: { unlock: '', upsell1: '', upsell2: '' },
+  prices: { unlock: 20 },
+  coachPhone: '(517) 695-6714',
+  /* Money-back guarantee screen + lines. Kept at 0 because /terms says
+     "ALL SALES ARE FINAL". Set to 30 only after the terms offer that refund. */
+  guaranteeDays: 0,
+  avgOrder: 40,               /* example monthly order used in the reality math */
+  leadEndpoint: '/api/collect-lead',
+  leadWebhook: 'lt',          /* n8n webhook key in /api/collect-lead (same one /mrr uses) */
+
+  urgency: {
+    countdownMinutes: 5,      /* reveal-page "store reserved" timer; 0 hides it */
+    catalogSize: 151,         /* "Product 1 of 151" and the scan counter */
+    valueStackTotal: 3000     /* crossed-out total on the reveal page */
+  },
+
+  upsell1: {
+    name: '[UPSELL 1 NAME]',
+    pill: 'One-time offer &middot; only on this page',
+    headline: '[UPSELL 1 HEADLINE] For {product}',
+    sub: '[UPSELL 1 SUBHEADLINE - one or two lines on what this adds to their store and why now.]',
+    withoutTitle: 'Without it',
+    without: ['[Pain point 1]', '[Pain point 2]', '[Pain point 3]'],
+    withTitle: '[UPSELL 1 NAME]',
+    with: ['[What they get 1] for {brand}', '[What they get 2]', '[What they get 3]'],
+    price: 29,
+    compare: 299,             /* crossed-out price; 0 hides it */
+    addRate: 84,              /* "84% of store owners add this"; 0 hides it */
+    cta: 'Add [UPSELL 1 NAME]',
+    decline: 'No thanks, I\'ll skip this'
+  },
+
+  upsell2: {
+    name: '[UPSELL 2 NAME]',
+    pill: 'VIP upgrade &middot; one-time',
+    headline: '[UPSELL 2 HEADLINE]',
+    sub: '[UPSELL 2 SUBHEADLINE - one or two lines on the upgrade.]',
+    showProductGrid: true,    /* grid of product jars under the headline */
+    withoutTitle: 'Standard',
+    without: ['[Standard limit 1]', '[Standard limit 2]', '[Standard limit 3]'],
+    withTitle: '[UPSELL 2 NAME]',
+    with: ['[What they get 1]', '[What they get 2]', '[What they get 3]'],
+    price: 49,
+    compare: 480,
+    addRate: 78,
+    cta: 'Yes, Add [UPSELL 2 NAME]',
+    decline: 'No thanks, one store is enough',
+    makesNextStoreFree: true  /* buyers who come back get "Claim My Store - Free" */
+  }
+};
+CONFIG.prices.upsell1 = CONFIG.upsell1.price;
+CONFIG.prices.upsell2 = CONFIG.upsell2.price;
+
+/* ---------------------------------------------------------------- data */
+var Q = [
+  { key: 'goal', pill: 'Question 1 of 5', title: 'What\'s Your <span class="hl">Main Goal</span> With A Store?', sub: 'The AI uses this to pick the right product for you.',
+    opts: [
+      { ic: '&#128176;', t: 'Steady side income', s: 'Extra money on top of my job', tag: 'Side income' },
+      { ic: '&#128188;', t: 'Replace my paycheck', s: 'Match what my job pays me', tag: 'Replace my job' },
+      { ic: '&#127991;&#65039;', t: 'Build a brand I can sell', s: 'Something with real exit value', tag: 'Exit' },
+      { ic: '&#128081;', t: 'No ceiling', s: 'Grow it as big as it can go', tag: 'Uncapped' }
+    ], note: 'Your goal guides the match. It is not an income promise.' },
+  { key: 'exp', pill: 'Question 2 of 5', title: 'Have You Ever <span class="hl">Sold Online</span>?', sub: 'No wrong answers. The AI adjusts to your level.',
+    opts: [
+      { ic: '&#127793;', t: 'Brand new to this', s: 'Good. AI does the heavy lifting', tag: 'Beginner' },
+      { ic: '&#128257;', t: 'Started a store, it flopped', s: 'Usually the one-sale model, not you', tag: 'Tried before' },
+      { ic: '&#128722;', t: 'Made a few sales', s: 'Now make them come back monthly', tag: 'A few sales' },
+      { ic: '&#128200;', t: 'Already selling', s: 'Add revenue that repeats', tag: 'Already selling' }
+    ] },
+  { key: 'time', pill: 'Question 3 of 5', title: 'How Much <span class="hl">Time</span> Can You Put In?', sub: 'Subscription orders renew on their own once they\'re set up.',
+    opts: [
+      { ic: '&#9201;&#65039;', t: '10-30 minutes a day', s: 'Start slow', tag: '10-30 min/day' },
+      { ic: '&#127769;', t: 'A few nights a week', s: 'Evenings and weekends around my job', tag: 'A few nights' },
+      { ic: '&#128187;', t: '1-2 hours a day', s: 'Steady progress', tag: '1-2 hrs/day' },
+      { ic: '&#128293;', t: 'All in', s: 'Build it as fast as possible', tag: 'All in' }
+    ] },
+  { key: 'niche', pill: 'Question 4 of 5', title: 'Which Kind Of Product Would You <span class="hl">Rather Sell</span>?', sub: 'Every option is something people use up and reorder.',
+    opts: [
+      { ic: '&#128170;', t: 'Health and fitness', s: 'Gummies, powders, drink mixes', tag: 'Health & fitness', niche: 'health' },
+      { ic: '&#10024;', t: 'Beauty and skincare', s: 'Serums, balms, daily care', tag: 'Beauty & skincare', niche: 'beauty' },
+      { ic: '&#128054;', t: 'Pets', s: 'Chews and treats owners buy every month', tag: 'Pets', niche: 'pets' },
+      { ic: '&#9749;', t: 'Coffee and wellness', s: 'Blends and daily rituals', tag: 'Coffee & wellness', niche: 'coffee' },
+      { ic: '&#127922;', t: 'Not sure, match me', s: 'Let the AI pick from everything', tag: 'Open to anything', niche: 'any' }
+    ] },
+  { key: 'rev', pill: 'Question 5 of 5 - the big one', title: 'What Monthly Revenue Would Feel Like A <span class="hl">Win</span>?', sub: 'Be honest. The AI is about to show you the math.',
+    opts: [
+      { ic: '&#128181;', t: '$5,000 / month', s: 'A serious side income', tag: '$5,000/mo', goal: 5000 },
+      { ic: '&#128640;', t: '$10,000 / month', s: 'Goodbye, day job', tag: '$10,000/mo', goal: 10000 },
+      { ic: '&#128142;', t: '$25,000 / month', s: 'A real brand', tag: '$25,000/mo', goal: 25000 },
+      { ic: '&#128081;', t: '$50,000+ / month', s: 'Exit territory', tag: '$50,000/mo', goal: 50000 }
+    ], note: 'This is your goal, not a projection. Revenue is not profit, and most new stores take months to get traction. Many never reach these numbers.' },
+  { key: 'why', pill: 'Your big why', title: 'What Changes When You Hit <span class="hl">{amount} A Month</span>?', sub: 'What\'s the real reason you want this?',
+    opts: [
+      { ic: '&#128737;&#65039;', t: 'No more money stress', s: 'Bills paid without checking my account', tag: 'Money stress' },
+      { ic: '&#9200;', t: 'Leave my 9-to-5 behind', s: 'No alarm clock, no boss', tag: 'Quit 9-to-5' },
+      { ic: '&#128106;', t: 'Take care of my family', s: 'Never say "we can\'t afford that"', tag: 'Family' },
+      { ic: '&#127942;', t: 'Prove I could do it', s: 'Show everyone who doubted me', tag: 'Prove it' }
+    ] },
+  { key: 'reward', pill: 'The first win', title: 'How Will You <span class="hl">Reward Yourself</span>?', sub: 'When your first subscription orders come in, what\'s step one?',
+    opts: [
+      { ic: '&#9992;&#65039;', t: 'Book a real vacation', s: 'Flights booked, zero stress', tag: 'Travel' },
+      { ic: '&#127873;', t: 'Spoil the people I love', s: 'Dinners and gifts without checking prices', tag: 'Generosity' },
+      { ic: '&#128717;&#65039;', t: 'Buy the thing I keep putting off', s: 'Finally', tag: 'Treat' },
+      { ic: '&#128274;', t: 'Lock it into savings', s: 'Kill debt, build a safety net', tag: 'Security' }
+    ] }
+];
+
+/* ease: 3 = easiest for beginners / low time */
+var P = [
+  { id: 'magnesium-sleep', niche: 'health', name: 'Magnesium Sleep Gummies', cat: 'Nightly gummy', shape: 'jar', price: 34, cycle: '30-day jar', why: 'People take one every night. The jar runs out in a month, so it reorders.', ease: 3, c: '#5b5bd6', c2: '#2d2d8a' },
+  { id: 'creatine-gummies', niche: 'health', name: 'Creatine Gummies', cat: 'Daily fitness gummy', shape: 'jar', price: 39, cycle: '30-day jar', why: 'Gym-goers take it daily and buy it on repeat.', ease: 3, c: '#ff7a45', c2: '#b8401a' },
+  { id: 'greens-powder', niche: 'health', name: 'Daily Greens Powder', cat: 'Morning drink mix', shape: 'pouch', price: 44, cycle: '30 servings', why: 'A morning habit. One scoop a day empties the pouch in a month.', ease: 2, c: '#3fae5c', c2: '#1d6b33' },
+  { id: 'electrolytes', niche: 'health', name: 'Electrolyte Drink Mix', cat: 'Hydration sticks', shape: 'pouch', price: 32, cycle: '30 sticks', why: 'Used daily by people who train, work outside or travel.', ease: 2, c: '#18a7c9', c2: '#0b6a82' },
+  { id: 'collagen', niche: 'health', name: 'Collagen Peptides', cat: 'Daily powder', shape: 'jar', price: 42, cycle: '30 servings', why: 'Stirred into coffee every morning. Steady monthly reorders.', ease: 2, c: '#e0a46a', c2: '#9c6430' },
+  { id: 'vitc-serum', niche: 'beauty', name: 'Vitamin C Glow Serum', cat: 'Daily face serum', shape: 'bottle', price: 36, cycle: '30-day bottle', why: 'A daily step in a skincare routine. One bottle lasts about a month.', ease: 3, c: '#ffb020', c2: '#c27200' },
+  { id: 'tallow-balm', niche: 'beauty', name: 'Whipped Tallow Balm', cat: 'Daily moisturizer', shape: 'tin', price: 32, cycle: '6-week tin', why: 'Used morning and night, then reordered.', ease: 3, c: '#d9c2a3', c2: '#8f7350' },
+  { id: 'scalp-serum', niche: 'beauty', name: 'Scalp Care Serum', cat: 'Daily hair care', shape: 'bottle', price: 38, cycle: '30-day bottle', why: 'Part of a daily routine, bought monthly.', ease: 2, c: '#9c6bd6', c2: '#5a3591' },
+  { id: 'lip-mask', niche: 'beauty', name: 'Overnight Lip Mask', cat: 'Nightly lip care', shape: 'tin', price: 22, cycle: '45-day tin', why: 'Low price, used every night, easy add-on order.', ease: 2, c: '#ff6b8b', c2: '#b8304f' },
+  { id: 'dog-joint', niche: 'pets', name: 'Dog Joint Support Chews', cat: 'Daily dog chew', shape: 'pouch', price: 36, cycle: '30-day bag', why: 'Owners give one a day. The bag runs out monthly.', ease: 3, c: '#2f80ed', c2: '#1a4f99' },
+  { id: 'dog-probiotic', niche: 'pets', name: 'Dog Probiotic Chews', cat: 'Daily dog chew', shape: 'pouch', price: 34, cycle: '30-day bag', why: 'A daily treat owners keep buying.', ease: 3, c: '#27ae60', c2: '#14683a' },
+  { id: 'calming-chews', niche: 'pets', name: 'Calming Chews For Dogs', cat: 'Daily dog chew', shape: 'jar', price: 32, cycle: '30-day jar', why: 'Bought on repeat by owners of anxious dogs.', ease: 2, c: '#8e7cc3', c2: '#4f3f86' },
+  { id: 'cat-dental', niche: 'pets', name: 'Cat Dental Treats', cat: 'Daily cat treat', shape: 'pouch', price: 24, cycle: '30-day pouch', why: 'Cheap, daily and easy to subscribe to.', ease: 2, c: '#f2994a', c2: '#a85a14' },
+  { id: 'mushroom-coffee', niche: 'coffee', name: 'Mushroom Coffee Blend', cat: 'Daily coffee', shape: 'pouch', price: 38, cycle: '30 cups', why: 'People drink it every morning. A bag lasts about a month.', ease: 3, c: '#6d4c41', c2: '#3b2620' },
+  { id: 'matcha', niche: 'coffee', name: 'Ceremonial Matcha', cat: 'Daily tea ritual', shape: 'tin', price: 34, cycle: '30 servings', why: 'A daily ritual that reorders monthly.', ease: 2, c: '#7cb342', c2: '#45701c' },
+  { id: 'protein-coffee', niche: 'coffee', name: 'Protein Coffee', cat: 'Morning coffee + protein', shape: 'jar', price: 42, cycle: '30 servings', why: 'Replaces a daily coffee run. Steady monthly orders.', ease: 2, c: '#a1887f', c2: '#5d4037' }
+];
+var NICHE_LABEL = { health: 'Health & fitness', beauty: 'Beauty & skincare', pets: 'Pets', coffee: 'Coffee & wellness' };
+var BRANDS = {
+  health: ['Northline', 'Steady', 'Daybreak', 'Kindred', 'Summit', 'Evenwell'],
+  beauty: ['Glowhaus', 'Lumen', 'Velvet', 'Bare Ritual', 'Softwell', 'Halo'],
+  pets: ['Good Pup', 'Pawsome', 'Tailwind', 'Furtherly', 'Happy Hound', 'Wagwell'],
+  coffee: ['Morning Ritual', 'Groundwell', 'Daily Grind', 'Slow Pour', 'Brewhaus', 'Kettle & Co']
+};
+var GOAL_LINE = {
+  'Side income': 'Your store sells exactly this kind of product, and renewals run while you\'re at your day job.',
+  'Replace my job': 'Your store sells exactly this kind of product, so each month starts with the customers you already have.',
+  'Exit': 'Your store sells exactly this kind of product, and steady monthly revenue is what brand buyers look for.',
+  'Uncapped': 'Your store sells exactly this kind of product, and new subscribers stack on top of the ones you have.'
+};
+
+/* --------------------------------------------------------------- state */
+var LS = 'ecom_ai_funnel_v1';
+var S = load();
+function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+var qs = new URLSearchParams(location.search);
+var TEST = qs.get('test') === '1' || sessionStorage.getItem('ai_test') === '1';
+if (qs.get('test') === '1') sessionStorage.setItem('ai_test', '1');
+if (qs.get('test') === '0') { sessionStorage.removeItem('ai_test'); TEST = false; }
+if (TEST) { var tb = document.createElement('div'); tb.className = 'testbar'; tb.textContent = 'TEST MODE - no payments, no purchase events. Add ?test=0 to leave.'; document.body.appendChild(tb); }
+
+/* capture UTMs once */
+(function () {
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'];
+  var got = {}; var any = false;
+  keys.forEach(function (k) { var v = qs.get(k); if (v) { got[k] = v; any = true; } });
+  if (any) { S.utm = got; save(); }
+})();
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+function px(ev, data) { try { if (window.fbq && !TEST) fbq('trackCustom', ev, data || {}); } catch (e) {} }
+function pxStd(ev, data) { try { if (window.fbq && !TEST) fbq('track', ev, data || {}); } catch (e) {} }
+function wt(ev) { try { if (window.whop && !TEST) whop.track(ev); } catch (e) {} }
+function hash(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) | 0; } return Math.abs(h); }
+
+var $main = document.getElementById('main');
+var $back = document.getElementById('back');
+var $bar = document.getElementById('bar');
+var $streak = document.getElementById('streak');
+
+/* --------------------------------------------------------------- routing */
+var path = location.pathname.replace(/\/+$/, '') || '/ai';
+if (path === '/ai/oto') return pageOto1();
+if (path === '/ai/oto-2') return pageOto2();
+if (path === '/ai/confirmed') return pageConfirmed();
+funnel();
+
+/* ===================================================================== FUNNEL */
+function funnel() {
+  var STEPS = ['hero', 'calibrate', 'q0', 'q1', 'q2', 'dayinlife', 'q3', 'howmrr', 'advantage', 'network', 'q4', 'q5', 'q6', 'reality', 'didyouknow', 'plan', 'cost', 'guarantee', 'scan', 'products', 'email', 'build', 'reveal'];
+  if (!(CONFIG.guaranteeDays > 0)) STEPS.splice(STEPS.indexOf('guarantee'), 1);
+  var NOBACK = { hero: 1, scan: 1, build: 1, reveal: 1 };
+  S.answers = S.answers || [null, null, null, null, null, null, null];
+  var step = 'hero';
+  var pIndex = 0;
+
+  /* returning visitor logic */
+  var fresh = S.at && (Date.now() - S.at < 3 * 60 * 60 * 1000);
+  if (S.paid && !TEST) step = 'hero';
+  else if (fresh && S.productId && S.lead && S.brand) step = 'reveal';
+
+  function go(s) { step = s; render(); window.scrollTo(0, 0); }
+  function next() { go(STEPS[STEPS.indexOf(step) + 1]); }
+  $back.onclick = function () {
+    var i = STEPS.indexOf(step);
+    if (i > 0 && !NOBACK[step]) go(STEPS[i - 1]);
+  };
+
+  function goal() { var a = S.answers[4]; return a == null ? 10000 : Q[4].opts[a].goal; }
+  function tag(i) { var a = S.answers[i]; return a == null ? null : Q[i].opts[a].tag; }
+  function tags() { var out = []; for (var i = 0; i < Q.length; i++) { var t = tag(i); if (t) out.push(t); } return out; }
+
+  function ranked() {
+    var nA = S.answers[3]; var niche = nA == null ? 'any' : Q[3].opts[nA].niche;
+    var beginner = S.answers[1] == null || S.answers[1] <= 1;
+    var lowTime = S.answers[2] == null || S.answers[2] <= 1;
+    var list = P.map(function (p) {
+      var score = 0; var why = [];
+      if (niche !== 'any' && p.niche === niche) { score += 100; why.push(NICHE_LABEL[p.niche]); }
+      if (beginner && p.ease === 3) { score += 20; why.push('Beginner-friendly'); }
+      if (lowTime && p.ease === 3) { score += 10; why.push('Fits your time'); }
+      if (!beginner && p.ease === 2) { score += 8; }
+      score += p.ease;
+      return { p: p, score: score, why: why, match: niche === 'any' || p.niche === niche };
+    });
+    list.sort(function (a, b) { return b.score - a.score; });
+    return list;
+  }
+
+  function product() { for (var i = 0; i < P.length; i++) if (P[i].id === S.productId) return P[i]; return P[0]; }
+
+  function render() {
+    var i = STEPS.indexOf(step);
+    $bar.style.width = Math.round(i / (STEPS.length - 1) * 100) + '%';
+    $back.hidden = NOBACK[step] || i <= 0;
+    var streak = S.answers.filter(function (a) { return a != null; }).length;
+    $streak.hidden = step === 'hero';
+    $streak.innerHTML = '&#128293; x' + streak;
+    px('AIQuizStep', { step: step, n: i + 1 });
+    if (step.charAt(0) === 'q') return renderQ(Number(step.slice(1)));
+    ({ hero: hero, calibrate: calibrate, dayinlife: dayinlife, howmrr: howmrr, advantage: advantage, network: network, reality: reality, didyouknow: didyouknow, plan: plan, cost: cost, guarantee: guarantee, scan: scan, products: products, email: email, build: build, reveal: reveal })[step]();
+  }
+
+  function screen(html) { $main.innerHTML = '<div class="screen">' + html + '</div>'; }
+  function cta(label, id) { return '<button class="cta" id="' + (id || 'next') + '">' + label + ' <span class="arr">&rarr;</span></button>'; }
+  function bindNext(fn) { var b = document.getElementById('next'); if (b) b.onclick = fn || next; }
+
+  /* ---- screens ---- */
+  function hero() {
+    var back = S.paid && !TEST;
+    var ps = [P[0], P[13], P[9]];
+    screen(
+      '<div class="center">' +
+      (back ? '<div class="card mt8" style="text-align:left"><b>Welcome back.</b> <span style="color:var(--muted)">Your store is already claimed.</span> <a href="/ai/confirmed">See your next steps &rarr;</a></div><div class="mt16"></div>' : '') +
+      '<span class="pill">Done-For-You AI Subscription Stores</span>' +
+      '<h1 class="mt16">AI Builds Your <span class="hl">Subscription Store</span> (Before You Pay)</h1>' +
+      '<p class="sub">Answer a few quick questions. The AI matches you with a product people <b>reorder every month</b>, then designs your store. See it before you pay a cent.</p>' +
+      '<div class="packs">' + pack(ps[0], 88, 'jar') + pack(ps[1], 104) + pack(ps[2], 88) + '</div>' +
+      '<div class="mt24">' + cta('Start Building') + '</div>' +
+      '<p class="fine">Under 60 seconds &middot; no card needed to see your store</p>' +
+      '</div>'
+    );
+    bindNext();
+  }
+
+  function calibrate() {
+    screen(
+      '<div class="center"><span class="pill">60-second matching</span>' +
+      '<h2 class="mt16">Before The AI Starts <span class="hl">Building Your Store</span></h2>' +
+      '<p class="sub">It needs <b>a few quick answers</b> about your goals and your situation. No typing. Takes about 45 seconds.</p>' +
+      '<div class="circles"><span class="c1">GOALS</span><span class="c2">SKILLS</span><span class="c3">TIME</span><span class="c4">INTERESTS</span><div class="you">YOU</div></div>' +
+      cta('Start The Quiz') + '</div>'
+    );
+    bindNext();
+  }
+
+  function renderQ(n) {
+    var q = Q[n];
+    var title = q.title.replace('{amount}', money(goal()));
+    var html = '<div class="center"><span class="pill">' + q.pill + '</span><h2 class="mt16">' + title + '</h2><p class="sub">' + q.sub + '</p></div><div class="stack mt20">';
+    q.opts.forEach(function (o, k) {
+      html += '<button class="opt' + (S.answers[n] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="ic">' + o.ic + '</span><span><div class="t">' + o.t + '</div><div class="s">' + esc(o.s) + '</div></span><span class="dot"></span></button>';
+    });
+    html += '</div>' + (q.note ? '<p class="fine">' + q.note + '</p>' : '');
+    screen(html);
+    Array.prototype.forEach.call($main.querySelectorAll('.opt'), function (b) {
+      b.onclick = function () {
+        S.answers[n] = Number(b.getAttribute('data-k')); save();
+        b.classList.add('sel');
+        setTimeout(next, 220);
+      };
+    });
+  }
+
+  function dayinlife() {
+    screen(
+      '<div class="center"><span class="pill">A day with an MRR store</span><h2 class="mt16">Imagine Starting The Month <span class="hl">Not At Zero</span></h2><p class="sub">What a normal Tuesday can look like once a subscription store is set up.</p></div>' +
+      '<div class="stack mt20">' +
+      '<div class="card"><div class="row"><div class="num">&#9728;&#65039;</div><div><div class="t">8:15 AM - Coffee</div><div class="s">Overnight, subscription orders renewed on their own.</div><div class="notif"><div class="app">$</div><div><div class="nt">3 subscriptions renewed</div><div class="ns">Orders sent to your supplier to ship</div></div></div></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">&#127860;</div><div><div class="t">12:30 PM - Lunch</div><div class="s">You check which ad brought in new subscribers. Ten minutes, done.</div></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">&#127769;</div><div><div class="t">8:00 PM - After work</div><div class="s">A customer who ordered in March just renewed again. You did nothing new to get that sale.</div></div></div></div>' +
+      '</div><div class="mt20">' + cta('Show Me How This Works') + '</div>' +
+      '<p class="fine">An illustration of how subscriptions work, not an income claim. Results vary with your product, effort, ad spend and market. Many people make no money.</p>'
+    );
+    bindNext();
+  }
+
+  function howmrr() {
+    var ex = CONFIG.avgOrder;
+    screen(
+      '<div class="center"><span class="pill">How MRR works</span><h2 class="mt16">How A Subscription Store Works, <span class="hl">In Plain English</span></h2></div>' +
+      '<div class="stack mt20">' +
+      '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">A customer picks Subscribe &amp; Save</div><div class="s">They buy a product they use up, like a 30-day jar, and get a discount for subscribing.</div></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">It ships again every month</div><div class="s">The card is billed again automatically. They can skip or cancel anytime.</div></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">You don\'t start from zero</div><div class="s">Example math: one ' + money(ex) + ' subscriber who stays 6 months is ' + money(ex * 6) + ' from one customer you paid to get once.</div></div></div></div>' +
+      '</div><div class="notif"><div class="app">$</div><div><div class="nt">Subscription renewed &middot; ' + money(ex) + '.00</div><div class="ns">Magnesium Sleep Gummies &middot; month 4</div></div></div>' +
+      '<div class="mt20">' + cta('Got It') + '</div><p class="fine">Example numbers only. Your prices, costs and how long customers stay will differ.</p>'
+    );
+    bindNext();
+  }
+
+  function advantage() {
+    screen(
+      '<div class="center"><span class="pill">The difference</span><h2 class="mt16">One-Sale Stores vs <span class="hl">MRR Stores</span></h2><p class="sub">Why most stores feel like starting over every morning.</p></div>' +
+      '<div class="cmp mt20">' +
+      '<div class="col"><h4>&#10005; One-sale store</h4><div class="k">Each customer buys</div><div class="v">Once</div><div class="k">Next month</div><div class="v">Back to zero</div><div class="k">Products</div><div class="v">Test 50, hope one hits</div><div class="k">Exit value</div><div class="v">Hard to sell</div></div>' +
+      '<div class="col win"><h4>&#10003; MRR store</h4><div class="k">Each customer buys</div><div class="v">Every month they stay</div><div class="k">Next month</div><div class="v">Starts with your subscribers</div><div class="k">Products</div><div class="v">One proven product</div><div class="k">Exit value</div><div class="v">Recurring revenue is what buyers want</div></div>' +
+      '</div><div class="card mt16 center"><b>Same work to get a customer.</b> <span style="color:var(--muted)">One model sells to them once. The other can sell to them every month.</span></div>' +
+      '<div class="mt20">' + cta('That Makes Sense') + '</div>'
+    );
+    bindNext();
+  }
+
+  function network() {
+    screen(
+      '<div class="center"><span class="pill">Ecom MBA students</span><h2 class="mt16">Students Are Already <span class="hl">Building MRR Brands</span></h2><p class="sub">Most started with no audience and no ecommerce experience.</p></div>' +
+      '<div class="wins mt20">' +
+      '<div class="win"><div class="h">509 orders in one month</div><div class="w">Ryan &middot; new monthly record in February</div></div>' +
+      '<div class="win"><div class="h">105 orders in his first 90 days</div><div class="w">Layman &middot; building monthly recurring revenue</div></div>' +
+      '<div class="win"><div class="h">$1,200 to $6,500 a month</div><div class="w">Kaleb &middot; "The month over month growth has been nuts"</div></div>' +
+      '<div class="win center"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.8 star rated on Whop</b></div>' +
+      '</div><div class="mt20">' + cta('Continue') + '</div><p class="fine">Individual student results. Not typical and not a guarantee. Most people who start do not get these results.</p>'
+    );
+    bindNext();
+  }
+
+  function reality() {
+    var g = goal(); var subs = Math.ceil(g / CONFIG.avgOrder); var perDay = Math.ceil(subs / 30);
+    screen(
+      '<div class="center"><span class="pill">Reality check</span><h2 class="mt16">' + money(g) + '/Month Sounds Huge. Here\'s What It <span class="hl">Actually Takes</span>:</h2></div>' +
+      '<div class="card mt20 center" style="padding:26px 16px"><div class="big" id="cnt">0</div><div style="font-size:19px;font-weight:800;margin-top:6px">active subscribers</div><div class="sub" style="margin-top:6px">at a ' + money(CONFIG.avgOrder) + ' average monthly order</div></div>' +
+      '<div class="stack mt16"><div class="card"><div class="row"><div class="num">&#128197;</div><div><div class="t">About ' + perDay + ' new subscribers a day for a month</div><div class="s">If they stay subscribed. Some will cancel, so you keep adding.</div></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">&#128257;</div><div><div class="t">Not ' + subs + ' new sales every month</div><div class="s">With subscriptions, last month\'s customers are still on the books.</div></div></div></div></div>' +
+      '<div class="mt20">' + cta('Tell Me More') + '</div><p class="fine">Example math, not a forecast. It ignores product costs, ad spend, fees and cancellations. Most stores take time and many never reach this.</p>'
+    );
+    var el = document.getElementById('cnt'); var t0 = null;
+    function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(subs * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+    bindNext();
+  }
+
+  function didyouknow() {
+    var line = GOAL_LINE[tag(0)] || GOAL_LINE['Replace my job'];
+    screen(
+      '<div class="center"><span class="pill">&#10022; Did you know?</span><h2 class="mt16">People Already <span class="hl">Subscribe</span> To What They Use Up</h2><p class="sub">Coffee, vitamins, dog food, skincare, razors. Subscribe &amp; Save is already a normal button on the biggest stores. Shoppers know how it works.</p></div>' +
+      '<div class="grid4">' + ['magnesium-sleep', 'vitc-serum', 'dog-joint', 'mushroom-coffee'].map(function (id) { var p = P.filter(function (x) { return x.id === id; })[0]; return '<div class="cell">' + pack(p, 46) + '</div>'; }).join('') + '</div>' +
+      '<div class="card mt16 center"><b>' + esc(line) + '</b></div>' +
+      '<div class="mt20">' + cta('Show Me The Game Plan') + '</div>'
+    );
+    bindNext();
+  }
+
+  function plan() {
+    screen(
+      '<div class="center"><span class="pill">Your game plan</span><h2 class="mt16">Your <span class="hl">Exact Path</span> To An MRR Store</h2><p class="sub">Three steps. AI and my team handle two of them.</p></div>' +
+      '<div class="stack mt20">' +
+      '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Pick your product</div><div class="s">The AI shows products that match your answers. Tap the one you like.</div><span class="tag you">You do this</span></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">AI designs your store</div><div class="s">Brand name, label, product page and Subscribe &amp; Save offer. Done in seconds.</div><span class="tag ai">AI does this</span></div></div></div>' +
+      '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Claim it, then we set it up with you</div><div class="s">' + money(CONFIG.prices.unlock) + ' one-time. A coach calls you and sets up the AI store tool live with you.</div><span class="tag ai">My team does this</span></div></div></div>' +
+      '</div><div class="card mt16 center" style="border-color:rgba(47,212,128,.35)"><b style="color:var(--green)">You see your store first.</b> <span style="color:var(--muted)">Only pay if you like it.</span></div>' +
+      '<div class="mt20">' + cta('Okay, What\'s It Cost?') + '</div>'
+    );
+    bindNext();
+  }
+
+  function cost() {
+    screen(
+      '<div class="center"><span class="pill">The full cost &middot; no surprises</span><h2 class="mt16">Everything It Takes To <span class="hl">Get Started</span></h2></div>' +
+      '<div class="card mt20"><ul class="stackv">' +
+      '<li><span>&#9889; Your AI-designed store</span><span>' + money(CONFIG.prices.unlock) + ' one-time</span></li>' +
+      '<li><span>&#127891; Full MRR course + coaching calls</span><span>Included</span></li>' +
+      '<li><span>&#129302; AI store tool</span><span>Paid to the tool company</span></li>' +
+      '<li><span>&#128227; Ad budget, later on</span><span>A few hundred dollars</span></li>' +
+      '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Due today</span><b>' + money(CONFIG.prices.unlock) + '</b></div></div>' +
+      '<p class="fine">The AI tool company pays me a commission when you sign up for it. That\'s how the course and coaching are included. Your coach shows you the tool\'s plan on the call so nothing surprises you.</p>' +
+      '<div class="mt16">' + cta(money(CONFIG.prices.unlock) + '? Let\'s Find My Product') + '</div>'
+    );
+    bindNext();
+  }
+
+  function guarantee() {
+    screen(
+      '<div class="center"><span class="pill">' + CONFIG.guaranteeDays + '-day guarantee</span><h2 class="mt16">Your ' + money(CONFIG.prices.unlock) + ' Is Backed By A <span class="hl">' + CONFIG.guaranteeDays + '-Day Money-Back Guarantee</span></h2>' +
+      '<p class="sub">If you don\'t like your store for any reason, email support within ' + CONFIG.guaranteeDays + ' days and you get your money back. See the refund terms on our <a href="/terms#refund-policy">terms</a>.</p>' +
+      '<div style="width:150px;height:150px;margin:24px auto;border-radius:50%;border:3px dashed var(--blue2);display:grid;place-items:center;background:rgba(26,131,242,.08)"><div><div style="font-size:44px;font-weight:900;line-height:1">' + CONFIG.guaranteeDays + '</div><div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue2)">DAY MONEY BACK</div></div></div>' +
+      cta('Find My Product') + '</div>'
+    );
+    bindNext();
+  }
+
+  function scan() {
+    var t = tags();
+    var total = CONFIG.urgency.catalogSize;
+    var items = ['Scanning ' + total + ' products people reorder every month', 'Filtering for your interests', 'Matching your answers', 'Ranking by fit with your time and experience', 'Locking in your top matches'];
+    var html = '<div class="center"><span class="pill">AI matching</span><h2 class="mt16" id="scanh">Finding Your <span class="hl">Best Product</span>&hellip;</h2>' +
+      '<p class="sub"><b id="scnt">0</b> of ' + total + ' products scanned</p></div><ul class="scan card mt20">';
+    items.forEach(function (it, k) {
+      html += '<li id="si' + k + '"><span class="ck">&#10003;</span>' + it + '</li>';
+      if (k === 2 && t.length) html += '<div class="chips">' + t.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+    });
+    html += '</ul><div class="prog mt16"><i id="sp"></i></div>';
+    screen(html);
+    var t0 = Date.now(), dur = items.length * 1000;
+    (function count() {
+      var el = document.getElementById('scnt'); if (!el || step !== 'scan') return;
+      var pr = Math.min(1, (Date.now() - t0) / dur);
+      el.textContent = Math.round(total * pr);
+      if (pr < 1) requestAnimationFrame(count);
+    })();
+    var k = 0;
+    function stepScan() {
+      if (k > 0) { var prev = document.getElementById('si' + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); } }
+      var bar = document.getElementById('sp'); if (bar) bar.style.width = (k / items.length * 100) + '%';
+      if (k >= items.length) { var h = document.getElementById('scanh'); if (h) h.innerHTML = '<span class="hl">' + ranked().filter(function (x) { return x.match; }).length + ' Matches Found</span>'; setTimeout(function () { if (step === 'scan') next(); }, 700); return; }
+      var cur = document.getElementById('si' + k); if (cur) cur.classList.add('on');
+      k++; setTimeout(function () { if (step === 'scan') stepScan(); }, 1000);
+    }
+    stepScan();
+  }
+
+  function products() {
+    var list = ranked();
+    var cur = list[pIndex % list.length];
+    var p = cur.p;
+    var subPrice = (p.price * 0.85).toFixed(2);
+    var st = stats(p, pIndex % list.length, cur.match);
+    screen(
+      '<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Products</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the blue button to build your store.</p></div>' +
+      '<div class="pcard mt16"><div class="stage"><span class="badge pill ' + (cur.match ? 'green' : '') + '">' + (cur.match ? '&#10003; Matches you' : 'Also popular') + '</span><span class="cnt">Product ' + ((pIndex % list.length) + 1) + ' of ' + CONFIG.urgency.catalogSize + '</span>' + pack(p, 120) + '</div>' +
+      '<div class="info"><div class="statrow"><span class="st-m">' + st.match + '% match</span><span class="st-t">&#128200; Trending +' + st.trend + '%</span><span class="st-r">&#128293; ' + st.reserved + ' reserved today</span></div><div class="cat">' + esc(p.cat) + '</div><div class="nm">' + esc(p.name) + '</div><div class="bl">' + esc(p.why) + '</div>' +
+      '<div class="kv"><div><div class="k">Example price</div><div class="v">' + money(p.price) + '/mo</div></div><div><div class="k">Subscribe &amp; Save</div><div class="v">$' + subPrice + '/mo</div></div><div><div class="k">Supply</div><div class="v">' + esc(p.cycle) + '</div></div><div><div class="k">Category</div><div class="v">' + esc(NICHE_LABEL[p.niche]) + '</div></div></div>' +
+      '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a strong reorder product</span>') + '</div>' +
+      '</div></div>' +
+      '<div class="stack mt16">' + cta('Build My Store With This', 'pick') + '<button class="btn2" id="nextp">Next product &rarr;</button></div>' +
+      '<p class="fine">Example retail prices. Your coach helps you confirm supplier costs and pricing before launch.</p>'
+    );
+    document.getElementById('pick').onclick = function () { S.productId = p.id; save(); px('AIProductPicked', { product: p.id }); next(); };
+    document.getElementById('nextp').onclick = function () { pIndex++; products(); };
+  }
+
+  function email() {
+    var p = product(); var L = S.lead || {};
+    screen(
+      '<div class="center"><span class="pill">&#128274; Product reserved for you</span><h2 class="mt16"><span class="hl">Great Pick.</span> Where Should We Send Your Store?</h2></div>' +
+      '<div class="mini mt20">' + pack(p, 36) + '<div><div style="font-weight:800;font-size:14px">' + esc(p.name) + '</div><div style="color:var(--muted);font-size:12px">' + esc(NICHE_LABEL[p.niche]) + ' &middot; Subscribe &amp; Save</div></div><span class="lock">&#10003; Locked</span></div>' +
+      '<form id="f" class="stack mt16" novalidate>' +
+      '<label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
+      '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
+      '<label class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+1">&#127464;&#127462; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div>' +
+      '<label class="consent"><input type="checkbox" id="sms"' + (L.smsConsent ? ' checked' : '') + ' /><span>Text me my store details and setup call reminders. By checking this box you agree to receive recurring automated texts from Ecom MBA, including offers, at the number provided. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a></span></label>' +
+      cta('Build My Store', 'sub') +
+      '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime.</p>'
+    );
+    var fn = document.getElementById('fn'), em = document.getElementById('em'), ph = document.getElementById('ph'), cc = document.getElementById('cc'), sms = document.getElementById('sms'), btn = document.getElementById('sub');
+    if (L.cc) cc.value = L.cc;
+    function valid() {
+      return fn.value.trim().length >= 1 && checkEmail(em.value).ok && checkPhone(ph.value, cc.value).ok;
+    }
+    function upd() { btn.disabled = !valid(); }
+    [fn, em, ph, cc].forEach(function (x) { x.addEventListener('input', upd); x.addEventListener('change', upd); });
+    em.addEventListener('blur', function () { var r = checkEmail(em.value); showErr('eme', em.value && !r.ok ? r.error : ''); });
+    ph.addEventListener('blur', function () { var r = checkPhone(ph.value, cc.value); showErr('phe', ph.value && !r.ok ? r.error : ''); });
+    upd();
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      var er = checkEmail(em.value), pr = checkPhone(ph.value, cc.value);
+      showErr('eme', er.ok ? '' : er.error); showErr('phe', pr.ok ? '' : pr.error);
+      if (!fn.value.trim() || !er.ok || !pr.ok) return;
+      S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), cc: cc.value, smsConsent: sms.checked };
+      S.brand = brandFor(product(), S.lead.firstName);
+      S.at = Date.now();
+      save();
+      sendLead();
+      pxStd('Lead', { content_name: 'AI MRR Store', content_category: product().niche });
+      wt('lead');
+      next();
+    };
+  }
+
+  function build() {
+    var p = product(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+    var items = ['Naming your brand', 'Designing your label', 'Writing your product page', 'Setting up Subscribe & Save', 'Laying out your checkout'];
+    var html = '<div class="center"><span class="pill">Building your store</span><h2 class="mt16">Building <span class="hl">' + esc(brand) + '</span></h2><p class="sub">Real product. Real copy. Watch it come together.</p></div>' +
+      '<div class="center mt20" style="height:150px;display:grid;place-items:center">' + pack(p, 104, null, brand) + '</div><ul class="scan card mt16">';
+    items.forEach(function (it, k) { html += '<li id="bi' + k + '"><span class="ck">&#10003;</span>' + esc(it) + '</li>'; });
+    html += '</ul><div class="prog mt16"><i id="bp"></i></div>';
+    screen(html);
+    var k = 0;
+    function stepB() {
+      if (k > 0) { var prev = document.getElementById('bi' + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); } }
+      var bar = document.getElementById('bp'); if (bar) bar.style.width = (k / items.length * 100) + '%';
+      if (k >= items.length) { setTimeout(function () { if (step === 'build') next(); }, 600); return; }
+      var cur = document.getElementById('bi' + k); if (cur) cur.classList.add('on');
+      k++; setTimeout(function () { if (step === 'build') stepB(); }, 1300);
+    }
+    stepB();
+  }
+
+  function reveal() {
+    var p = product(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+    var vip = !!S.vip && CONFIG.upsell2.makesNextStoreFree;
+    pxStd('ViewContent', { content_name: 'AI MRR Store Reveal', value: CONFIG.prices.unlock, currency: 'USD' });
+    screen(
+      (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></div><div class="mt16"></div>' : '') +
+      '<div class="center"><span class="pill green">&#10003; Store designed</span><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
+      '<div class="mt20">' + storePreview(p, brand) + '</div>' +
+      '<div class="card mt20"><div style="font-weight:800;font-size:15px;margin-bottom:4px">What you get when you claim it</div><ul class="stackv">' +
+      '<li><span>&#9889; Your AI-designed MRR store</span><span>This one</span></li>' +
+      '<li><span>&#127891; The Complete MRR E-commerce Course</span><span>$1,200</span></li>' +
+      '<li><span>&#128736;&#65039; Store set up live with my team</span><span>$1,000</span></li>' +
+      '<li><span>&#129520; AI Tools Library</span><span>$500</span></li>' +
+      '<li><span>&#128222; Personal onboarding + coaching calls</span><span>Included</span></li>' +
+      '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Total value <s>' + money(CONFIG.urgency.valueStackTotal) + '</s></span><b>' + (vip ? 'Free' : '<span style="font-size:14px;color:var(--muted)">Only </span>' + money(CONFIG.prices.unlock)) + '</b></div></div>' +
+      (vip ? '<div class="pill green mt16" style="display:flex;justify-content:center">VIP active - this store is included</div>' : '') +
+      '<div class="mt16">' + cta(vip ? 'Claim My Store - Free' : 'Claim My Store - ' + money(CONFIG.prices.unlock), 'claim') + '</div>' +
+      '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' The AI store tool is billed separately by the tool company.') + '</p>' +
+      '<a class="link" href="#" id="restart">Start over with different answers</a>'
+    );
+    if (CONFIG.urgency.countdownMinutes > 0 && !vip) {
+      var end = Date.now() + CONFIG.urgency.countdownMinutes * 60000;
+      (function tick() {
+        var el = document.getElementById('tmr'); if (!el || step !== 'reveal') return;
+        var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+        el.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+        if (left > 0) setTimeout(tick, 250);
+      })();
+    }
+    document.getElementById('claim').onclick = function () {
+      S.at = Date.now(); save();
+      if (vip) { location.href = '/ai/confirmed?vip=1'; return; }
+      if (TEST) { location.href = '/ai/oto?test=1'; return; }
+      pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' });
+      wt('checkout');
+      if (CONFIG.checkout.unlock) { location.href = CONFIG.checkout.unlock; return; }
+      location.href = '/ai/confirmed?free=1';
+    };
+    document.getElementById('restart').onclick = function (e) {
+      e.preventDefault();
+      S.answers = [null, null, null, null, null, null, null]; delete S.productId; delete S.brand; delete S.at; save();
+      pIndex = 0; go('hero');
+    };
+  }
+
+  render();
+}
+
+/* ===================================================================== UPSELLS */
+function upsellShell(stepOn, inner) {
+  $bar.style.width = '100%';
+  $back.hidden = true; $streak.hidden = true;
+  $main.innerHTML = '<div class="screen">' + steps3(stepOn) + inner + '</div>';
+}
+function steps3(on) {
+  function s(n, label) { var cls = n < on ? 'ok' : n === on ? 'on' : ''; return '<div class="s ' + cls + '"><span class="d">' + (n < on ? '&#10003;' : n) + '</span>' + label + '</div>'; }
+  return '<div class="steps3">' + s(1, 'Order') + '<span class="ln"></span>' + s(2, 'Upgrade') + '<span class="ln"></span>' + s(3, 'Set up') + '</div>';
+}
+function markPurchase(key, value) {
+  if (TEST) return;
+  S.purchases = S.purchases || {};
+  if (S.purchases[key]) return;
+  S.purchases[key] = Date.now(); save();
+  pxStd('Purchase', { value: value, currency: 'USD', content_name: key });
+  wt('purchase_' + key);
+}
+
+function fill(str, p, brand) { return String(str).replace(/\{product\}/g, esc(p.name)).replace(/\{brand\}/g, esc(brand)); }
+function upsellPage(u, opts) {
+  var p = productOf(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+  var f = function (x) { return fill(x, p, brand); };
+  var col = function (cls, title, list) { return '<div class="col' + cls + '"><h4>' + f(title) + '</h4>' + list.map(function (x, i) { return '<div class="v' + (i ? ' mt8' : '') + '">' + f(x) + '</div>'; }).join('') + '</div>'; };
+  upsellShell(2,
+    '<div class="center mt20"><span class="pill">' + u.pill + '</span>' +
+    '<h2 class="mt16">' + f(u.headline) + '</h2>' +
+    '<p class="sub">' + f(u.sub) + '</p>' +
+    (u.addRate ? '<div class="addrate">&#10003; ' + u.addRate + '% of store owners add this</div>' : '') + '</div>' +
+    (opts.grid ? '<div class="grid4">' + P.slice(0, 8).map(function (x) { return '<div class="cell">' + pack(x, 40) + '</div>'; }).join('') + '</div>' : '') +
+    '<div class="cmp mt20">' + col('', '&#10005; ' + u.withoutTitle, u.without) + col(' win', '&#10003; ' + u.withTitle, u.with) + '</div>' +
+    '<div class="price">' + (u.compare ? '<s>' + money(u.compare) + '</s>' : '') + '<b>' + money(u.price) + '</b><span style="color:var(--muted);font-weight:700">one-time</span></div>' +
+    '<div class="mt16"><button class="cta" id="acc">' + f(u.cta) + ' - ' + money(u.price) + ' <span class="arr">&rarr;</span></button></div>' +
+    '<p class="fine">One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + (opts.note || '') + '</p>' +
+    '<a class="link" href="' + opts.nextUrl + '" id="dec">' + f(u.decline) + '</a>'
+  );
+  document.getElementById('acc').onclick = function () {
+    if (TEST) { location.href = opts.testAccept; return; }
+    wt(opts.key + '_click');
+    location.href = opts.checkout;
+  };
+}
+
+function pageOto1() {
+  S.paid = true; save();
+  markPurchase('unlock', CONFIG.prices.unlock);
+  var nextUrl = '/ai/oto-2' + (TEST ? '?test=1' : '');
+  if (!CONFIG.checkout.upsell1 && !TEST) { location.replace(nextUrl); return; }
+  upsellPage(CONFIG.upsell1, { key: 'upsell1', nextUrl: nextUrl, checkout: CONFIG.checkout.upsell1, testAccept: '/ai/oto-2?u1=1&test=1', note: ' Your ' + money(CONFIG.prices.unlock) + ' store is already claimed either way.' });
+}
+
+function pageOto2() {
+  if (qs.get('u1') === '1') { S.content = true; save(); markPurchase('upsell1', CONFIG.prices.upsell1); }
+  var nextUrl = '/ai/confirmed' + (TEST ? '?test=1' : '');
+  if (!CONFIG.checkout.upsell2 && !TEST) { location.replace(nextUrl); return; }
+  upsellPage(CONFIG.upsell2, { key: 'upsell2', grid: CONFIG.upsell2.showProductGrid, nextUrl: nextUrl, checkout: CONFIG.checkout.upsell2, testAccept: '/ai/confirmed?u2=1&test=1' });
+}
+
+function pageConfirmed() {
+  if (qs.get('u2') === '1') { S.vip = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
+  var free = !(S.paid || S.vip || TEST);
+  var p = productOf(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+  var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
+  upsellShell(3,
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from my team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from <b style="white-space:nowrap">' + esc(CONFIG.coachPhone) + '</b>. Save the number and pick up. They set up the AI store tool with you and get you into the course.</div></div></div>' +
+    '<div class="center mt20"><span class="pill green">' + (free ? '&#10003; Store reserved' : '&#10003; Payment confirmed') + '</span><h2 class="mt12">It\'s Yours' + name + '.</h2><p class="sub">One more step. Your coach gets your store live with you on the call.</p></div>' +
+    '<div class="mt20">' + storePreview(p, brand) + '</div>' +
+    '<div class="card mt20"><ul class="checks">' +
+    '<li>Store designed<em class="ok">DONE</em></li>' +
+    '<li>Product picked: ' + esc(p.name) + '<em class="ok">DONE</em></li>' +
+    '<li>Store claimed<em class="ok">' + (free ? 'RESERVED' : 'PAID') + '</em></li>' +
+    (S.content ? '<li>' + esc(CONFIG.upsell1.name) + '<em class="ok">ADDED</em></li>' : '') +
+    (S.vip ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
+    '<li>AI store tool + go live<em class="you">ON YOUR CALL</em></li>' +
+    '</ul></div>' +
+    '<div class="stack mt20">' +
+    '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Answer the call</div><div class="s">From ' + esc(CONFIG.coachPhone) + ' in the next 5 to 10 minutes.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">Get set up with the AI tool</div><div class="s">Your coach connects the tool that builds your store and shows you its plan.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Start the MRR course</div><div class="s">Follow the modules in order and get your store taking orders.</div></div></div></div>' +
+    '</div><p class="fine">Check your inbox (and spam) for your receipt and store details.</p>'
+  );
+}
+
+/* ===================================================================== helpers */
+function stats(p, rank, match) {
+  var h = hash(p.id);
+  return { match: match ? Math.max(81, 98 - rank * 2) : 64 + (h % 9), trend: 40 + (h % 170), reserved: 3 + (h % 19) };
+}
+function productOf() { for (var i = 0; i < P.length; i++) if (P[i].id === S.productId) return P[i]; return P[0]; }
+function brandFor(p, seed) { var list = BRANDS[p.niche] || BRANDS.health; return list[hash((seed || 'x') + p.id) % list.length]; }
+
+function pack(p, h, forceShape, brand) {
+  var shape = forceShape || p.shape;
+  var w = shape === 'bottle' ? h * 0.55 : shape === 'pouch' ? h * 0.78 : shape === 'tin' ? h * 1.0 : h * 0.8;
+  var hh = shape === 'tin' ? h * 0.55 : h;
+  var b = brand || (BRANDS[p.niche] || ['Brand'])[0];
+  var scale = h / 100 * (shape === 'bottle' ? 0.72 : 1);
+  var short = p.name.replace(/ For Dogs$/, '');
+  return '<div class="pack ' + shape + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(hh) + 'px;--c:' + p.c + ';--c2:' + p.c2 + ';--fb:' + (10.5 * scale).toFixed(1) + 'px;--fn:' + (7.6 * scale).toFixed(1) + 'px;--fq:' + (6 * scale).toFixed(1) + 'px">' +
+    '<div class="body"></div><div class="lid"></div><div class="label">' + (h >= 60 ? '<div class="b">' + esc(b) + '</div><div class="n">' + esc(short) + '</div><div class="q">' + esc(p.cycle) + '</div>' : '') + '</div></div>';
+}
+
+function storePreview(p, brand) {
+  var slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'yourbrand';
+  var sp = (p.price * 0.85).toFixed(2);
+  return '<div class="phone"><div class="url">' + esc(slug) + '.com</div><div class="nav"><b>' + esc(brand) + '</b><span>Shop &middot; About &middot; Cart</span></div>' +
+    '<div class="hero">' + pack(p, 130, null, brand) + '</div>' +
+    '<div class="pi"><div class="pt">' + esc(p.name) + '</div><div class="pp">' + esc(p.cycle) + ' &middot; ships monthly</div>' +
+    '<div class="sub-opt"><span>&#9679; Subscribe &amp; Save 15%</span><span>$' + sp + '/mo</span></div>' +
+    '<div class="sub-opt off"><span>&#9675; One-time purchase</span><span>$' + p.price + '.00</span></div>' +
+    '<div class="atc">Subscribe now</div><ul><li>Skip or cancel anytime</li><li>Free shipping on subscriptions</li><li>Ships every 30 days</li></ul></div></div>' +
+    '<p class="fine">Design preview. Your coach builds the live store with you using the AI tool.</p>';
+}
+
+function showErr(id, msg) { var el = document.getElementById(id); if (!el) return; el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
+
+var DISPOSABLE = 'mailinator.com guerrillamail.com guerrillamail.info grr.la sharklasers.com 10minutemail.com tempmail.com temp-mail.org yopmail.com throwawaymail.com trashmail.com getnada.com maildrop.cc dispostable.com fakeinbox.com example.com test.com'.split(' ');
+function checkEmail(raw) {
+  var s = String(raw || '').trim().toLowerCase();
+  var m = /^([a-z0-9._%+'\-]+)@((?:[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?\.)+[a-z]{2,})$/.exec(s);
+  if (!m) return { ok: false, error: 'That email doesn\'t look right. Check it and try again.' };
+  if (/^(test|testing|asdf|qwerty|fake|none|noemail|1234|12345|123456)\d*$/.test(m[1])) return { ok: false, error: 'Use your real email so we can send your store.' };
+  if (DISPOSABLE.indexOf(m[2]) >= 0) return { ok: false, error: 'Use your real email so we can send your store.' };
+  return { ok: true, value: s };
+}
+function checkPhone(raw, cc) {
+  var s = String(raw || '').trim();
+  var BAD = 'That number isn\'t valid. Enter your real mobile number.';
+  if (!s || !/^\+?[\d\s().\-]+$/.test(s)) return { ok: false, error: BAD };
+  var d = s.replace(/\D/g, '');
+  if (/(\d)\1{6}/.test(d)) return { ok: false, error: BAD };
+  var intl = s.charAt(0) === '+' || (cc && cc !== '+1');
+  if (intl) {
+    var full = s.charAt(0) === '+' ? d : (cc.replace('+', '') + d);
+    if (full.length < 9 || full.length > 15) return { ok: false, error: BAD };
+    return { ok: true, value: '+' + full };
+  }
+  if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+  if (d.length !== 10) return { ok: false, error: BAD };
+  var area = d.slice(0, 3), mid = d.slice(3, 6);
+  if (/^(800|833|844|855|866|877|888|900)$/.test(area)) return { ok: false, error: 'Enter a mobile number, not a toll-free number.' };
+  if (/^[01]/.test(area) || /^[01]/.test(mid) || area.charAt(1) === '9') return { ok: false, error: BAD };
+  return { ok: true, value: '+1' + d };
+}
+
+function sendLead() {
+  if (TEST) return;
+  var L = S.lead || {}; var p = productOf();
+  var ans = {}; Q.forEach(function (q, i) { var a = (S.answers || [])[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
+  var body = JSON.stringify({ name: L.firstName, email: L.email, phone: L.phone, webhook: CONFIG.leadWebhook, source: 'ai-quiz', smsConsent: !!L.smsConsent, product: p.name, brand: S.brand, answers: ans, utm: S.utm || null, pageUrl: location.href });
+  function attempt(n) {
+    fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
+      .then(function (r) { if (!r.ok && n < 2) setTimeout(function () { attempt(n + 1); }, 1500); })
+      .catch(function () { if (n < 2) setTimeout(function () { attempt(n + 1); }, 1500); });
+  }
+  attempt(1);
+}
+})();
+</script>
+</body>
+</html>
