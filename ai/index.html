@@ -532,6 +532,7 @@ footer{color:#8a6a5a}
 #whopEmbed:not(:empty)+.co-load{display:none}
 .co-fine{text-align:center;font-size:11.5px;color:#8a6a5a;margin-top:10px}
 .co-pw{text-align:center;font-size:11.5px;color:#a88a7a;margin-top:4px}.co-pw b{color:#1d1410}
+.co-alt{display:block;text-align:center;font-size:13px;font-weight:700;color:#e4521f;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -979,6 +980,7 @@ function funnel() {
       '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
       '<div class="co-due"><span>Due today</span><b>' + money(CONFIG.prices.unlock) + '.00</b></div>' +
       '<div class="co-embed"><div id="whopEmbed" data-whop-checkout-plan-id="' + CONFIG.whopPlanUnlock + '" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="orange" data-whop-checkout-hide-price="true" data-whop-checkout-skip-redirect="true" data-whop-checkout-on-complete="aiWhopDone"' + (L.email ? ' data-whop-checkout-prefill-email="' + esc(L.email) + '"' : '') + ' data-whop-checkout-return-url="' + location.origin + '/ai/oto"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
+      '<a class="co-alt" href="https://whop.com/checkout/' + CONFIG.whopPlanUnlock + '/">Checkout not loading? Continue securely on Whop &rarr;</a>' +
       '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
       '<p class="co-pw">Powered by <b>Whop</b></p></div>';
     document.body.appendChild(el);
