@@ -491,6 +491,7 @@ footer{color:#8a6a5a}
 .gs-fine{text-align:center;font-size:13.5px;color:#8a6a5a;margin-top:12px}
 @media (max-width:440px){.gs{height:330px}.gs-seal{width:190px;height:190px;margin:-95px 0 0 -95px}.gs-chip{font-size:12.5px;padding:7px 11px}.gs .c1{left:0;top:4%}.gs .c2{right:0;top:4%}.gs .c3{left:0;top:84%}.gs .c4{right:0;top:84%}.gs .c5{left:6%;top:42%}.gs .c6{right:6%;top:42%}}
 @media (prefers-reduced-motion:reduce){.gs-seal,.gs-chip,.gs-dot{animation:none}}
+.mini>div{flex:1;min-width:0;text-align:left}
 </style>
 </head>
 <body>
@@ -1161,8 +1162,8 @@ function funnel() {
     var rar = st.match >= 95 ? 'legendary' : st.match >= 88 ? 'epic' : 'rare';
     screen(
       '<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Products</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the orange button to build your store.</p></div>' +
-      '<div class="pcard mt16 ' + rar + '"><div class="stage"><span class="badge pill ' + (cur.match ? 'green' : '') + '">' + (cur.match ? 'Matches you' : 'Also popular') + '</span><span class="cnt">Product ' + ((pIndex % list.length) + 1) + ' of ' + CONFIG.urgency.catalogSize + '</span>' + '<img class="stageimg" src="' + img(p) + '" alt="' + esc(p.name) + '" />' + '</div>' +
-      '<div class="info"><div class="statrow"><span class="st-rar ' + rar + '">&#9733; ' + rar.toUpperCase() + '</span><span class="st-m">' + st.match + '% match</span><span class="st-t">&#128200; Trending +' + st.trend + '%</span><span class="st-r">&#128293; ' + st.reserved + ' reserved today</span></div><div class="cat">' + esc(p.cat) + '</div><div class="nm">' + esc(p.name) + '</div><div class="bl">' + esc(p.why) + '</div>' +
+      '<div class="pcard mt16 ' + rar + '"><div class="stage"><span class="badge pill ' + (cur.match ? 'green' : '') + '">' + (cur.match ? 'Matches you' : 'Also popular') + '</span><span class="cnt">' + st.match + '% match</span>' + '<img class="stageimg" src="' + img(p) + '" alt="' + esc(p.name) + '" />' + '</div>' +
+      '<div class="info"><div class="statrow"><span class="st-rar ' + rar + '">&#9733; ' + rar.toUpperCase() + '</span><span class="st-t">&#128200; Trending +' + st.trend + '%</span><span class="st-r">&#128293; ' + st.reserved + ' reserved today</span></div><div class="cat">' + esc(p.cat) + '</div><div class="nm">' + esc(p.name) + '</div><div class="bl">' + esc(p.why) + '</div>' +
       '<div class="kv"><div><div class="k">Example price</div><div class="v">' + money(p.price) + '/mo</div></div><div><div class="k">Subscribe &amp; Save</div><div class="v">$' + subPrice + '/mo</div></div><div><div class="k">Supply</div><div class="v">' + esc(p.cycle) + '</div></div><div><div class="k">Category</div><div class="v">' + esc(NICHE_LABEL[p.niche]) + '</div></div></div>' +
       '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a strong reorder product</span>') + '</div>' +
       '</div></div>' +
@@ -1181,11 +1182,10 @@ function funnel() {
       '<label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
       '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
       '<label class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+1">&#127464;&#127462; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div>' +
-      '<label class="consent"><input type="checkbox" id="sms"' + (L.smsConsent ? ' checked' : '') + ' /><span>Text me my store details and setup call reminders. By checking this box you agree to receive recurring automated texts from Ecom MBA, including offers, at the number provided. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a></span></label>' +
       cta('Build My Store', 'sub') +
       '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime.</p>'
     );
-    var fn = document.getElementById('fn'), em = document.getElementById('em'), ph = document.getElementById('ph'), cc = document.getElementById('cc'), sms = document.getElementById('sms'), btn = document.getElementById('sub');
+    var fn = document.getElementById('fn'), em = document.getElementById('em'), ph = document.getElementById('ph'), cc = document.getElementById('cc'), btn = document.getElementById('sub');
     if (L.cc) cc.value = L.cc;
     function valid() {
       return fn.value.trim().length >= 1 && checkEmail(em.value).ok && checkPhone(ph.value, cc.value).ok;
@@ -1200,7 +1200,7 @@ function funnel() {
       var er = checkEmail(em.value), pr = checkPhone(ph.value, cc.value);
       showErr('eme', er.ok ? '' : er.error); showErr('phe', pr.ok ? '' : pr.error);
       if (!fn.value.trim() || !er.ok || !pr.ok) return;
-      S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), cc: cc.value, smsConsent: sms.checked };
+      S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), cc: cc.value };
       S.brand = brandFor(product(), S.lead.firstName);
       S.at = Date.now();
       save();
@@ -1422,7 +1422,7 @@ function sendLead() {
   if (TEST) return;
   var L = S.lead || {}; var p = productOf();
   var ans = {}; Q.forEach(function (q, i) { var a = (S.answers || [])[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
-  var body = JSON.stringify({ name: L.firstName, email: L.email, phone: L.phone, webhook: CONFIG.leadWebhook, source: 'ai-quiz', smsConsent: !!L.smsConsent, product: p.name, brand: S.brand, answers: ans, utm: S.utm || null, pageUrl: location.href });
+  var body = JSON.stringify({ name: L.firstName, email: L.email, phone: L.phone, webhook: CONFIG.leadWebhook, source: 'ai-quiz', product: p.name, brand: S.brand, answers: ans, utm: S.utm || null, pageUrl: location.href });
   function attempt(n) {
     fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
       .then(function (r) { if (!r.ok && n < 2) setTimeout(function () { attempt(n + 1); }, 1500); })
