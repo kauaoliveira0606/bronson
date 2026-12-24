@@ -322,6 +322,87 @@ footer{color:#f6bf9c}footer a{color:#ffb07a}
 .grid4 .cell .pimg{width:100%!important;height:100%!important;border-radius:0;box-shadow:none}
 .mini .pimg{border-radius:10px;flex:0 0 auto}
 .buildimg{border-radius:20px;animation:float 3s ease-in-out infinite}
+
+/* store coverflow */
+.cf{position:relative;margin:26px -18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.cf-stage{position:relative;height:330px;perspective:1100px;transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:50%;width:220px;aspect-ratio:640/853;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .52s;will-change:transform}
+.cf-frame{display:block;width:100%;height:100%;padding:2px;border-radius:14px;background:rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);transition:background .7s,box-shadow .7s}
+.cf-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px;background:#111}
+.cf-card.on .cf-frame{background:linear-gradient(160deg,#ffd27a,#f7612c 55%,#ffb347);box-shadow:0 26px 60px -18px rgba(0,0,0,.95),0 0 46px rgba(247,97,44,.45)}
+.cf-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.cf-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,217,194,.3);transition:width .4s,background .4s;cursor:pointer}
+.cf-dot.on{width:22px;background:#f7612c}
+@media (max-width:420px){.cf-stage{height:290px}.cf-card{width:190px}}
+@media (prefers-reduced-motion:reduce){.cf-card{transition:none}}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.tic{width:15px;height:15px;flex:0 0 15px}
+.lic{width:22px;height:22px;color:#ffc24a}
+
+/* ===== day in the life ===== */
+.dl-h{font-size:clamp(30px,8vw,44px)}.dl-e{font-family:system-ui;font-size:.85em}
+.dl{position:relative;display:flex;flex-direction:column;gap:14px}
+.dl::before{content:"";position:absolute;left:39px;top:40px;bottom:60px;width:1.5px;background:linear-gradient(#f7612c,rgba(247,97,44,.15))}
+.dl-card{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #f6dccb;border-radius:22px;padding:18px 18px 18px 14px;box-shadow:0 4px 0 #f6e3d6}
+.dl-ic{position:relative;z-index:1;width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:#fff5ee;border:1.5px solid #f7612c;box-shadow:0 0 16px rgba(247,97,44,.25)}
+.dl-ic .lic{color:#f7612c;width:24px;height:24px}
+.dl-b{flex:1;min-width:0;padding-top:4px}
+.dl-t{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#8a6a5a}
+.dl-t b{color:#f7612c;font-weight:800}.dl-t i{width:5px;height:5px;border-radius:50%;background:#e8b89c}
+.dl-m{font-size:16px;font-weight:600;color:#1d1410;margin-top:8px}
+.dl-s{font-size:15px;color:#8a6a5a;margin-top:4px}
+.dl-n{display:flex;gap:12px;align-items:center;margin-top:12px;background:#fff7f2;border:1px solid #f6dccb;border-radius:16px;padding:10px 12px}
+.dl-app{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#5fd38d;display:grid;place-items:center}.dl-app svg{width:20px;height:20px}
+.dl-ns{font-size:12.5px;color:#8a6a5a;letter-spacing:.03em}
+.dl-nt{font-size:15px;font-weight:800;color:#1d1410;margin-top:2px}.dl-nt span{color:#16a34a}
+.dl-call{text-align:center;font-size:16px;line-height:1.5;color:#1d1410;border:1.5px dashed #f2a37d;background:#fff7f2;border-radius:22px;padding:18px 16px}
+.dl-call span{color:#e4521f;font-weight:700}
+
+/* ================= LIGHT THEME ================= */
+:root{--bg:#ffffff;--bg2:#fff7f2;--card:#ffffff;--card2:#fff3ea;--line:rgba(247,97,44,.25);--text:#1d1410;--muted:#6b4a3a;--quiet:#8a6a5a;--gold:#c98a0b}
+html,body{background:#fff;color:var(--text)}
+.bgglow{background:radial-gradient(640px 420px at 50% -12%,rgba(247,97,44,.14),transparent 70%),radial-gradient(500px 360px at 100% 100%,rgba(247,97,44,.06),transparent 70%)}
+.top{background:rgba(255,255,255,.9)}
+h1,h2{color:#1d1410;text-shadow:none}
+.hl{background:linear-gradient(180deg,#ff9a5c 0%,#f7612c 60%,#e4521f 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+.pill{color:#8a5a10;background:linear-gradient(180deg,#fffaf0,#fff3dc);border-color:rgba(206,150,60,.7);box-shadow:0 2px 10px rgba(206,150,60,.15)}
+.pill.green{color:#15803d;background:linear-gradient(180deg,#f2fdf6,#e3f8eb);border-color:rgba(47,180,110,.6);box-shadow:none}
+a,footer a{color:#e4521f}
+footer{color:#8a6a5a}
+.cta[disabled]{box-shadow:0 6px 0 #e7cfc2}
+.btn2{background:#fff3ea;color:#c2410c;box-shadow:0 5px 0 #f1d9c9}.btn2:active{box-shadow:0 1px 0 #f1d9c9}
+.opt{background:#fff;box-shadow:0 5px 0 #f3e0d4}
+.opt:hover{box-shadow:0 7px 0 #f3e0d4,0 0 22px rgba(247,97,44,.15)}
+.opt:active{box-shadow:0 1px 0 #f3e0d4}
+.opt.sel{background:linear-gradient(180deg,#fff0e6,#ffe4d4);box-shadow:0 5px 0 #f2b48f,0 0 24px rgba(247,97,44,.25)}
+.opt .ic{background:#fff3ea;box-shadow:inset 0 -2px 0 rgba(247,97,44,.12)}
+.opt .k{color:#c2410c;background:#fff;border-color:rgba(247,97,44,.45)}
+.opt.sel .k{color:#fff}
+.lic{color:#f7612c}
+.card{background:#fff;box-shadow:0 4px 0 #f3e0d4}
+.win,.cmp .col{box-shadow:0 4px 0 #f3e0d4}
+.num{color:#fff}
+.notif{background:#fff7f2}
+.big{background:linear-gradient(180deg,#ffb07a 10%,#f7612c 60%,#c2410c);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 18px rgba(247,97,44,.25))}
+.scan li{color:#a88a7a}.scan li.done{color:#1d1410}
+.circles .you{color:#fff}
+.hud span{color:#c2410c;background:#fff3ea}
+.hud .lvl{color:#fff}.hud .xp b{color:#1d1410}
+.bar{background:#fbe6da}.bar::after{background:repeating-linear-gradient(90deg,transparent 0 26px,#fff 26px 29px)}
+.toast{background:#fff;box-shadow:0 6px 0 #f3e0d4,0 0 34px rgba(255,194,74,.35)}.toast .tt{color:#1d1410}.toast .tl{color:#c98a0b}
+.floor{opacity:.28}
+.timer{background:#fff1f0;border-color:rgba(220,60,60,.4);color:#b42318}.timer b{color:#7a1010}
+.tag.you{color:#a16207}.st-r{color:#b7791f}
+.spfl span{color:#1d1410}
+.hlt{color:#e4521f;text-shadow:none}
+.trust{color:#6b4a3a}
+.pcard{background:#fff}.pcard .stage::after{display:none}.pcard .cat{color:#e4521f}
+.pcard .stage .cnt{color:#fff}
+.field input{color:#1d1410}
+.cf-frame{background:rgba(0,0,0,.08);box-shadow:0 18px 40px -16px rgba(60,30,10,.45)}
+.cf-card.on .cf-frame{box-shadow:0 26px 60px -18px rgba(60,30,10,.55),0 0 40px rgba(247,97,44,.35)}
+.cf-dot{background:rgba(247,97,44,.25)}
+.xpfloat{text-shadow:0 2px 0 #fff,0 0 12px rgba(255,194,74,.6)}
 </style>
 </head>
 <body>
@@ -415,27 +496,53 @@ CONFIG.prices.upsell1 = CONFIG.upsell1.price;
 CONFIG.prices.upsell2 = CONFIG.upsell2.price;
 
 /* ---------------------------------------------------------------- data */
+function SVG(d){ return '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+var ICON = {
+  wallet: SVG('<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'),
+  door: SVG('<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.16a.5.5 0 0 1-.61.49L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/>'),
+  palm: SVG('<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>'),
+  crown: SVG('<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>'),
+  sprout: SVG('<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>'),
+  retry: SVG('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+  bag: SVG('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
+  store: SVG('<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>'),
+  coffee: SVG('<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>'),
+  moon: SVG('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  laptop: SVG('<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>'),
+  flame: SVG('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+  sun: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  fork: SVG('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+  zap: SVG('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#0b3b1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+  star: '<svg class="tic" viewBox="0 0 24 24" fill="#ffc24a" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  clock: '<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  shopify: '<svg class="tic" viewBox="8 305 144 176" aria-hidden="true"><path fill="#95BF47" d="M131.5 341.9c-.1-.9-.9-1.3-1.5-1.3s-13.7-1-13.7-1-9.1-9.1-10.2-10c-1-1-2.9-.7-3.7-.5-.1 0-2 .6-5.1 1.6-3.1-8.9-8.4-17-17.9-17h-.9c-2.6-3.4-6-5-8.8-5-22 0-32.6 27.5-35.9 41.5-8.6 2.7-14.7 4.5-15.4 4.8-4.8 1.5-4.9 1.6-5.5 6.1-.5 3.4-13 100.1-13 100.1l97.3 18.2L150 468c.1-.2-18.4-125.2-18.5-126.1zm-39.6-9.8c-2.4.7-5.300 1.6-8.2 2.6v-1.8c0-5.4-.7-9.8-2-13.3 5 .6 8.1 6.1 10.2 12.5zm-16.3-11.4c1.3 3.4 2.2 8.2 2.2 14.8v1c-5.4 1.7-11.1 3.4-17 5.3 3.3-12.6 9.6-18.8 14.8-21.1zm-6.4-6.2c1 0 2 .4 2.8 1-7.1 3.3-14.6 11.6-17.7 28.4-4.7 1.5-9.2 2.8-13.5 4.2 3.6-12.8 12.6-33.6 28.4-33.6z"/><path fill="#5E8E3E" d="M130 340.4c-.6 0-13.7-1-13.7-1s-9.1-9.1-10.2-10c-.4-.4-.9-.6-1.3-.6l-7.3 150.6 52.8-11.4s-18.5-125.2-18.6-126.1c-.4-.9-1.1-1.3-1.7-1.5z"/><path fill="#FFF" d="M79.4 369.6L73 388.9s-5.8-3.1-12.7-3.1c-10.300 0-10.8 6.5-10.8 8.1 0 8.8 23 12.2 23 32.9 0 16.3-10.3 26.8-24.2 26.8-16.8 0-25.2-10.4-25.2-10.4l4.5-14.8s8.8 7.6 16.2 7.6c4.9 0 6.9-3.8 6.9-6.6 0-11.5-18.8-12-18.8-31 0-15.9 11.4-31.3 34.5-31.3 8.6-.1 13 2.5 13 2.5z"/></svg>'
+};
+var STORES = [
+  { id: 'northline', name: 'Northline' }, { id: 'glowhaus', name: 'Glowhaus' }, { id: 'goodpup', name: 'Good Pup' },
+  { id: 'morningritual', name: 'Morning Ritual' }, { id: 'ironwood', name: 'Ironwood' }, { id: 'freshnest', name: 'Freshnest' }, { id: 'littlesprout', name: 'Little Sprout' }
+];
 var Q = [
   { key: 'goal', pill: 'Question 1 of 5', title: 'What\'s Your <span class="hl">Main Goal</span> With A Store?', sub: 'The AI uses this to pick the right product for you.',
     opts: [
-      { ic: '&#128176;', t: 'Steady side income', s: 'Extra money on top of my job', tag: 'Side income' },
-      { ic: '&#128188;', t: 'Replace my paycheck', s: 'Match what my job pays me', tag: 'Replace my job' },
-      { ic: '&#127991;&#65039;', t: 'Build a brand I can sell', s: 'Something with real exit value', tag: 'Exit' },
-      { ic: '&#128081;', t: 'No ceiling', s: 'Grow it as big as it can go', tag: 'Uncapped' }
-    ], note: 'Your goal guides the match. It is not an income promise.' },
+      { ic: ICON.wallet, t: 'Consistent side income', s: 'An extra $1k-$3k/mo', tag: 'Side income' },
+      { ic: ICON.door, t: 'Replace my day job', s: 'Fully match my paycheck', tag: 'Replace my job' },
+      { ic: ICON.palm, t: 'Location freedom', s: 'Make \uD83D\uDCB0 from anywhere on earth', tag: 'Freedom' },
+      { ic: ICON.crown, t: 'Uncapped income', s: 'Push this past six figures and up', tag: 'Uncapped' }
+    ] },
   { key: 'exp', pill: 'Question 2 of 5', title: 'Have You Ever <span class="hl">Sold Online</span>?', sub: 'No wrong answers. The AI adjusts to your level.',
     opts: [
-      { ic: '&#127793;', t: 'Brand new to this', s: 'Good. AI does the heavy lifting', tag: 'Beginner' },
-      { ic: '&#128257;', t: 'Started a store, it flopped', s: 'Usually the one-sale model, not you', tag: 'Tried before' },
-      { ic: '&#128722;', t: 'Made a few sales', s: 'Now make them come back monthly', tag: 'A few sales' },
-      { ic: '&#128200;', t: 'Already selling', s: 'Add revenue that repeats', tag: 'Already selling' }
+      { ic: ICON.sprout, t: 'Brand new to this', s: 'Perfect. The AI builds everything', tag: 'Beginner' },
+      { ic: ICON.retry, t: 'Tried, hit a wall', s: 'Normal. AI removes the blockers', tag: 'Tried before' },
+      { ic: ICON.bag, t: 'Made a few sales', s: 'Great. Ready for consistent orders', tag: 'A few sales' },
+      { ic: ICON.store, t: 'Already selling', s: 'Awesome. Ready to automate & scale', tag: 'Already selling' }
     ] },
   { key: 'time', pill: 'Question 3 of 5', title: 'How Much <span class="hl">Time</span> Can You Put In?', sub: 'Subscription orders renew on their own once they\'re set up.',
     opts: [
-      { ic: '&#9201;&#65039;', t: '10-30 minutes a day', s: 'Start slow', tag: '10-30 min/day' },
-      { ic: '&#127769;', t: 'A few nights a week', s: 'Evenings and weekends around my job', tag: 'A few nights' },
-      { ic: '&#128187;', t: '1-2 hours a day', s: 'Steady progress', tag: '1-2 hrs/day' },
-      { ic: '&#128293;', t: 'All in', s: 'Build it as fast as possible', tag: 'All in' }
+      { ic: ICON.coffee, t: 'Under an hour a day', s: 'Plenty for an automated store', tag: 'Under 1 hr/day' },
+      { ic: ICON.moon, t: 'A few nights a week', s: 'Evenings & weekends around my job', tag: 'A few nights' },
+      { ic: ICON.laptop, t: '10 to 20 hours weekly', s: 'Solid focus to build momentum fast', tag: '10-20 hrs/week' },
+      { ic: ICON.flame, t: 'Whatever it takes', s: 'All-in energy. Build it as fast as possible', tag: 'All in' }
     ] },
   { key: 'niche', pill: 'Question 4 of 5', title: 'Which Kind Of Product Would You <span class="hl">Rather Sell</span>?', sub: 'Every option is something people use up and reorder.',
     opts: [
@@ -547,7 +654,7 @@ var BRANDS = {
 var GOAL_LINE = {
   'Side income': 'Your store sells exactly this kind of product, and renewals run while you\'re at your day job.',
   'Replace my job': 'Your store sells exactly this kind of product, so each month starts with the customers you already have.',
-  'Exit': 'Your store sells exactly this kind of product, and steady monthly revenue is what brand buyers look for.',
+  'Freedom': 'Your store sells exactly this kind of product, and renewals come in wherever you are, because the whole store runs online.',
   'Uncapped': 'Your store sells exactly this kind of product, and new subscribers stack on top of the ones you have.'
 };
 
@@ -610,7 +717,7 @@ function confetti() {
 }
 function spf(label) {
   if (!CONFIG.shopifyPartner) return '';
-  return '<div class="spfl' + (label ? ' sm' : '') + '"><img src="/ai/shopify-logo-white.svg" alt="Shopify" /><span>' + (label || 'partner') + '</span></div>';
+  return '<div class="spfl' + (label ? ' sm' : '') + '"><img src="/ai/shopify-logo-dark.svg" alt="Shopify" /><span>' + (label || 'partner') + '</span></div>';
 }
 
 /* --------------------------------------------------------------- routing */
@@ -686,6 +793,8 @@ function funnel() {
     $hud.hidden = step === 'hero';
     $streak.innerHTML = '&#128293; x' + streak;
     document.onkeydown = null;
+    clearInterval(cfTimer);
+    document.querySelector('footer').hidden = step !== 'hero';
     game(i, streak);
     px('AIQuizStep', { step: step, n: i + 1 });
     if (step.charAt(0) === 'q') return renderQ(Number(step.slice(1)));
@@ -699,20 +808,48 @@ function funnel() {
   /* ---- screens ---- */
   function hero() {
     var back = S.paid && !TEST;
-    var ps = [P[0], P[13], P[9]];
     screen(
       '<div class="center">' +
       (back ? '<div class="card mt8" style="text-align:left"><b>Welcome back.</b> <span style="color:var(--muted)">Your store is already claimed.</span> <a href="/ai/confirmed">See your next steps &rarr;</a></div><div class="mt16"></div>' : '') +
       spf() + '<div class="mt16"><span class="pill">Done-For-You AI Stores</span></div>' +
       '<h1 class="mt16">AI Builds Your <span class="hl">Subscription Store</span> (Before You Pay)</h1>' +
       '<p class="sub">Answer a few quick questions. The AI matches you with a product people <b>reorder every month</b>, and builds you a done-for-you store with instant delivery. <span class="hlt">See it live before you pay a single cent.</span></p>' +
-      '<div class="packs">' + pack(ps[0], 118, 'side l') + pack(ps[1], 150, 'mid') + pack(ps[2], 118, 'side r') + '</div>' +
+      '<div class="cf" id="cf"><div class="cf-stage">' + STORES.map(function (st, k) { return '<button class="cf-card" data-k="' + k + '" aria-label="' + st.name + ' store"><span class="cf-frame"><img src="/ai/stores/' + st.id + '.jpg" alt="' + st.name + ' storefront built by the AI" width="640" height="853"' + (k > 2 && k < 5 ? ' loading="lazy"' : '') + ' decoding="async" /></span></button>'; }).join('') + '</div><div class="cf-dots">' + STORES.map(function (st, k) { return '<button class="cf-dot" data-k="' + k + '" aria-label="Show store ' + (k + 1) + '"></button>'; }).join('') + '</div></div>' +
       '<div class="mt24">' + cta('Start Building') + '</div>' +
-      '<div class="trust">' + (CONFIG.shopifyPartner ? '<span>&#128717;&#65039; Built on Shopify</span>' : '') + '<span>&#11088; 4.8 on Whop</span><span>&#9201;&#65039; Under 60 seconds</span></div>' +
+      '<div class="trust">' + (CONFIG.shopifyPartner ? '<span>' + ICON.shopify + 'Built on Shopify</span>' : '') + '<span>' + ICON.star + '4.8 on Whop</span><span>' + ICON.clock + 'Under 60 seconds</span></div>' +
       '<p class="fine">No card needed to see your store</p>' +
       '</div>'
     );
     bindNext();
+    coverflow();
+  }
+
+  var cfTimer = null;
+  function coverflow() {
+    var root = document.getElementById('cf'); if (!root) return;
+    var cards = root.querySelectorAll('.cf-card'), dots = root.querySelectorAll('.cf-dot'), n = cards.length, cur = 0, paused = false;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function lay() {
+      Array.prototype.forEach.call(cards, function (c, k) {
+        var d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        var a = Math.abs(d), sg = d < 0 ? -1 : 1;
+        c.style.transform = 'translate(-50%,-50%) translateX(' + (d * 56) + '%) translateZ(' + (-a * 130) + 'px) rotateY(' + (a ? -sg * 16 : 0) + 'deg) scale(' + (a ? Math.max(0.62, 0.9 - (a - 1) * 0.12) : 1) + ')';
+        c.style.opacity = a === 0 ? 1 : a === 1 ? 0.92 : a === 2 ? 0.6 : 0; c.style.filter = a ? 'brightness(.93) saturate(.9)' : 'none';
+        c.style.zIndex = 20 - a;
+        c.style.pointerEvents = a > 2 ? 'none' : 'auto';
+        c.classList.toggle('on', a === 0);
+      });
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k === cur); });
+    }
+    function go(k) { cur = (k + n) % n; lay(); }
+    Array.prototype.forEach.call(cards, function (c) { c.onclick = function () { go(+c.getAttribute('data-k')); restart(); }; });
+    Array.prototype.forEach.call(dots, function (d) { d.onclick = function () { go(+d.getAttribute('data-k')); restart(); }; });
+    root.onmouseenter = function () { paused = true; }; root.onmouseleave = function () { paused = false; };
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+    root.addEventListener('touchend', function (e) { if (x0 != null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 35) go(cur + (dx < 0 ? 1 : -1)); } x0 = null; paused = false; restart(); }, { passive: true });
+    function restart() { clearInterval(cfTimer); if (!reduce) cfTimer = setInterval(function () { if (!paused && document.getElementById('cf')) go(cur + 1); }, 2400); }
+    lay(); restart();
   }
 
   function calibrate() {
@@ -733,7 +870,7 @@ function funnel() {
     q.opts.forEach(function (o, k) {
       html += '<button class="opt' + (S.answers[n] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="ic">' + o.ic + '</span><span><div class="t">' + o.t + '</div><div class="s">' + esc(o.s) + '</div></span><span class="k">' + (k + 1) + '</span></button>';
     });
-    html += '</div>' + (q.note ? '<p class="fine">' + q.note + '</p>' : '');
+    html += '</div>';
     screen(html);
     Array.prototype.forEach.call($main.querySelectorAll('.opt'), function (b) {
       b.onclick = function () {
@@ -748,13 +885,14 @@ function funnel() {
 
   function dayinlife() {
     screen(
-      '<div class="center"><span class="pill">A day with an MRR store</span><h2 class="mt16">Imagine Starting The Month <span class="hl">Not At Zero</span></h2><p class="sub">What a normal Tuesday can look like once a subscription store is set up.</p></div>' +
-      '<div class="stack mt20">' +
-      '<div class="card"><div class="row"><div class="num">&#9728;&#65039;</div><div><div class="t">8:15 AM - Coffee</div><div class="s">Overnight, subscription orders renewed on their own.</div><div class="notif"><div class="app">$</div><div><div class="nt">3 subscriptions renewed</div><div class="ns">Orders sent to your supplier to ship</div></div></div></div></div></div>' +
-      '<div class="card"><div class="row"><div class="num">&#127860;</div><div><div class="t">12:30 PM - Lunch</div><div class="s">You check which ad brought in new subscribers. Ten minutes, done.</div></div></div></div>' +
-      '<div class="card"><div class="row"><div class="num">&#127769;</div><div><div class="t">8:00 PM - After work</div><div class="s">A customer who ordered in March just renewed again. You did nothing new to get that sale.</div></div></div></div>' +
-      '</div><div class="mt20">' + cta('Show Me How This Works') + '</div>' +
-      '<p class="fine">An illustration of how subscriptions work, not an income claim. Results vary with your product, effort, ad spend and market. Many people make no money.</p>'
+      '<div class="center"><h2 class="dl-h"><span class="dl-e">&#127965;&#65039;</span> Imagine Waking Up <span class="hl">Without An Alarm Clock.</span></h2><p class="sub">A typical Tuesday with your online store:</p></div>' +
+      '<div class="dl mt20">' +
+      '<div class="dl-card"><div class="dl-ic">' + ICON.sun + '</div><div class="dl-b"><div class="dl-t"><b>9:15 AM</b><i></i>IN BED</div><div class="dl-m">Wake up naturally with the sun.</div><div class="dl-n"><div class="dl-app">' + ICON.phone + '</div><div><div class="dl-ns">(1) new notification</div><div class="dl-nt">BAM. <span>+$320.00 while you slept.</span></div></div></div></div></div>' +
+      '<div class="dl-card"><div class="dl-ic">' + ICON.fork + '</div><div class="dl-b"><div class="dl-t"><b>1:30 PM</b><i></i>LONG LUNCH</div><div class="dl-m">Catching up with a friend @ Starbucks.</div><div class="dl-s">No inbox. No boss watching the clock.</div></div></div>' +
+      '<div class="dl-card"><div class="dl-ic">' + ICON.zap + '</div><div class="dl-b"><div class="dl-t"><b>4:45 PM</b><i></i>TOTAL AUTOPILOT</div><div class="dl-m">Your phone buzzes again: 2 more sales.</div><div class="dl-s">The store sent the orders out automatically.</div></div></div>' +
+      '</div>' +
+      '<div class="dl-call mt20">No more trading hours for a paycheck &ndash; you own <span>an online store that works 24/7 for you.</span></div>' +
+      '<div class="mt20">' + cta('Show Me How This Works') + '</div>'
     );
     bindNext();
   }
@@ -768,7 +906,7 @@ function funnel() {
       '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">It ships again every month</div><div class="s">The card is billed again automatically. They can skip or cancel anytime.</div></div></div></div>' +
       '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">You don\'t start from zero</div><div class="s">Example math: one ' + money(ex) + ' subscriber who stays 6 months is ' + money(ex * 6) + ' from one customer you paid to get once.</div></div></div></div>' +
       '</div><div class="notif"><div class="app">$</div><div><div class="nt">Subscription renewed &middot; ' + money(ex) + '.00</div><div class="ns">Magnesium Sleep Gummies &middot; month 4</div></div></div>' +
-      '<div class="mt20">' + cta('Got It') + '</div><p class="fine">Example numbers only. Your prices, costs and how long customers stay will differ.</p>'
+      '<div class="mt20">' + cta('Got It') + '</div>'
     );
     bindNext();
   }
@@ -793,7 +931,7 @@ function funnel() {
       '<div class="win"><div class="h">105 orders in his first 90 days</div><div class="w">Layman &middot; building monthly recurring revenue</div></div>' +
       '<div class="win"><div class="h">$1,200 to $6,500 a month</div><div class="w">Kaleb &middot; "The month over month growth has been nuts"</div></div>' +
       '<div class="win center"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.8 star rated on Whop</b></div>' +
-      '</div><div class="mt20">' + cta('Continue') + '</div><p class="fine">Individual student results. Not typical and not a guarantee. Most people who start do not get these results.</p>'
+      '</div><div class="mt20">' + cta('Continue') + '</div>'
     );
     bindNext();
   }
@@ -805,7 +943,7 @@ function funnel() {
       '<div class="card mt20 center" style="padding:26px 16px"><div class="big" id="cnt">0</div><div style="font-size:19px;font-weight:800;margin-top:6px">active subscribers</div><div class="sub" style="margin-top:6px">at a ' + money(CONFIG.avgOrder) + ' average monthly order</div></div>' +
       '<div class="stack mt16"><div class="card"><div class="row"><div class="num">&#128197;</div><div><div class="t">About ' + perDay + ' new subscribers a day for a month</div><div class="s">If they stay subscribed. Some will cancel, so you keep adding.</div></div></div></div>' +
       '<div class="card"><div class="row"><div class="num">&#128257;</div><div><div class="t">Not ' + subs + ' new sales every month</div><div class="s">With subscriptions, last month\'s customers are still on the books.</div></div></div></div></div>' +
-      '<div class="mt20">' + cta('Tell Me More') + '</div><p class="fine">Example math, not a forecast. It ignores product costs, ad spend, fees and cancellations. Most stores take time and many never reach this.</p>'
+      '<div class="mt20">' + cta('Tell Me More') + '</div>'
     );
     var el = document.getElementById('cnt'); var t0 = null;
     function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(subs * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }
@@ -846,7 +984,6 @@ function funnel() {
       '<li><span>&#129302; AI store tool</span><span>Paid to the tool company</span></li>' +
       '<li><span>&#128227; Ad budget, later on</span><span>A few hundred dollars</span></li>' +
       '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Due today</span><b>' + money(CONFIG.prices.unlock) + '</b></div></div>' +
-      '<p class="fine">The AI tool company pays me a commission when you sign up for it. That\'s how the course and coaching are included. Your coach shows you the tool\'s plan on the call so nothing surprises you.</p>' +
       '<div class="mt16">' + cta(money(CONFIG.prices.unlock) + '? Let\'s Find My Product') + '</div>'
     );
     bindNext();
@@ -906,8 +1043,7 @@ function funnel() {
       '<div class="kv"><div><div class="k">Example price</div><div class="v">' + money(p.price) + '/mo</div></div><div><div class="k">Subscribe &amp; Save</div><div class="v">$' + subPrice + '/mo</div></div><div><div class="k">Supply</div><div class="v">' + esc(p.cycle) + '</div></div><div><div class="k">Category</div><div class="v">' + esc(NICHE_LABEL[p.niche]) + '</div></div></div>' +
       '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a strong reorder product</span>') + '</div>' +
       '</div></div>' +
-      '<div class="stack mt16">' + cta('Build My Store With This', 'pick') + '<button class="btn2" id="nextp">Next product &rarr;</button></div>' +
-      '<p class="fine">Example retail prices. Your coach helps you confirm supplier costs and pricing before launch.</p>'
+      '<div class="stack mt16">' + cta('Build My Store With This', 'pick') + '<button class="btn2" id="nextp">Next product &rarr;</button></div>'
     );
     document.getElementById('pick').onclick = function () { S.productId = p.id; save(); px('AIProductPicked', { product: p.id }); next(); };
     document.getElementById('nextp').onclick = function () { pIndex++; products(); };
@@ -1126,8 +1262,7 @@ function storePreview(p, brand) {
     '<div class="pi"><div class="pt">' + esc(p.name) + '</div><div class="pp">' + esc(p.cycle) + ' &middot; ships monthly</div>' +
     '<div class="sub-opt"><span>&#9679; Subscribe &amp; Save 15%</span><span>$' + sp + '/mo</span></div>' +
     '<div class="sub-opt off"><span>&#9675; One-time purchase</span><span>$' + p.price + '.00</span></div>' +
-    '<div class="atc">Subscribe now</div><ul><li>Skip or cancel anytime</li><li>Free shipping on subscriptions</li><li>Ships every 30 days</li></ul></div></div>' +
-    '<p class="fine">Design preview. Your coach builds the live store with you using the AI tool.</p>';
+    '<div class="atc">Subscribe now</div><ul><li>Skip or cancel anytime</li><li>Free shipping on subscriptions</li><li>Ships every 30 days</li></ul></div></div>';
 }
 
 function showErr(id, msg) { var el = document.getElementById(id); if (!el) return; el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
