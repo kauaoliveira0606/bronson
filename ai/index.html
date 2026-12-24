@@ -492,6 +492,27 @@ footer{color:#8a6a5a}
 @media (max-width:440px){.gs{height:330px}.gs-seal{width:190px;height:190px;margin:-95px 0 0 -95px}.gs-chip{font-size:12.5px;padding:7px 11px}.gs .c1{left:0;top:4%}.gs .c2{right:0;top:4%}.gs .c3{left:0;top:84%}.gs .c4{right:0;top:84%}.gs .c5{left:6%;top:42%}.gs .c6{right:6%;top:42%}}
 @media (prefers-reduced-motion:reduce){.gs-seal,.gs-chip,.gs-dot{animation:none}}
 .mini>div{flex:1;min-width:0;text-align:left}
+
+/* what's included */
+.wi-h{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,34px);text-align:center;color:#1d1410}
+.wi{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.wi-row{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid #f6dccb;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 #f6e3d6}
+.wi-ck{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#e9f9ef;border:1.5px solid #a7e3bd;color:#16a34a;font-weight:900;font-size:15px}
+.wi-b{flex:1;min-width:0}
+.wi-t{font-size:15.5px;font-weight:700;color:#1d1410;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wi-t em{font-style:normal;font-family:'Bungee',sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00;background:#ffc24a;border-radius:99px;padding:3px 9px}
+.wi-s{font-size:13px;color:#8a6a5a;margin-top:2px}
+.wi-p{text-align:right;flex:0 0 auto}
+.wi-p s{font-size:17px;font-weight:700;color:#a88a7a;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.wi-p>span{font-size:12.5px;font-weight:700;color:#16a34a}
+.wi-row.bonus{background:linear-gradient(180deg,#fff8ee,#fff2e2);border-color:#f2b97a;box-shadow:0 3px 0 #f3d2ae,0 0 22px rgba(247,166,44,.18)}
+.wi-row.bonus .wi-ck{background:#ffc24a;border-color:#f2a52a}.wi-row.bonus .wi-ck svg{width:18px;height:18px;color:#7a4a00}
+.wi-row.bonus .wi-p b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;color:#e4521f;line-height:1}
+.wi-row.bonus .wi-p>span{display:block;color:#8a6a5a;font-weight:500;margin-top:3px}.wi-row.bonus .wi-p>span s{font-size:12.5px}
+.wi-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 16px;border:1.5px dashed #f2a37d;background:#fff7f2;border-radius:18px}
+.wi-total span{font-weight:700;color:#6b4a3a}.wi-total s{color:#a88a7a;text-decoration-color:#e5484d}
+.wi-total b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:32px;color:#f7612c}.wi-total small{font-family:Montserrat,sans-serif;font-size:14px;color:#8a6a5a}
+@media (max-width:420px){.wi-t{font-size:14.5px}.wi-s{font-size:12px}}
 </style>
 </head>
 <body>
@@ -584,6 +605,7 @@ CONFIG.prices.upsell1 = CONFIG.upsell1.price;
 CONFIG.prices.upsell2 = CONFIG.upsell2.price;
 
 /* ---------------------------------------------------------------- data */
+var BRAND_OF = {"magnesium-sleep": "Northline", "creatine-gummies": "Steady", "greens-powder": "Daybreak", "electrolytes": "Kindred", "collagen": "Summit", "vitc-serum": "Glowhaus", "tallow-balm": "Lumen", "scalp-serum": "Velvet", "lip-mask": "Bare Ritual", "dog-joint": "Good Pup", "dog-probiotic": "Pawsome", "calming-chews": "Tailwind", "cat-dental": "Furtherly", "mushroom-coffee": "Morning Ritual", "matcha": "Groundwell", "protein-coffee": "Daily Grind", "whey-isolate": "Evenwell", "pre-workout": "Northline", "womens-multi": "Steady", "ashwagandha": "Daybreak", "probiotic-caps": "Kindred", "retinol-cream": "Softwell", "sheet-masks": "Halo", "hair-nails": "Glowhaus", "spf-moisturizer": "Lumen", "salmon-oil": "Happy Hound", "dog-dental-chews": "Wagwell", "cat-calming": "Whisker & Co", "skin-coat-chews": "Pawsome", "cold-brew": "Slow Pour", "chai-latte": "Brewhaus", "yerba-mate": "Kettle & Co", "adaptogen-cocoa": "Morning Ritual", "beard-oil": "Ironwood", "razor-refills": "Rugged", "charcoal-wash": "Northman", "deodorant": "Steel & Oak", "hair-clay": "Barber Bros", "laundry-sheets": "Freshnest", "dishwasher-tabs": "Cleanly", "cleaner-refills": "Homebody", "candle-club": "Ember & Co", "kids-multi": "Little Sprout", "baby-wipes": "Tiny Tots", "prenatal": "Bloom Baby", "kids-elderberry": "Kiddo", "whitening-strips": "Brightly", "toothpaste-tabs": "Smile Co", "brush-heads": "Pearl", "floss-picks": "Fresh Mouth"};
 function SVG(d){ return '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
 var ICON = {
   wallet: SVG('<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'),
@@ -1238,12 +1260,17 @@ function funnel() {
       (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></div><div class="mt16"></div>' : '') +
       '<div class="center">' + spf('store') + '<div class="mt12"><span class="pill green">Store designed</span></div><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
       '<div class="mt20">' + storePreview(p, brand) + '</div>' +
-      '<div class="card mt20"><div style="font-weight:800;font-size:15px;margin-bottom:4px">What you get when you claim it</div><ul class="stackv">' +
-      '<li><span>&#9889; Your AI-designed MRR store</span><span>This one</span></li>' +
-      '<li><span>&#127891; The Complete MRR E-commerce Program</span><span>$1,200</span></li>' +
-      '<li><span>&#128736;&#65039; Store set up live with my team</span><span>$1,000</span></li>' +
-      '<li><span>&#128222; Onboarding call with designated coach</span><span>Included</span></li>' +
-      '</ul><div class="total"><span style="color:var(--muted);font-weight:700">Total value <s>' + money(CONFIG.urgency.valueStackTotal) + '</s></span><b>' + (vip ? 'Free' : '<span style="font-size:14px;color:var(--muted)">Only </span>' + money(CONFIG.prices.unlock)) + '</b></div></div>' +
+      '<h3 class="wi-h mt24">What\'s Included:</h3><div class="wi">' +
+      [['Done-For-You AI Store', 'Start taking orders today. No coding needed.', 450],
+       ['Optimized Product Descriptions', 'Turn first-time visitors into paying customers.', 150],
+       ['Fully Hands-Off Order Fulfillment', 'Your supplier ships every order. Zero manual work.', 350],
+       ['The Complete MRR E-commerce Program', 'Step-by-step, from first product to first orders.', 1200],
+       ['Onboarding Call With Designated Coach', 'Get your store set up and live, together.', 0],
+       ['24/7 Support', 'Get answers in minutes so you never get stuck.', 500]].map(function (r) {
+        return '<div class="wi-row"><span class="wi-ck">&#10003;</span><div class="wi-b"><div class="wi-t">' + r[0] + '</div><div class="wi-s">' + r[1] + '</div></div><div class="wi-p">' + (r[2] ? '<s>$' + r[2].toLocaleString('en-US') + '</s>' : '<span>Included</span>') + '</div></div>';
+      }).join('') +
+      '<div class="wi-row bonus"><span class="wi-ck">' + ICON.gift + '</span><div class="wi-b"><div class="wi-t">Viral AI Marketing Playbook <em>Bonus</em></div><div class="wi-s">Get your first sales without spending on ads.</div></div><div class="wi-p"><b>FREE</b><span><s>$197</s> &middot; included</span></div></div>' +
+      '</div><div class="wi-total"><span>Total value <s>$2,847</s></span><b>' + (vip ? 'Free' : '<small>Only </small>' + money(CONFIG.prices.unlock)) + '</b></div>' +
       (vip ? '<div class="pill green mt16" style="display:flex;justify-content:center">VIP active - this store is included</div>' : '') +
       '<div class="mt16">' + cta(vip ? 'Claim My Store - Free' : 'Claim My Store - ' + money(CONFIG.prices.unlock), 'claim') + '</div>' +
       '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' Shopify is $1/month for your first 3 months.') + '</p>' +
@@ -1368,7 +1395,6 @@ function stats(p, rank, match) {
   return { match: match ? Math.max(81, 98 - rank * 2) : 64 + (h % 9), trend: 40 + (h % 170), reserved: 3 + (h % 19) };
 }
 function productOf() { for (var i = 0; i < P.length; i++) if (P[i].id === S.productId) return P[i]; return P[0]; }
-var BRAND_OF = {"magnesium-sleep": "Northline", "creatine-gummies": "Steady", "greens-powder": "Daybreak", "electrolytes": "Kindred", "collagen": "Summit", "vitc-serum": "Glowhaus", "tallow-balm": "Lumen", "scalp-serum": "Velvet", "lip-mask": "Bare Ritual", "dog-joint": "Good Pup", "dog-probiotic": "Pawsome", "calming-chews": "Tailwind", "cat-dental": "Furtherly", "mushroom-coffee": "Morning Ritual", "matcha": "Groundwell", "protein-coffee": "Daily Grind", "whey-isolate": "Evenwell", "pre-workout": "Northline", "womens-multi": "Steady", "ashwagandha": "Daybreak", "probiotic-caps": "Kindred", "retinol-cream": "Softwell", "sheet-masks": "Halo", "hair-nails": "Glowhaus", "spf-moisturizer": "Lumen", "salmon-oil": "Happy Hound", "dog-dental-chews": "Wagwell", "cat-calming": "Whisker & Co", "skin-coat-chews": "Pawsome", "cold-brew": "Slow Pour", "chai-latte": "Brewhaus", "yerba-mate": "Kettle & Co", "adaptogen-cocoa": "Morning Ritual", "beard-oil": "Ironwood", "razor-refills": "Rugged", "charcoal-wash": "Northman", "deodorant": "Steel & Oak", "hair-clay": "Barber Bros", "laundry-sheets": "Freshnest", "dishwasher-tabs": "Cleanly", "cleaner-refills": "Homebody", "candle-club": "Ember & Co", "kids-multi": "Little Sprout", "baby-wipes": "Tiny Tots", "prenatal": "Bloom Baby", "kids-elderberry": "Kiddo", "whitening-strips": "Brightly", "toothpaste-tabs": "Smile Co", "brush-heads": "Pearl", "floss-picks": "Fresh Mouth"};
 function brandFor(p) { return BRAND_OF[p.id] || (BRANDS[p.niche] || BRANDS.health)[0]; }
 function img(p) { return '/ai/products/' + p.id + '.jpg'; }
 
