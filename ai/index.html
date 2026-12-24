@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>AI Builds Your Subscription Store | Ecom MBA</title>
-<meta name="description" content="Answer a few quick questions. AI matches you with a product people reorder every month and designs your store. See it before you pay." />
+<meta name="description" content="Answer a few quick questions. The AI matches you with a product people reorder every month and builds you a done-for-you store. See it live before you pay a single cent." />
 <link rel="icon" type="image/png" href="/ecom-mark-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -292,6 +292,36 @@ a{color:#ffb07a}
 .pack.box .lid{left:0;right:0;top:0;height:14%;border-radius:7px 7px 0 0;background:rgba(255,255,255,.22)}
 .pack.box .label{top:24%;bottom:12%}
 footer{color:#f6bf9c}footer a{color:#ffb07a}
+
+/* ===== badges: reference look ===== */
+.pill{font-family:'Montserrat',sans-serif!important;font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:#f3dcaa;background:linear-gradient(180deg,rgba(54,42,26,.75),rgba(26,21,14,.75));border:1.5px solid rgba(206,166,92,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 22px rgba(206,166,92,.14);padding:9px 18px 9px 14px;gap:10px;border-radius:99px}
+.pill::before{content:"";width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#f2be3c 60%,#b8860f);box-shadow:0 0 10px rgba(242,190,60,.85)}
+.pill.green{color:#cdf3da;border-color:rgba(47,212,128,.6);background:linear-gradient(180deg,rgba(20,48,34,.75),rgba(12,26,19,.75));box-shadow:0 0 22px rgba(47,212,128,.12)}
+.pill.green::before{background:radial-gradient(circle at 35% 35%,#b8ffd8,#2fd480 60%,#14894f);box-shadow:0 0 10px rgba(47,212,128,.85)}
+.pcard .stage .badge.pill{font-size:12px;padding:6px 12px 6px 10px;z-index:2}
+.pcard .stage .badge.pill::before{width:9px;height:9px;flex-basis:9px}
+.spfl{display:flex;align-items:flex-end;justify-content:center;gap:7px}
+.spfl img{height:40px;width:auto;display:block}
+.spfl span{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:30px;line-height:1;color:#fff;margin-bottom:4px;letter-spacing:-.01em}
+.spfl.sm img{height:30px}.spfl.sm span{font-size:22px;margin-bottom:3px}
+.hlt{color:#ffb347;font-weight:700;text-shadow:0 0 18px rgba(247,97,44,.45)}
+/* ===== product photos ===== */
+.pimg{display:block;margin:0 auto;border-radius:16px;object-fit:cover;box-shadow:0 20px 44px -16px rgba(0,0,0,.8),0 0 0 1px rgba(247,97,44,.25)}
+.packs{height:auto;align-items:center;gap:0;margin-top:28px}
+.packs .pimg{border:2px solid rgba(255,176,122,.35)}
+.packs .side{opacity:.92}.packs .side.l{transform:rotate(-7deg) translateX(18px)}.packs .side.r{transform:rotate(7deg) translateX(-18px)}
+.packs .mid{position:relative;z-index:2;border-color:rgba(255,194,74,.7);box-shadow:0 24px 50px -16px rgba(0,0,0,.85),0 0 40px rgba(247,97,44,.35)}
+.packs .pimg{animation:none}
+.pcard .stage{height:300px;padding:0}
+.pcard .stage::before{display:none}
+.stageimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(to top,rgba(20,29,51,.9),transparent);pointer-events:none}
+.pcard .stage .cnt{z-index:2;background:rgba(0,0,0,.6)}
+.phone .phimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.grid4 .cell{padding:0;overflow:hidden;display:block}
+.grid4 .cell .pimg{width:100%!important;height:100%!important;border-radius:0;box-shadow:none}
+.mini .pimg{border-radius:10px;flex:0 0 auto}
+.buildimg{border-radius:20px;animation:float 3s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -308,7 +338,7 @@ footer{color:#f6bf9c}footer a{color:#ffb07a}
   </header>
   <main id="main"></main>
   <footer>
-    &copy; <span id="yr"></span> Ad Ventur (dba Ecom MBA) &middot; <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a><br />
+    &copy; <span id="yr"></span> Ad Ventur (dba Ecom MBA) &middot; <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/refunds">Refund Policy</a><br />
     Income disclaimer: results are not typical and are not a guarantee of earnings. Revenue goals and example math on this page are illustrations, not projections. Most new stores take time and many never make money. This is an educational program, not a business opportunity. Ecom MBA is a Shopify Partner. Shopify is a trademark of Shopify Inc. This site is not run or endorsed by Shopify or Meta. You must be 18 or older.
   </footer>
 </div>
@@ -334,9 +364,8 @@ var CONFIG = {
   checkout: { unlock: '', upsell1: '', upsell2: '' },
   prices: { unlock: 20 },
   coachPhone: '(517) 695-6714',
-  /* Money-back guarantee screen + lines. Kept at 0 because /terms says
-     "ALL SALES ARE FINAL". Set to 30 only after the terms offer that refund. */
-  guaranteeDays: 0,
+  /* Money-back guarantee screen + lines. Backed by /refunds (30 days). 0 hides them. */
+  guaranteeDays: 30,
   avgOrder: 40,               /* example monthly order used in the reality math */
   leadEndpoint: '/api/collect-lead',
   shopifyPartner: true,       /* shows the "Shopify Partner" badges */
@@ -581,7 +610,7 @@ function confetti() {
 }
 function spf(label) {
   if (!CONFIG.shopifyPartner) return '';
-  return '<span class="spf"><svg viewBox="0 0 24 24" fill="none" stroke="#95BF47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>' + (label || 'Shopify Partner') + '</span>';
+  return '<div class="spfl' + (label ? ' sm' : '') + '"><img src="/ai/shopify-logo-white.svg" alt="Shopify" /><span>' + (label || 'partner') + '</span></div>';
 }
 
 /* --------------------------------------------------------------- routing */
@@ -674,10 +703,10 @@ function funnel() {
     screen(
       '<div class="center">' +
       (back ? '<div class="card mt8" style="text-align:left"><b>Welcome back.</b> <span style="color:var(--muted)">Your store is already claimed.</span> <a href="/ai/confirmed">See your next steps &rarr;</a></div><div class="mt16"></div>' : '') +
-      '<div class="badges"><span class="pill">AI Subscription Stores</span>' + spf() + '</div>' +
+      spf() + '<div class="mt16"><span class="pill">Done-For-You AI Stores</span></div>' +
       '<h1 class="mt16">AI Builds Your <span class="hl">Subscription Store</span> (Before You Pay)</h1>' +
-      '<p class="sub">Answer a few quick questions. The AI matches you with a product people <b>reorder every month</b>, then designs your store. See it before you pay a cent.</p>' +
-      '<div class="packs">' + pack(ps[0], 88, 'jar') + pack(ps[1], 104) + pack(ps[2], 88) + '</div>' +
+      '<p class="sub">Answer a few quick questions. The AI matches you with a product people <b>reorder every month</b>, and builds you a done-for-you store with instant delivery. <span class="hlt">See it live before you pay a single cent.</span></p>' +
+      '<div class="packs">' + pack(ps[0], 118, 'side l') + pack(ps[1], 150, 'mid') + pack(ps[2], 118, 'side r') + '</div>' +
       '<div class="mt24">' + cta('Start Building') + '</div>' +
       '<div class="trust">' + (CONFIG.shopifyPartner ? '<span>&#128717;&#65039; Built on Shopify</span>' : '') + '<span>&#11088; 4.8 on Whop</span><span>&#9201;&#65039; Under 60 seconds</span></div>' +
       '<p class="fine">No card needed to see your store</p>' +
@@ -826,7 +855,7 @@ function funnel() {
   function guarantee() {
     screen(
       '<div class="center"><span class="pill">' + CONFIG.guaranteeDays + '-day guarantee</span><h2 class="mt16">Your ' + money(CONFIG.prices.unlock) + ' Is Backed By A <span class="hl">' + CONFIG.guaranteeDays + '-Day Money-Back Guarantee</span></h2>' +
-      '<p class="sub">If you don\'t like your store for any reason, email support within ' + CONFIG.guaranteeDays + ' days and you get your money back. See the refund terms on our <a href="/terms#refund-policy">terms</a>.</p>' +
+      '<p class="sub">If you don\'t like your store for any reason, email support within ' + CONFIG.guaranteeDays + ' days and you get your money back. See our <a href="/refunds">Refund Policy</a>.</p>' +
       '<div style="width:150px;height:150px;margin:24px auto;border-radius:50%;border:3px dashed var(--blue2);display:grid;place-items:center;background:rgba(247,97,44,.08)"><div><div style="font-size:44px;font-weight:900;line-height:1">' + CONFIG.guaranteeDays + '</div><div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue2)">DAY MONEY BACK</div></div></div>' +
       cta('Find My Product') + '</div>'
     );
@@ -871,8 +900,8 @@ function funnel() {
     var st = stats(p, pIndex % list.length, cur.match);
     var rar = st.match >= 95 ? 'legendary' : st.match >= 88 ? 'epic' : 'rare';
     screen(
-      '<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Products</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the blue button to build your store.</p></div>' +
-      '<div class="pcard mt16 ' + rar + '"><div class="stage"><span class="badge pill ' + (cur.match ? 'green' : '') + '">' + (cur.match ? '&#10003; Matches you' : 'Also popular') + '</span><span class="cnt">Product ' + ((pIndex % list.length) + 1) + ' of ' + CONFIG.urgency.catalogSize + '</span>' + pack(p, 120) + '</div>' +
+      '<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Products</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the orange button to build your store.</p></div>' +
+      '<div class="pcard mt16 ' + rar + '"><div class="stage"><span class="badge pill ' + (cur.match ? 'green' : '') + '">' + (cur.match ? 'Matches you' : 'Also popular') + '</span><span class="cnt">Product ' + ((pIndex % list.length) + 1) + ' of ' + CONFIG.urgency.catalogSize + '</span>' + '<img class="stageimg" src="' + img(p) + '" alt="' + esc(p.name) + '" />' + '</div>' +
       '<div class="info"><div class="statrow"><span class="st-rar ' + rar + '">&#9733; ' + rar.toUpperCase() + '</span><span class="st-m">' + st.match + '% match</span><span class="st-t">&#128200; Trending +' + st.trend + '%</span><span class="st-r">&#128293; ' + st.reserved + ' reserved today</span></div><div class="cat">' + esc(p.cat) + '</div><div class="nm">' + esc(p.name) + '</div><div class="bl">' + esc(p.why) + '</div>' +
       '<div class="kv"><div><div class="k">Example price</div><div class="v">' + money(p.price) + '/mo</div></div><div><div class="k">Subscribe &amp; Save</div><div class="v">$' + subPrice + '/mo</div></div><div><div class="k">Supply</div><div class="v">' + esc(p.cycle) + '</div></div><div><div class="k">Category</div><div class="v">' + esc(NICHE_LABEL[p.niche]) + '</div></div></div>' +
       '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a strong reorder product</span>') + '</div>' +
@@ -924,10 +953,10 @@ function funnel() {
   }
 
   function build() {
-    var p = product(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+    var p = product(); var brand = brandFor(p, (S.lead || {}).firstName || '');
     var items = ['Naming your brand', 'Designing your label', 'Writing your product page', 'Setting up Subscribe & Save', 'Laying out your checkout'];
     var html = '<div class="center"><span class="pill">Building your store</span><h2 class="mt16">Building <span class="hl">' + esc(brand) + '</span></h2><p class="sub">Real product. Real copy. Watch it come together.</p></div>' +
-      '<div class="center mt20" style="height:150px;display:grid;place-items:center">' + pack(p, 104, null, brand) + '</div><ul class="scan card mt16">';
+      '<div class="center mt20" style="height:170px;display:grid;place-items:center">' + pack(p, 150, 'buildimg') + '</div><ul class="scan card mt16">';
     items.forEach(function (it, k) { html += '<li id="bi' + k + '"><span class="ck">&#10003;</span>' + esc(it) + '</li>'; });
     html += '</ul><div class="prog mt16"><i id="bp"></i></div>';
     screen(html);
@@ -943,12 +972,12 @@ function funnel() {
   }
 
   function reveal() {
-    var p = product(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+    var p = product(); var brand = brandFor(p, (S.lead || {}).firstName || '');
     var vip = !!S.vip && CONFIG.upsell2.makesNextStoreFree;
     pxStd('ViewContent', { content_name: 'AI MRR Store Reveal', value: CONFIG.prices.unlock, currency: 'USD' });
     screen(
       (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></div><div class="mt16"></div>' : '') +
-      '<div class="center"><div class="badges"><span class="pill green">&#10003; Store designed</span>' + spf('Built on Shopify') + '</div><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
+      '<div class="center">' + spf('store') + '<div class="mt12"><span class="pill green">Store designed</span></div><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
       '<div class="mt20">' + storePreview(p, brand) + '</div>' +
       '<div class="card mt20"><div style="font-weight:800;font-size:15px;margin-bottom:4px">What you get when you claim it</div><ul class="stackv">' +
       '<li><span>&#9889; Your AI-designed MRR store</span><span>This one</span></li>' +
@@ -1012,7 +1041,7 @@ function markPurchase(key, value) {
 
 function fill(str, p, brand) { return String(str).replace(/\{product\}/g, esc(p.name)).replace(/\{brand\}/g, esc(brand)); }
 function upsellPage(u, opts) {
-  var p = productOf(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+  var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var f = function (x) { return fill(x, p, brand); };
   var col = function (cls, title, list) { return '<div class="col' + cls + '"><h4>' + f(title) + '</h4>' + list.map(function (x, i) { return '<div class="v' + (i ? ' mt8' : '') + '">' + f(x) + '</div>'; }).join('') + '</div>'; };
   upsellShell(2,
@@ -1052,7 +1081,7 @@ function pageOto2() {
 function pageConfirmed() {
   if (qs.get('u2') === '1') { S.vip = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
   var free = !(S.paid || S.vip || TEST);
-  var p = productOf(); var brand = S.brand || brandFor(p, (S.lead || {}).firstName || '');
+  var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
   upsellShell(3,
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from my team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from <b style="white-space:nowrap">' + esc(CONFIG.coachPhone) + '</b>. Save the number and pick up. They set up the AI store tool with you and get you into the course.</div></div></div>' +
@@ -1081,24 +1110,19 @@ function stats(p, rank, match) {
   return { match: match ? Math.max(81, 98 - rank * 2) : 64 + (h % 9), trend: 40 + (h % 170), reserved: 3 + (h % 19) };
 }
 function productOf() { for (var i = 0; i < P.length; i++) if (P[i].id === S.productId) return P[i]; return P[0]; }
-function brandFor(p, seed) { var list = BRANDS[p.niche] || BRANDS.health; return list[hash((seed || 'x') + p.id) % list.length]; }
+var BRAND_OF = {"magnesium-sleep": "Northline", "creatine-gummies": "Steady", "greens-powder": "Daybreak", "electrolytes": "Kindred", "collagen": "Summit", "vitc-serum": "Glowhaus", "tallow-balm": "Lumen", "scalp-serum": "Velvet", "lip-mask": "Bare Ritual", "dog-joint": "Good Pup", "dog-probiotic": "Pawsome", "calming-chews": "Tailwind", "cat-dental": "Furtherly", "mushroom-coffee": "Morning Ritual", "matcha": "Groundwell", "protein-coffee": "Daily Grind", "whey-isolate": "Evenwell", "pre-workout": "Northline", "womens-multi": "Steady", "ashwagandha": "Daybreak", "probiotic-caps": "Kindred", "retinol-cream": "Softwell", "sheet-masks": "Halo", "hair-nails": "Glowhaus", "spf-moisturizer": "Lumen", "salmon-oil": "Happy Hound", "dog-dental-chews": "Wagwell", "cat-calming": "Whisker & Co", "skin-coat-chews": "Pawsome", "cold-brew": "Slow Pour", "chai-latte": "Brewhaus", "yerba-mate": "Kettle & Co", "adaptogen-cocoa": "Morning Ritual", "beard-oil": "Ironwood", "razor-refills": "Rugged", "charcoal-wash": "Northman", "deodorant": "Steel & Oak", "hair-clay": "Barber Bros", "laundry-sheets": "Freshnest", "dishwasher-tabs": "Cleanly", "cleaner-refills": "Homebody", "candle-club": "Ember & Co", "kids-multi": "Little Sprout", "baby-wipes": "Tiny Tots", "prenatal": "Bloom Baby", "kids-elderberry": "Kiddo", "whitening-strips": "Brightly", "toothpaste-tabs": "Smile Co", "brush-heads": "Pearl", "floss-picks": "Fresh Mouth"};
+function brandFor(p) { return BRAND_OF[p.id] || (BRANDS[p.niche] || BRANDS.health)[0]; }
+function img(p) { return '/ai/products/' + p.id + '.jpg'; }
 
-function pack(p, h, forceShape, brand) {
-  var shape = forceShape || p.shape;
-  var w = h * ({ bottle: 0.55, pouch: 0.78, tin: 1.0, tube: 0.44, box: 0.92 }[shape] || 0.8);
-  var hh = h * ({ tin: 0.55, box: 0.72 }[shape] || 1);
-  var b = brand || (BRANDS[p.niche] || ['Brand'])[0];
-  var scale = h / 100 * ({ bottle: 0.72, tube: 0.5 }[shape] || 1);
-  var short = p.name.replace(/ For Dogs$/, '');
-  return '<div class="pack ' + shape + '" style="width:' + Math.round(w) + 'px;height:' + Math.round(hh) + 'px;--c:' + p.c + ';--c2:' + p.c2 + ';--fb:' + (10.5 * scale).toFixed(1) + 'px;--fn:' + (7.6 * scale).toFixed(1) + 'px;--fq:' + (6 * scale).toFixed(1) + 'px">' +
-    '<div class="body"></div><div class="lid"></div><div class="label">' + (h >= 60 ? '<div class="b">' + esc(b) + '</div><div class="n">' + esc(short) + '</div><div class="q">' + esc(p.cycle) + '</div>' : '') + '</div></div>';
+function pack(p, h, cls) {
+  return '<img class="pimg' + (cls ? ' ' + cls : '') + '" src="' + img(p) + '" alt="' + esc(p.name) + '" width="' + h + '" height="' + h + '" style="width:' + h + 'px;height:' + h + 'px" loading="lazy" decoding="async" />';
 }
 
 function storePreview(p, brand) {
   var slug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'yourbrand';
   var sp = (p.price * 0.85).toFixed(2);
   return '<div class="phone"><div class="url">' + esc(slug) + '.com</div><div class="nav"><b>' + esc(brand) + '</b><span>Shop &middot; About &middot; Cart</span></div>' +
-    '<div class="hero">' + pack(p, 130, null, brand) + '</div>' +
+    '<img class="phimg" src="' + img(p) + '" alt="' + esc(p.name) + '" />' +
     '<div class="pi"><div class="pt">' + esc(p.name) + '</div><div class="pp">' + esc(p.cycle) + ' &middot; ships monthly</div>' +
     '<div class="sub-opt"><span>&#9679; Subscribe &amp; Save 15%</span><span>$' + sp + '/mo</span></div>' +
     '<div class="sub-opt off"><span>&#9675; One-time purchase</span><span>$' + p.price + '.00</span></div>' +
