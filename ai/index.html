@@ -863,6 +863,7 @@ function spf(label) {
 
 /* --------------------------------------------------------------- routing */
 var path = location.pathname.replace(/\/+$/, '') || '/ai';
+(function () { var st = new URLSearchParams(location.search).get('status'); if (path === '/ai/oto' && st && st !== 'succeeded') { location.replace('/ai' + (TEST ? '?test=1' : '')); } })();
 if (path === '/ai/oto') return pageOto1();
 if (path === '/ai/oto-2') return pageOto2();
 if (path === '/ai/confirmed') return pageConfirmed();
@@ -979,7 +980,7 @@ function funnel() {
     el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT">' +
       '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
       '<div class="co-due"><span>Due today</span><b>' + money(CONFIG.prices.unlock) + '.00</b></div>' +
-      '<div class="co-embed"><div id="whopEmbed" data-whop-checkout-plan-id="' + CONFIG.whopPlanUnlock + '" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="orange" data-whop-checkout-hide-price="true" data-whop-checkout-skip-redirect="true" data-whop-checkout-on-complete="aiWhopDone"' + (L.email ? ' data-whop-checkout-prefill-email="' + esc(L.email) + '"' : '') + ' data-whop-checkout-return-url="' + location.origin + '/ai/oto"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
+      '<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
       '<a class="co-alt" href="https://whop.com/checkout/' + CONFIG.whopPlanUnlock + '/">Checkout not loading? Continue securely on Whop &rarr;</a>' +
       '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
       '<p class="co-pw">Powered by <b>Whop</b></p></div>';
@@ -988,10 +989,25 @@ function funnel() {
     function close() { el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { el.remove(); }, 250); }
     el.querySelector('.co-x').onclick = close; el.querySelector('.co-bg').onclick = close;
     requestAnimationFrame(function () { el.classList.add('on'); });
-    var src = 'https://js.whop.com/static/checkout/loader.js';
-    var sc = document.querySelector('script[src="' + src + '"]');
-    if (sc) { sc.remove(); }
-    sc = document.createElement('script'); sc.src = src; sc.async = true; document.body.appendChild(sc);
+    function mount() {
+      try {
+        var co = window.WhopElements().checkout.create({
+          plan: CONFIG.whopPlanUnlock,
+          returnUrl: location.origin + '/ai/oto' + (TEST ? '?test=1' : ''),
+          appearance: { theme: 'light' },
+          onComplete: function (r) { if (r && r.result === 'payment') window.aiWhopDone(); }
+        });
+        co.create('checkout', L.email ? { buyerEmail: L.email } : {}).mount('#whopEmbed');
+      } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
+    }
+    if (window.WhopElements) mount();
+    else {
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.whop.com/elements/amber/elements.js';
+      sc.setAttribute('data-whop-elements', '');
+      sc.onload = mount;
+      document.head.appendChild(sc);
+    }
   }
 
   var cfTimer = null;
