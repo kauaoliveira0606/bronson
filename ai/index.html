@@ -979,7 +979,6 @@ function funnel() {
     el.id = 'coSheet'; el.className = 'co-wrap';
     el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT">' +
       '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
-      '<div class="co-due"><span>Due today</span><b>' + money(CONFIG.prices.unlock) + '.00</b></div>' +
       '<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
       '<a class="co-alt" href="https://whop.com/checkout/' + CONFIG.whopPlanUnlock + '/">Checkout not loading? Continue securely on Whop &rarr;</a>' +
       '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
@@ -997,7 +996,7 @@ function funnel() {
           appearance: { theme: 'light' },
           onComplete: function (r) { if (r && r.result === 'payment') window.aiWhopDone(); }
         });
-        co.create('checkout', L.email ? { buyerEmail: L.email } : {}).mount('#whopEmbed');
+        co.create('checkout', {}).mount('#whopEmbed');
       } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
     }
     if (window.WhopElements) mount();
