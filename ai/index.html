@@ -513,6 +513,25 @@ footer{color:#8a6a5a}
 .wi-total span{font-weight:700;color:#6b4a3a}.wi-total s{color:#a88a7a;text-decoration-color:#e5484d}
 .wi-total b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:32px;color:#f7612c}.wi-total small{font-family:Montserrat,sans-serif;font-size:14px;color:#8a6a5a}
 @media (max-width:420px){.wi-t{font-size:14.5px}.wi-s{font-size:12px}}
+
+/* checkout sheet */
+.co-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.co-bg{position:absolute;inset:0;background:rgba(29,20,16,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+.co{position:relative;width:100%;max-width:460px;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px 18px;box-shadow:0 -20px 60px -20px rgba(60,30,10,.5);transform:translateY(40px);opacity:0;transition:transform .3s cubic-bezier(.2,1,.3,1),opacity .25s}
+.co-wrap.on .co-bg{opacity:1}.co-wrap.on .co{transform:none;opacity:1}
+@media (min-width:640px){.co-wrap{align-items:center}.co{border-radius:26px}}
+.co-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.co-hd h2{display:flex;align-items:center;gap:8px;font-family:'Lilita One',sans-serif;font-size:24px;color:#1d1410}
+.co-hd h2 .lic{width:18px;height:18px;color:#f7612c}
+.co-x{width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;color:#8a6a5a}.co-x:hover{background:#fff3ea}
+.co-due{display:flex;justify-content:space-between;align-items:center;background:#fff7f2;border:1px solid #f6dccb;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.co-due span{font-weight:700;color:#6b4a3a}.co-due b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;color:#f7612c}
+.co-embed{position:relative;min-height:220px}
+.co-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#8a6a5a;font-size:14px;pointer-events:none}
+.co-load .lic{width:16px;height:16px}
+#whopEmbed:not(:empty)+.co-load{display:none}
+.co-fine{text-align:center;font-size:11.5px;color:#8a6a5a;margin-top:10px}
+.co-pw{text-align:center;font-size:11.5px;color:#a88a7a;margin-top:4px}.co-pw b{color:#1d1410}
 </style>
 </head>
 <body>
@@ -552,6 +571,7 @@ footer{color:#8a6a5a}
    ===================================================================== */
 var CONFIG = {
   checkout: { unlock: '', upsell1: '', upsell2: '' },
+  whopPlanUnlock: 'plan_Z3Vz2eZg9n6hR',   /* AI Store Unlock ($20), embedded on the claim screen */
   prices: { unlock: 20 },
   coachPhone: '(517) 695-6714',
   /* Money-back guarantee screen + lines. Backed by /refunds (30 days). 0 hides them. */
@@ -944,6 +964,34 @@ function funnel() {
     coverflow();
   }
 
+
+  /* ---- embedded Whop checkout (bottom sheet) ---- */
+  window.aiWhopDone = function () {
+    S.paid = true; S.at = Date.now(); save();
+    location.href = '/ai/oto' + (TEST ? '?test=1' : '');
+  };
+  function openCheckout() {
+    var old = document.getElementById('coSheet'); if (old) old.remove();
+    var L = S.lead || {};
+    var el = document.createElement('div');
+    el.id = 'coSheet'; el.className = 'co-wrap';
+    el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT">' +
+      '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
+      '<div class="co-due"><span>Due today</span><b>' + money(CONFIG.prices.unlock) + '.00</b></div>' +
+      '<div class="co-embed"><div id="whopEmbed" data-whop-checkout-plan-id="' + CONFIG.whopPlanUnlock + '" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="orange" data-whop-checkout-hide-price="true" data-whop-checkout-skip-redirect="true" data-whop-checkout-on-complete="aiWhopDone"' + (L.email ? ' data-whop-checkout-prefill-email="' + esc(L.email) + '"' : '') + ' data-whop-checkout-return-url="' + location.origin + '/ai/oto"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
+      '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
+      '<p class="co-pw">Powered by <b>Whop</b></p></div>';
+    document.body.appendChild(el);
+    document.body.style.overflow = 'hidden';
+    function close() { el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { el.remove(); }, 250); }
+    el.querySelector('.co-x').onclick = close; el.querySelector('.co-bg').onclick = close;
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    var src = 'https://js.whop.com/static/checkout/loader.js';
+    var sc = document.querySelector('script[src="' + src + '"]');
+    if (sc) { sc.remove(); }
+    sc = document.createElement('script'); sc.src = src; sc.async = true; document.body.appendChild(sc);
+  }
+
   var cfTimer = null;
   function coverflow() {
     var root = document.getElementById('cf'); if (!root) return;
@@ -1274,7 +1322,7 @@ function funnel() {
       (vip ? '<div class="pill green mt16" style="display:flex;justify-content:center">VIP active - this store is included</div>' : '') +
       '<div class="mt16">' + cta(vip ? 'Claim My Store - Free' : 'Claim My Store - ' + money(CONFIG.prices.unlock), 'claim') + '</div>' +
       '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' Shopify is $1/month for your first 3 months.') + '</p>' +
-      '<a class="link" href="#" id="restart">Start over with different answers</a>'
+      ''
     );
     confetti();
     if (CONFIG.urgency.countdownMinutes > 0 && !vip) {
@@ -1289,16 +1337,11 @@ function funnel() {
     document.getElementById('claim').onclick = function () {
       S.at = Date.now(); save();
       if (vip) { location.href = '/ai/confirmed?vip=1'; return; }
+      if (!TEST) { pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' }); wt('checkout'); }
+      if (CONFIG.whopPlanUnlock) { openCheckout(); return; }
       if (TEST) { location.href = '/ai/oto?test=1'; return; }
-      pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' });
-      wt('checkout');
       if (CONFIG.checkout.unlock) { location.href = CONFIG.checkout.unlock; return; }
       location.href = '/ai/confirmed?free=1';
-    };
-    document.getElementById('restart').onclick = function (e) {
-      e.preventDefault();
-      S.answers = [null, null, null, null, null, null, null]; delete S.productId; delete S.brand; delete S.at; save();
-      pIndex = 0; go('hero');
     };
   }
 
