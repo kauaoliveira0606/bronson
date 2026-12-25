@@ -102,8 +102,16 @@ async function applyPurchase(buyer, plans, paid, log) {
   // 3. Opportunity in Affiliate > AI Store Buyer, value += what they paid.
   const add = fresh.length === ids.length && paid > 0 ? paid : fresh.reduce((s, pl) => s + PLANS[pl].price, 0);
   const s = await ghl('/opportunities/search?location_id=' + loc + '&pipeline_id=' + PIPELINE + '&contact_id=' + contactId + '&limit=1');
-  const opp = s.data && s.data.opportunities && s.data.opportunities[0];
+  let opp = s.data && s.data.opportunities && s.data.opportunities[0];
   log.push('opp search ' + s.status + (opp ? ' found' : ' none'));
+  // Search is an index that lags a few seconds behind updates; upsells land seconds
+  // apart, so re-read the opportunity itself for its current value and stage.
+  if (opp) {
+    const g = await ghl('/opportunities/' + opp.id);
+    const cur = g.data && (g.data.opportunity || g.data);
+    if (g.ok && cur && cur.id) opp = cur;
+    log.push('opp get ' + g.status + ' value ' + opp.monetaryValue);
+  }
 
   let o;
   if (opp) {
