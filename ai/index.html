@@ -633,6 +633,7 @@ var CONFIG = {
   whopPlanUnlock: 'plan_Z3Vz2eZg9n6hR',   /* AI Store Unlock ($20), embedded on the claim screen */
   prices: { unlock: 20 },
   coachPhone: '(517) 695-6714',
+  shopifyAffiliate: 'https://shopify.affcon.io/?subid=ad-ventur',  /* "Activate my Shopify account" button on /ai/confirmed */
   /* Money-back guarantee screen + lines. Backed by /refunds (30 days). 0 hides them. */
   guaranteeDays: 30,
   avgOrder: 40,               /* example monthly order used in the reality math */
@@ -1560,8 +1561,8 @@ function pageConfirmed() {
   var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
   upsellShell(3,
-    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from my team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from <b style="white-space:nowrap">' + esc(CONFIG.coachPhone) + '</b>. Save the number and pick up. They run your onboarding call and get you into the program.</div></div></div>' +
-    '<div class="center mt20"><span class="pill green">' + (free ? '&#10003; Store reserved' : '&#10003; Payment confirmed') + '</span><h2 class="mt12">It\'s Yours' + name + '.</h2><p class="sub">One more step. Your coach gets your store live with you on the call.</p></div>' +
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from our team</div><div class="s">In the next <b>2 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we will onboard you inside of the program and show you an exclusive AI tool that can help you get your first sale as fast as possible.</div></div></div>' +
+    '<div class="center mt20"><span class="pill green">' + (free ? '&#10003; Store reserved' : '&#10003; Payment confirmed') + '</span><h2 class="mt12">It\'s Yours' + name + '.</h2></div>' +
     '<div class="mt20">' + storePreview(p, brand) + '</div>' +
     '<div class="card mt20"><ul class="checks">' +
     '<li>Store designed<em class="ok">DONE</em></li>' +
@@ -1571,12 +1572,10 @@ function pageConfirmed() {
     (S.adsGuide ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
     '<li>Onboarding call + go live<em class="you">ON YOUR CALL</em></li>' +
     '</ul></div>' +
-    '<div class="stack mt20">' +
-    '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Answer the call</div><div class="s">From ' + esc(CONFIG.coachPhone) + ' in the next 5 to 10 minutes.</div></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">Onboarding call with designated coach</div><div class="s">Your coach gets your Shopify store set up and live with you.</div></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Start the MRR e-commerce program</div><div class="s">Follow the modules in order and get your store taking orders.</div></div></div></div>' +
-    '</div><p class="fine">Check your inbox (and spam) for your receipt and store details.</p>'
+    '<p class="sub center mt20">One more step. Your store is built and ready. Activate your Shopify account next, and we hand you the keys.</p>' +
+    '<div class="mt16"><a class="cta" id="shopAct" style="text-decoration:none" href="' + CONFIG.shopifyAffiliate + '" target="_blank" rel="noopener">Activate my Shopify account <span class="arr">&rarr;</span></a></div>'
   );
+  var sa = document.getElementById('shopAct'); if (sa) sa.onclick = function () { wt('shopify_activate'); pxStd('Lead', { content_name: 'shopify_activate' }); };
   if (!free) confetti();
 }
 
