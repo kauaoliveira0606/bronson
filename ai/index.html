@@ -533,6 +533,62 @@ footer{color:#8a6a5a}
 .co-fine{text-align:center;font-size:11.5px;color:#8a6a5a;margin-top:10px}
 .co-pw{text-align:center;font-size:11.5px;color:#a88a7a;margin-top:4px}.co-pw b{color:#1d1410}
 .co-alt{display:block;text-align:center;font-size:13px;font-weight:700;color:#e4521f;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+
+/* ================= OTO pages (DPAI layout) ================= */
+.ot{max-width:470px;margin:0 auto;text-align:center;padding-bottom:28px}
+.ot-steps{display:flex;align-items:flex-start;justify-content:center;margin:6px auto 0;max-width:330px}
+.ot-st{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b59a8b}
+.ot-st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;border:1.5px solid #ead5c8;background:#fff;color:#b59a8b}
+.ot-st.ok i{background:#fff3ea;border-color:#f2a37d;color:#e4521f}
+.ot-st.on{color:#e4521f}.ot-st.on i{background:linear-gradient(180deg,#ff9a5c,#f7612c);border-color:#f7612c;color:#fff;box-shadow:0 0 0 4px rgba(247,97,44,.15),0 0 18px rgba(247,97,44,.45)}
+.ot-ln{flex:1;height:1.5px;background:#ead5c8;margin-top:14px}.ot-ln.ok{background:linear-gradient(90deg,#f2a37d,#f7612c)}
+.ot .pill{margin-top:14px}
+.ot h2{margin-top:12px;font-size:clamp(28px,7.4vw,38px);line-height:1.05}
+.ot-sub{margin:10px auto 0;max-width:420px;font-size:14.5px;line-height:1.45;color:#6b4a3a}
+.ot-vis{margin:16px auto 0;position:relative}
+/* phone notifications (oto-1) */
+.ot-phone{position:relative;max-width:380px;margin:0 auto;border-radius:30px;padding:16px 12px 14px;background:linear-gradient(160deg,#2a1a12,#120c09 70%);box-shadow:0 22px 50px -20px rgba(60,30,10,.6),0 0 0 1.5px rgba(247,97,44,.35);overflow:hidden}
+.ot-phone::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(247,97,44,.35),transparent);pointer-events:none}
+.ot-clock{position:relative;color:#fff;font-family:'Lilita One',sans-serif;font-size:38px;line-height:1}.ot-date{position:relative;color:#d9c3b6;font-size:11.5px;letter-spacing:.06em;margin:2px 0 10px}
+.ot-n{position:relative;display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:16px;padding:9px 11px;margin-top:7px;opacity:0;transform:translateY(10px) scale(.97);animation:otIn .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+.ot-n.d1{animation-delay:.3s}.ot-n.d2{animation-delay:1.1s}.ot-n.d3{animation-delay:1.9s}
+@keyframes otIn{to{opacity:1;transform:none}}
+.ot-ic{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;font-size:17px}
+.ot-ic svg{width:20px;height:22px}
+.ot-ic.sms{background:#34c759}.ot-ic.mail{background:#3b82f6}.ot-ic.shop{background:#95BF47}
+.ot-nb{flex:1;min-width:0}.ot-nh{display:flex;justify-content:space-between;gap:8px}
+.ot-nh b{color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ot-nh span{color:#bfa99c;font-size:11.5px;flex:none}
+.ot-nt{color:#eadbd2;font-size:12.5px;line-height:1.3;margin-top:1px}.ot-nt em{font-style:normal;color:#7ee2a8;font-weight:700}
+.ot-chip{position:relative;display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a5a10;background:linear-gradient(180deg,#fffaf0,#ffe9c2);border:1.5px solid rgba(206,150,60,.8);border-radius:99px;padding:4px 9px}
+/* chapter wall (oto-2) */
+.ot-wall{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ot-row{display:flex;gap:8px;width:max-content;animation:otScroll 28s linear infinite}.ot-row.r2{animation-direction:reverse;margin-top:8px}
+@keyframes otScroll{to{transform:translateX(-50%)}}
+.ot-ch{width:96px;height:118px;flex:none;border-radius:12px;padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 8px 18px -10px rgba(60,30,10,.55)}
+.ot-ch .n{font-family:'Lilita One',sans-serif;font-size:22px;line-height:1;opacity:.9}.ot-ch .t{font-size:11.5px;font-weight:800;line-height:1.15}.ot-ch .k{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ot-wallchip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;background:rgba(29,20,16,.86);backdrop-filter:blur(6px);border:1.5px solid rgba(247,97,44,.7);border-radius:99px;padding:8px 14px;box-shadow:0 0 24px rgba(247,97,44,.35)}
+/* compare */
+.ot-cmp{display:grid;grid-template-columns:1fr 1.06fr;margin:16px auto 0;max-width:400px;align-items:stretch}
+.ot-c{text-align:left;border-radius:14px;padding:10px 0 4px}
+.ot-c h4{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#b59a8b;padding-bottom:8px;border-bottom:1px solid #f1e2d8}
+.ot-c div{display:flex;gap:7px;align-items:center;font-size:12.5px;font-weight:600;padding:7px 10px;border-bottom:1px solid #f6ebe4;color:#8a6a5a}.ot-c div:last-child{border-bottom:0}
+.ot-c div b{flex:none;font-size:13px;color:#e5484d}
+.ot-c.bad{background:#faf6f3;border:1px solid #f1e2d8;border-right:0;border-radius:14px 0 0 14px;margin:8px 0}
+.ot-c.good{position:relative;background:linear-gradient(180deg,#fff7f1,#fff);border:2px solid #f7612c;box-shadow:0 0 0 4px rgba(247,97,44,.1),0 14px 30px -14px rgba(247,97,44,.55)}
+.ot-c.good h4{color:#c2410c;border-color:#fbd9c5}
+.ot-c.good div{color:#1d1410;font-weight:700;border-color:#fde8dc}.ot-c.good div b{color:#16a34a}
+.ot-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff9a5c,#f7612c);border-radius:99px;padding:3px 9px}
+.ot-anchor{margin:14px auto 0;max-width:420px;font-size:13px;line-height:1.45;color:#8a6a5a}.ot-anchor b{color:#1d1410}
+.ot-price{margin-top:8px;font-family:'Lilita One',sans-serif;font-size:clamp(34px,9vw,44px);line-height:1;color:#1d1410}
+.ot-price s{color:#c9b0a2;text-decoration-color:#e5484d;text-decoration-thickness:3px;margin-right:8px;font-size:.8em}.ot-price span{color:#f7612c}
+.ot-btnw{position:relative;margin:22px auto 0;max-width:430px}
+.ot-badge{position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:2;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#e5484d;border-radius:99px;padding:4px 11px;box-shadow:0 4px 12px -4px rgba(229,72,77,.7)}
+.ot-btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;border:0;border-radius:99px;padding:0 70px 0 24px;cursor:pointer;font-family:'Lilita One',sans-serif;font-size:clamp(18px,5vw,22px);color:#1a0702;background:linear-gradient(180deg,#ffb07a,#f7612c 62%,#e4521f);box-shadow:0 0 0 4px rgba(247,97,44,.18),0 6px 0 #a8380c,0 20px 44px -12px rgba(247,97,44,.8),inset 0 2px 0 rgba(255,255,255,.45);animation:otPulse 2.2s ease-in-out infinite;transition:transform .08s}
+.ot-btn:active{transform:translateY(4px);box-shadow:0 0 0 4px rgba(247,97,44,.18),0 2px 0 #a8380c}
+.ot-btn .kn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:#1d1410;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+@keyframes otPulse{50%{box-shadow:0 0 0 9px rgba(247,97,44,.08),0 6px 0 #a8380c,0 24px 54px -10px rgba(247,97,44,.95),inset 0 2px 0 rgba(255,255,255,.45)}}
+.ot-fine{margin-top:12px;font-size:12px;font-weight:600;color:#c2410c}
+.ot-no{display:inline-block;margin-top:8px;font-size:13px;color:#8a6a5a;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -561,13 +617,15 @@ footer{color:#8a6a5a}
    CONFIG - edit this block
    checkout: Whop checkout links for each product. Leave '' until ready.
      - unlock  : $20 store claim. In Whop, set its after-purchase redirect to
-                 https://ecom-mba.com/ai/oto
-     - upsell1 : Upsell 1. Redirect to https://ecom-mba.com/ai/oto-2?u1=1
-     - upsell2 : Upsell 2. Redirect to https://ecom-mba.com/ai/confirmed?u2=1
+                 https://www.ecom-mba.com/ai/oto-1
+   Upsells: put each Whop plan id in upsell1.whopPlan / upsell2.whopPlan
+   (plan_xxx from the product's checkout link). Flow:
+     /ai/oto-1 (repeat buyers, $29) -> /ai/oto-2 (ads guide, $49) -> /ai/confirmed
+   An upsell with no whopPlan is skipped (except in ?test=1 preview).
    If unlock is empty, "Claim my store" runs the free path (lead + coach call).
    If an upsell link is empty, that upsell page is skipped.
    Add ?test=1 to any /ai URL to click through every page without paying.
-   Upsell copy: replace every [BRACKETED] placeholder in upsell1 / upsell2.
+   Upsell copy lives in upsell1 / upsell2 below.
    {product} and {brand} are filled in with the visitor's pick.
    ===================================================================== */
 var CONFIG = {
@@ -589,37 +647,46 @@ var CONFIG = {
   },
 
   upsell1: {
-    name: '[UPSELL 1 NAME]',
-    pill: 'One-time offer &middot; only on this page',
-    headline: '[UPSELL 1 HEADLINE] For {product}',
-    sub: '[UPSELL 1 SUBHEADLINE - one or two lines on what this adds to their store and why now.]',
-    withoutTitle: 'Without it',
-    without: ['[Pain point 1]', '[Pain point 2]', '[Pain point 3]'],
-    withTitle: '[UPSELL 1 NAME]',
-    with: ['[What they get 1] for {brand}', '[What they get 2]', '[What they get 3]'],
+    name: 'Repeat Customer Autopilot',
+    whopPlan: '',             /* plan_xxx for the $29 product */
     price: 29,
-    compare: 299,             /* crossed-out price; 0 hides it */
-    addRate: 84,              /* "84% of store owners add this"; 0 hides it */
-    cta: 'Add [UPSELL 1 NAME]',
-    decline: 'No thanks, I\'ll skip this'
+    compare: 297,
+    badge: '&#128293; Recommended for subscription stores',
+    pill: 'One-time offer &middot; Repeat customers',
+    headline: 'Want customers who <span class="hl">buy again every month</span> without paying for ads twice?',
+    sub: 'Most stores pay to win the same customer over and over. These ready-made emails and texts remind your buyers to reorder, so one sale turns into many.',
+    badTitle: 'Without it',
+    bad: ['One sale, then they forget you', 'Pay for ads on every order', 'Customers drift to Amazon'],
+    goodTag: 'Today only &middot; $29',
+    goodTitle: 'Repeat Autopilot',
+    good: ['Customers reorder monthly', 'Emails &amp; texts written for you', 'Paste into Shopify today'],
+    anchor: 'Agencies charge <b>$500+</b> to write retention emails. Yours are written for <b>{brand}</b> and ready to go.',
+    cta: 'Yes! Turn On Repeat Orders',
+    decline: 'No thanks, I\'ll settle for one-time customers'
   },
 
   upsell2: {
-    name: '[UPSELL 2 NAME]',
-    pill: 'VIP upgrade &middot; one-time',
-    headline: '[UPSELL 2 HEADLINE]',
-    sub: '[UPSELL 2 SUBHEADLINE - one or two lines on the upgrade.]',
-    showProductGrid: true,    /* grid of product jars under the headline */
-    withoutTitle: 'Standard',
-    without: ['[Standard limit 1]', '[Standard limit 2]', '[Standard limit 3]'],
-    withTitle: '[UPSELL 2 NAME]',
-    with: ['[What they get 1]', '[What they get 2]', '[What they get 3]'],
+    name: 'A-Z First Ads Guide',
+    whopPlan: '',             /* plan_xxx for the $49 product */
     price: 49,
-    compare: 480,
-    addRate: 78,
-    cta: 'Yes, Add [UPSELL 2 NAME]',
-    decline: 'No thanks, one store is enough',
-    makesNextStoreFree: true  /* buyers who come back get "Claim My Store - Free" */
+    compare: 497,
+    badge: '&#128293; The step most new stores skip',
+    pill: 'Final offer &middot; Your first ads',
+    headline: 'Your store is ready. <span class="hl">Now get it sales</span> with your first ads.',
+    sub: 'The full A to Z guide to launching your first ads, click by click, so your store runs like a predictable income machine instead of a guessing game.',
+    badTitle: 'Guessing',
+    bad: ['Boosting posts &amp; hoping', 'Wasting money on bad ads', 'No idea what\'s working'],
+    goodTag: 'Best value',
+    goodTitle: 'A-Z Ads Guide',
+    good: ['Step-by-step launch plan', 'Exact settings, click by click', 'Know when to scale'],
+    anchor: 'Ad agencies charge <b>$1,500+/mo</b> to run ads for you. Learn to do it yourself, once, for <b>{brand}</b>.',
+    cta: 'Yes! Teach Me Ads',
+    decline: 'No thanks, I\'ll figure out ads on my own',
+    chapters: [
+      ['Set up your ad account', 'Start'], ['Install the pixel', 'Start'], ['Pick your audience', 'Target'],
+      ['Write hooks that stop the scroll', 'Create'], ['Make your ads with AI', 'Create'], ['Launch a $20/day test', 'Launch'],
+      ['Read the numbers', 'Measure'], ['Kill the losers', 'Optimize'], ['Scale the winners', 'Scale']
+    ]
   }
 };
 CONFIG.prices.upsell1 = CONFIG.upsell1.price;
@@ -863,8 +930,8 @@ function spf(label) {
 
 /* --------------------------------------------------------------- routing */
 var path = location.pathname.replace(/\/+$/, '') || '/ai';
-(function () { var st = new URLSearchParams(location.search).get('status'); if (path === '/ai/oto' && st && st !== 'succeeded') { location.replace('/ai' + (TEST ? '?test=1' : '')); } })();
-if (path === '/ai/oto') return pageOto1();
+(function () { var st = new URLSearchParams(location.search).get('status'); if ((path === '/ai/oto' || path === '/ai/oto-1') && st && st !== 'succeeded') { location.replace('/ai' + (TEST ? '?test=1' : '')); } })();
+if (path === '/ai/oto' || path === '/ai/oto-1') return pageOto1();
 if (path === '/ai/oto-2') return pageOto2();
 if (path === '/ai/confirmed') return pageConfirmed();
 funnel();
@@ -970,44 +1037,9 @@ function funnel() {
   /* ---- embedded Whop checkout (bottom sheet) ---- */
   window.aiWhopDone = function () {
     S.paid = true; S.at = Date.now(); save();
-    location.href = '/ai/oto' + (TEST ? '?test=1' : '');
+    location.href = '/ai/oto-1' + (TEST ? '?test=1' : '');
   };
-  function openCheckout() {
-    var old = document.getElementById('coSheet'); if (old) old.remove();
-    var L = S.lead || {};
-    var el = document.createElement('div');
-    el.id = 'coSheet'; el.className = 'co-wrap';
-    el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT">' +
-      '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
-      '<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
-      '<a class="co-alt" href="https://whop.com/checkout/' + CONFIG.whopPlanUnlock + '/">Checkout not loading? Continue securely on Whop &rarr;</a>' +
-      '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
-      '<p class="co-pw">Powered by <b>Whop</b></p></div>';
-    document.body.appendChild(el);
-    document.body.style.overflow = 'hidden';
-    function close() { el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { el.remove(); }, 250); }
-    el.querySelector('.co-x').onclick = close; el.querySelector('.co-bg').onclick = close;
-    requestAnimationFrame(function () { el.classList.add('on'); });
-    function mount() {
-      try {
-        var co = window.WhopElements().checkout.create({
-          plan: CONFIG.whopPlanUnlock,
-          returnUrl: location.origin + '/ai/oto' + (TEST ? '?test=1' : ''),
-          appearance: { theme: 'light' },
-          onComplete: function (r) { if (r && r.result === 'payment') window.aiWhopDone(); }
-        });
-        co.create('checkout', {}).mount('#whopEmbed');
-      } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
-    }
-    if (window.WhopElements) mount();
-    else {
-      var sc = document.createElement('script');
-      sc.src = 'https://cdn.whop.com/elements/amber/elements.js';
-      sc.setAttribute('data-whop-elements', '');
-      sc.onload = mount;
-      document.head.appendChild(sc);
-    }
-  }
+  function openCheckout() { whopSheet(CONFIG.whopPlanUnlock, '/ai/oto-1' + (TEST ? '?test=1' : ''), window.aiWhopDone); }
 
   var cfTimer = null;
   function coverflow() {
@@ -1319,7 +1351,7 @@ function funnel() {
 
   function reveal() {
     var p = product(); var brand = brandFor(p, (S.lead || {}).firstName || '');
-    var vip = !!S.vip && CONFIG.upsell2.makesNextStoreFree;
+    var vip = false;
     pxStd('ViewContent', { content_name: 'AI MRR Store Reveal', value: CONFIG.prices.unlock, currency: 'USD' });
     screen(
       (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></div><div class="mt16"></div>' : '') +
@@ -1356,7 +1388,7 @@ function funnel() {
       if (vip) { location.href = '/ai/confirmed?vip=1'; return; }
       if (!TEST) { pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' }); wt('checkout'); }
       if (CONFIG.whopPlanUnlock) { openCheckout(); return; }
-      if (TEST) { location.href = '/ai/oto?test=1'; return; }
+      if (TEST) { location.href = '/ai/oto-1?test=1'; return; }
       if (CONFIG.checkout.unlock) { location.href = CONFIG.checkout.unlock; return; }
       location.href = '/ai/confirmed?free=1';
     };
@@ -1383,49 +1415,131 @@ function markPurchase(key, value) {
   pxStd('Purchase', { value: value, currency: 'USD', content_name: key });
   wt('purchase_' + key);
 }
-
 function fill(str, p, brand) { return String(str).replace(/\{product\}/g, esc(p.name)).replace(/\{brand\}/g, esc(brand)); }
-function upsellPage(u, opts) {
-  var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
+
+/* Whop embedded checkout in a bottom sheet (used by the $20 unlock and both upsells) */
+function whopSheet(plan, returnPath, onDone) {
+  var old = document.getElementById('coSheet'); if (old) old.remove();
+  var el = document.createElement('div');
+  el.id = 'coSheet'; el.className = 'co-wrap';
+  el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT">' +
+    '<div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' +
+    '<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div>' +
+    '<a class="co-alt" href="https://whop.com/checkout/' + plan + '/">Checkout not loading? Continue securely on Whop &rarr;</a>' +
+    '<p class="co-fine">Encrypted &amp; secure &middot; ' + CONFIG.guaranteeDays + '-day money-back guarantee</p>' +
+    '<p class="co-pw">Powered by <b>Whop</b></p></div>';
+  document.body.appendChild(el);
+  document.body.style.overflow = 'hidden';
+  function close() { el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { el.remove(); }, 250); }
+  el.querySelector('.co-x').onclick = close; el.querySelector('.co-bg').onclick = close;
+  requestAnimationFrame(function () { el.classList.add('on'); });
+  function mount() {
+    try {
+      var co = window.WhopElements().checkout.create({
+        plan: plan,
+        returnUrl: location.origin + returnPath,
+        appearance: { theme: 'light' },
+        onComplete: function (r) { if (r && r.result === 'payment') onDone(); }
+      });
+      co.create('checkout', {}).mount('#whopEmbed');
+    } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
+  }
+  if (window.WhopElements) mount();
+  else {
+    var sc = document.createElement('script');
+    sc.src = 'https://cdn.whop.com/elements/amber/elements.js';
+    sc.setAttribute('data-whop-elements', '');
+    sc.onload = mount;
+    document.head.appendChild(sc);
+  }
+}
+
+function otSteps() {
+  return '<div class="ot-steps"><div class="ot-st ok"><i>&#10003;</i>Order</div><span class="ot-ln ok"></span>' +
+    '<div class="ot-st on"><i>2</i>Upgrade</div><span class="ot-ln"></span><div class="ot-st"><i>3</i>Go live</div></div>';
+}
+function otPage(u, visual, opts) {
+  var p = productOf(); var brand = brandFor(p);
   var f = function (x) { return fill(x, p, brand); };
-  var col = function (cls, title, list) { return '<div class="col' + cls + '"><h4>' + f(title) + '</h4>' + list.map(function (x, i) { return '<div class="v' + (i ? ' mt8' : '') + '">' + f(x) + '</div>'; }).join('') + '</div>'; };
-  upsellShell(2,
-    '<div class="center mt20"><span class="pill">' + u.pill + '</span>' +
-    '<h2 class="mt16">' + f(u.headline) + '</h2>' +
-    '<p class="sub">' + f(u.sub) + '</p>' +
-    (u.addRate ? '<div class="addrate">&#10003; ' + u.addRate + '% of store owners add this</div>' : '') + '</div>' +
-    (opts.grid ? '<div class="grid4">' + P.slice(0, 8).map(function (x) { return '<div class="cell">' + pack(x, 40) + '</div>'; }).join('') + '</div>' : '') +
-    '<div class="cmp mt20">' + col('', '&#10005; ' + u.withoutTitle, u.without) + col(' win', '&#10003; ' + u.withTitle, u.with) + '</div>' +
-    '<div class="price">' + (u.compare ? '<s>' + money(u.compare) + '</s>' : '') + '<b>' + money(u.price) + '</b><span style="color:var(--muted);font-weight:700">one-time</span></div>' +
-    '<div class="mt16"><button class="cta" id="acc">' + f(u.cta) + ' - ' + money(u.price) + ' <span class="arr">&rarr;</span></button></div>' +
-    '<p class="fine">One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + (opts.note || '') + '</p>' +
-    '<a class="link" href="' + opts.nextUrl + '" id="dec">' + f(u.decline) + '</a>'
-  );
-  document.getElementById('acc').onclick = function () {
-    if (TEST) { location.href = opts.testAccept; return; }
-    wt(opts.key + '_click');
-    location.href = opts.checkout;
+  var col = function (cls, title, list, mark, tag) {
+    return '<div class="ot-c ' + cls + '">' + (tag ? '<span class="ot-tag">' + tag + '</span>' : '') + '<h4>' + title + '</h4>' +
+      list.map(function (x) { return '<div><b>' + mark + '</b>' + f(x) + '</div>'; }).join('') + '</div>';
   };
+  $bar.style.width = '100%';
+  $back.hidden = true; $hud.hidden = true;
+  var ft = document.querySelector('footer'); if (ft) ft.hidden = true;
+  $main.innerHTML = '<div class="screen ot">' + otSteps() +
+    '<span class="pill">' + u.pill + '</span>' +
+    '<h2>' + u.headline + '</h2>' +
+    '<p class="ot-sub">' + f(u.sub) + '</p>' +
+    '<div class="ot-vis">' + visual + '</div>' +
+    '<div class="ot-cmp">' + col('bad', u.badTitle, u.bad, '&#10005;') + col('good', u.goodTitle, u.good, '&#10003;', u.goodTag) + '</div>' +
+    '<p class="ot-anchor">' + f(u.anchor) + '</p>' +
+    '<div class="ot-price">' + (u.compare ? '<s>' + money(u.compare) + '</s>' : '') + 'Only <span>' + money(u.price) + '!</span></div>' +
+    '<div class="ot-btnw">' + (u.badge ? '<span class="ot-badge">' + u.badge + '</span>' : '') +
+    '<button class="ot-btn" id="acc">' + u.cta + ' &mdash; ' + money(u.price) + '<span class="kn">&rarr;</span></button></div>' +
+    '<p class="ot-fine">One-time payment &middot; Lifetime access &middot; ' + CONFIG.guaranteeDays + '-day guarantee</p>' +
+    '<a class="ot-no" href="' + opts.nextUrl + '">' + u.decline + ' &rarr;</a>' +
+    '</div>';
+  document.getElementById('acc').onclick = function () {
+    if (TEST) { location.href = opts.acceptUrl; return; }
+    wt(opts.key + '_click');
+    pxStd('InitiateCheckout', { value: u.price, currency: 'USD', content_name: opts.key });
+    whopSheet(u.whopPlan, opts.acceptUrl, function () { location.href = opts.acceptUrl; });
+  };
+}
+
+function otVisual1(p, brand) {
+  var first = ((S.lead || {}).firstName || 'Sarah');
+  var bag = '<svg class="spn-svg" viewBox="0 0 109 124" aria-hidden="true"><path fill="#fff" d="M74.7 14.8s-1.4.4-3.7 1.1c-.4-1.3-1-2.8-1.8-4.4-2.6-5-6.5-7.7-11.1-7.7-.3 0-.6 0-1 .1-.1-.2-.3-.3-.4-.5-2-2.2-4.6-3.2-7.7-3.1-6 .2-12 4.5-16.8 12.2-3.4 5.4-6 12.2-6.7 17.5-6.9 2.1-11.7 3.6-11.8 3.7-3.5 1.1-3.6 1.2-4 4.5C9.4 40.7 0 113.3 0 113.3l75.6 13.1V14.6c-.4.1-.7.1-.9.2zm-17.5 5.4c-4 1.2-8.4 2.6-12.7 3.9 1.2-4.7 3.6-9.4 6.4-12.5 1.1-1.1 2.6-2.4 4.3-3.2 1.7 3.6 2.1 8.5 2 11.8zM49.1 4.3c1.4 0 2.6.3 3.6.9-1.6.8-3.2 2.1-4.7 3.6-3.8 4.1-6.7 10.5-7.9 16.6-3.6 1.1-7.2 2.2-10.5 3.2 2.1-9.6 10.2-24 19.5-24.3zM37.4 59.6c.4 6.4 17.3 7.8 18.3 22.9.7 11.9-6.3 20-16.4 20.6-12.2.8-18.9-6.4-18.9-6.4l2.6-11s6.7 5.1 12.1 4.7c3.5-.2 4.8-3.1 4.7-5.1-.5-8.4-14.3-7.9-15.2-21.7-.7-11.6 6.9-23.4 23.7-24.4 6.5-.4 9.8 1.2 9.8 1.2l-3.8 14.4s-4.3-2-9.4-1.6c-7.4.5-7.5 5.2-7.5 6.4zm23.8-40.4c0-3-.4-7.3-1.8-10.9 4.6.9 6.8 6 7.8 9.1-1.8.5-3.8 1.1-6 1.8z"/><path fill="#fff" d="M78.1 123.9l31.4-7.8S96 24.7 95.9 24.1c-.1-.6-.6-1-1.1-1-.5 0-9.3-.2-9.3-.2s-5.4-5.2-7.4-7.2v108.2z"/></svg>';
+  return '<div class="ot-phone"><span class="ot-chip">Runs on autopilot</span>' +
+    '<div class="ot-clock">9:41</div><div class="ot-date">DAY 28 AFTER THEIR FIRST ORDER</div>' +
+    '<div class="ot-n d1"><div class="ot-ic sms">&#128172;</div><div class="ot-nb"><div class="ot-nh"><b>' + esc(brand) + '</b><span>now</span></div><div class="ot-nt">Hey ' + esc(first) + ' &#128075; running low on ' + esc(p.name) + '? Tap to reorder &rarr;</div></div></div>' +
+    '<div class="ot-n d2"><div class="ot-ic mail">&#9993;&#65039;</div><div class="ot-nb"><div class="ot-nh"><b>' + esc(brand) + '</b><span>now</span></div><div class="ot-nt">Your next box ships Friday &#128230; Skip or swap anytime.</div></div></div>' +
+    '<div class="ot-n d3"><div class="ot-ic shop">' + bag + '</div><div class="ot-nb"><div class="ot-nh"><b>Shopify</b><span>now</span></div><div class="ot-nt">New order for $' + Number(p.price).toFixed(2) + ' &middot; <em>Repeat customer (3rd order)</em></div></div></div>' +
+    '</div>';
+}
+function otVisual2(u) {
+  var colors = [['#ff9a5c', '#e4521f'], ['#1d1410', '#4a2a1a'], ['#f59e0b', '#c2410c'], ['#16a34a', '#0f6b34'], ['#3b82f6', '#1e40af'], ['#e5484d', '#9f1d22'], ['#8b5cf6', '#5b21b6'], ['#0ea5e9', '#0369a1'], ['#f7612c', '#a8380c']];
+  var cards = u.chapters.map(function (c, i) {
+    var col = colors[i % colors.length];
+    return '<div class="ot-ch" style="background:linear-gradient(160deg,' + col[0] + ',' + col[1] + ')"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="t">' + esc(c[0]) + '</span><span class="k">' + esc(c[1]) + '</span></div>';
+  });
+  var half = Math.ceil(cards.length / 2);
+  var r1 = cards.slice(0, half).join(''); r1 = r1 + r1;
+  var r2 = cards.slice(half).join(''); r2 = r2 + r2;
+  return '<div class="ot-wall"><div class="ot-row">' + r1 + r1 + '</div><div class="ot-row r2">' + r2 + r2 + '</div>' +
+    '<span class="ot-wallchip">&#10024; All ' + u.chapters.length + ' steps &middot; A to Z</span></div>';
+}
+
+function okReturn(flag) {
+  /* true when we came back from a paid upsell (not a failed/cancelled off-site payment) */
+  if (qs.get(flag) !== '1') return false;
+  var st = qs.get('status');
+  return !st || st === 'succeeded';
 }
 
 function pageOto1() {
   S.paid = true; save();
   markPurchase('unlock', CONFIG.prices.unlock);
+  var t = TEST ? '&test=1' : '';
   var nextUrl = '/ai/oto-2' + (TEST ? '?test=1' : '');
-  if (!CONFIG.checkout.upsell1 && !TEST) { location.replace(nextUrl); return; }
-  upsellPage(CONFIG.upsell1, { key: 'upsell1', nextUrl: nextUrl, checkout: CONFIG.checkout.upsell1, testAccept: '/ai/oto-2?u1=1&test=1', note: ' Your ' + money(CONFIG.prices.unlock) + ' store is already claimed either way.' });
+  if (!CONFIG.upsell1.whopPlan && !TEST) { location.replace(nextUrl); return; }
+  var p = productOf();
+  otPage(CONFIG.upsell1, otVisual1(p, brandFor(p)), { key: 'upsell1', nextUrl: nextUrl, acceptUrl: '/ai/oto-2?u1=1' + t });
 }
 
 function pageOto2() {
-  if (qs.get('u1') === '1') { S.content = true; save(); markPurchase('upsell1', CONFIG.prices.upsell1); }
+  if (okReturn('u1')) { S.retention = true; save(); markPurchase('upsell1', CONFIG.prices.upsell1); }
+  var t = TEST ? '&test=1' : '';
   var nextUrl = '/ai/confirmed' + (TEST ? '?test=1' : '');
-  if (!CONFIG.checkout.upsell2 && !TEST) { location.replace(nextUrl); return; }
-  upsellPage(CONFIG.upsell2, { key: 'upsell2', grid: CONFIG.upsell2.showProductGrid, nextUrl: nextUrl, checkout: CONFIG.checkout.upsell2, testAccept: '/ai/confirmed?u2=1&test=1' });
+  if (!CONFIG.upsell2.whopPlan && !TEST) { location.replace(nextUrl); return; }
+  otPage(CONFIG.upsell2, otVisual2(CONFIG.upsell2), { key: 'upsell2', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
 }
 
 function pageConfirmed() {
-  if (qs.get('u2') === '1') { S.vip = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
-  var free = !(S.paid || S.vip || TEST);
+  if (okReturn('u2')) { S.adsGuide = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
+  var free = !(S.paid || TEST);
   var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
   upsellShell(3,
@@ -1436,8 +1550,8 @@ function pageConfirmed() {
     '<li>Store designed<em class="ok">DONE</em></li>' +
     '<li>Product picked: ' + esc(p.name) + '<em class="ok">DONE</em></li>' +
     '<li>Store claimed<em class="ok">' + (free ? 'RESERVED' : 'PAID') + '</em></li>' +
-    (S.content ? '<li>' + esc(CONFIG.upsell1.name) + '<em class="ok">ADDED</em></li>' : '') +
-    (S.vip ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
+    (S.retention ? '<li>' + esc(CONFIG.upsell1.name) + '<em class="ok">ADDED</em></li>' : '') +
+    (S.adsGuide ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
     '<li>Onboarding call + go live<em class="you">ON YOUR CALL</em></li>' +
     '</ul></div>' +
     '<div class="stack mt20">' +

@@ -5,7 +5,7 @@
       "destination": "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
     },
     {
-      "source": "/ai/(oto|oto-2|confirmed)",
+      "source": "/ai/(oto|oto-1|oto-2|confirmed)",
       "destination": "/ai/index.html"
     },
     {
