@@ -657,13 +657,13 @@ var CONFIG = {
     badge: '&#128293; 84% of store owners add this step',
     pill: 'One-time offer &middot; Repeat customers',
     headline: 'Want customers who <span class="hl">buy again every month</span> without paying for ads twice?',
-    sub: 'Most stores pay to win the same customer over and over. These ready-made emails and texts remind your buyers to reorder, so one sale turns into many.',
+    sub: 'Most stores pay to win the same customer over and over. These ready-made emails and texts cover every stage: abandoned carts, post-purchase, reorder reminders and win-backs, so more visitors buy and one sale turns into many.',
     badTitle: 'Without it',
-    bad: ['One sale, then they forget you', 'Pay for ads on every order', 'Customers drift to Amazon'],
+    bad: ['Abandoned carts never come back', 'One sale, then they forget you', 'Pay for ads on every order'],
     goodTag: '1-click &middot; $29',
     goodTitle: 'Repeat Autopilot',
-    good: ['Customers reorder monthly', 'Emails &amp; texts written for you', 'Paste into Shopify today'],
-    anchor: 'Agencies charge <b>$500+</b> to write retention emails. Yours are written for <b>{brand}</b> and ready to go.',
+    good: ['Abandoned carts recovered', 'Post-purchase &amp; reorder flows', 'Win back lost customers'],
+    anchor: 'Agencies charge <b>$500+</b> to write retention emails. Our AI writes it for you based on what is proven to convert across hundreds of stores, built for you.',
     cta: 'Yes! Turn On Repeat Orders',
     decline: 'No thanks, I\'ll settle for one-time customers'
   },
@@ -1509,9 +1509,9 @@ function otVisual1(p, brand) {
   var first = ((S.lead || {}).firstName || 'Sarah');
   var bag = '<svg class="spn-svg" viewBox="0 0 109 124" aria-hidden="true"><path fill="#fff" d="M74.7 14.8s-1.4.4-3.7 1.1c-.4-1.3-1-2.8-1.8-4.4-2.6-5-6.5-7.7-11.1-7.7-.3 0-.6 0-1 .1-.1-.2-.3-.3-.4-.5-2-2.2-4.6-3.2-7.7-3.1-6 .2-12 4.5-16.8 12.2-3.4 5.4-6 12.2-6.7 17.5-6.9 2.1-11.7 3.6-11.8 3.7-3.5 1.1-3.6 1.2-4 4.5C9.4 40.7 0 113.3 0 113.3l75.6 13.1V14.6c-.4.1-.7.1-.9.2zm-17.5 5.4c-4 1.2-8.4 2.6-12.7 3.9 1.2-4.7 3.6-9.4 6.4-12.5 1.1-1.1 2.6-2.4 4.3-3.2 1.7 3.6 2.1 8.5 2 11.8zM49.1 4.3c1.4 0 2.6.3 3.6.9-1.6.8-3.2 2.1-4.7 3.6-3.8 4.1-6.7 10.5-7.9 16.6-3.6 1.1-7.2 2.2-10.5 3.2 2.1-9.6 10.2-24 19.5-24.3zM37.4 59.6c.4 6.4 17.3 7.8 18.3 22.9.7 11.9-6.3 20-16.4 20.6-12.2.8-18.9-6.4-18.9-6.4l2.6-11s6.7 5.1 12.1 4.7c3.5-.2 4.8-3.1 4.7-5.1-.5-8.4-14.3-7.9-15.2-21.7-.7-11.6 6.9-23.4 23.7-24.4 6.5-.4 9.8 1.2 9.8 1.2l-3.8 14.4s-4.3-2-9.4-1.6c-7.4.5-7.5 5.2-7.5 6.4zm23.8-40.4c0-3-.4-7.3-1.8-10.9 4.6.9 6.8 6 7.8 9.1-1.8.5-3.8 1.1-6 1.8z"/><path fill="#fff" d="M78.1 123.9l31.4-7.8S96 24.7 95.9 24.1c-.1-.6-.6-1-1.1-1-.5 0-9.3-.2-9.3-.2s-5.4-5.2-7.4-7.2v108.2z"/></svg>';
   return '<div class="ot-phone"><span class="ot-chip">Runs on autopilot</span>' +
-    '<div class="ot-clock">9:41</div><div class="ot-date">DAY 28 AFTER THEIR FIRST ORDER</div>' +
+    '<div class="ot-clock">9:41</div><div class="ot-date">EVERY STAGE, ON AUTOPILOT</div>' +
     '<div class="ot-n d1"><div class="ot-ic sms">&#128172;</div><div class="ot-nb"><div class="ot-nh"><b>' + esc(brand) + '</b><span>now</span></div><div class="ot-nt">Hey ' + esc(first) + ' &#128075; running low on ' + esc(p.name) + '? Tap to reorder &rarr;</div></div></div>' +
-    '<div class="ot-n d2"><div class="ot-ic mail">&#9993;&#65039;</div><div class="ot-nb"><div class="ot-nh"><b>' + esc(brand) + '</b><span>now</span></div><div class="ot-nt">Your next box ships Friday &#128230; Skip or swap anytime.</div></div></div>' +
+    '<div class="ot-n d2"><div class="ot-ic mail">&#9993;&#65039;</div><div class="ot-nb"><div class="ot-nh"><b>' + esc(brand) + '</b><span>now</span></div><div class="ot-nt">You left something in your cart &#128722; Finish your order before it sells out &rarr;</div></div></div>' +
     '<div class="ot-n d3"><div class="ot-ic shop">' + bag + '</div><div class="ot-nb"><div class="ot-nh"><b>Shopify</b><span>now</span></div><div class="ot-nt">New order for $' + Number(p.price).toFixed(2) + ' &middot; <em>Repeat customer (3rd order)</em></div></div></div>' +
     '</div>';
 }
