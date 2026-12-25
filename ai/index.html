@@ -646,18 +646,21 @@ var CONFIG = {
     valueStackTotal: 3000     /* crossed-out total on the reveal page */
   },
 
+  /* Upsell pages stay hidden from real buyers until this is true (Whop prices must match the pages). */
+  upsellsLive: false,
+
   upsell1: {
     name: 'Repeat Customer Autopilot',
-    whopPlan: '',             /* plan_xxx for the $29 product */
+    whopPlan: 'plan_fX9NCkLaJdXTY',   /* Email Template Vault (OTO), whop.com/ecommba/proven-email-template-vault */
     price: 29,
     compare: 297,
-    badge: '&#128293; Recommended for subscription stores',
+    badge: '&#128293; 84% of store owners add this step',
     pill: 'One-time offer &middot; Repeat customers',
     headline: 'Want customers who <span class="hl">buy again every month</span> without paying for ads twice?',
     sub: 'Most stores pay to win the same customer over and over. These ready-made emails and texts remind your buyers to reorder, so one sale turns into many.',
     badTitle: 'Without it',
     bad: ['One sale, then they forget you', 'Pay for ads on every order', 'Customers drift to Amazon'],
-    goodTag: 'Today only &middot; $29',
+    goodTag: '1-click &middot; $29',
     goodTitle: 'Repeat Autopilot',
     good: ['Customers reorder monthly', 'Emails &amp; texts written for you', 'Paste into Shopify today'],
     anchor: 'Agencies charge <b>$500+</b> to write retention emails. Yours are written for <b>{brand}</b> and ready to go.',
@@ -667,10 +670,10 @@ var CONFIG = {
 
   upsell2: {
     name: 'A-Z First Ads Guide',
-    whopPlan: '',             /* plan_xxx for the $49 product */
+    whopPlan: 'plan_ZOzQZq5lj5WCJ',   /* Ads A-Z (OTO 2), whop.com/ecommba/winning-ads-swipe-file */
     price: 49,
     compare: 497,
-    badge: '&#128293; The step most new stores skip',
+    badge: '&#128293; 78% of new members add this!',
     pill: 'Final offer &middot; Your first ads',
     headline: 'Your store is ready. <span class="hl">Now get it sales</span> with your first ads.',
     sub: 'The full A to Z guide to launching your first ads, click by click, so your store runs like a predictable income machine instead of a guessing game.',
@@ -1035,7 +1038,8 @@ function funnel() {
 
 
   /* ---- embedded Whop checkout (bottom sheet) ---- */
-  window.aiWhopDone = function () {
+  window.aiWhopDone = function (r) {
+    if (r && r.paymentId) S.unlockPay = r.paymentId;
     S.paid = true; S.at = Date.now(); save();
     location.href = '/ai/oto-1' + (TEST ? '?test=1' : '');
   };
@@ -1439,7 +1443,7 @@ function whopSheet(plan, returnPath, onDone) {
         plan: plan,
         returnUrl: location.origin + returnPath,
         appearance: { theme: 'light' },
-        onComplete: function (r) { if (r && r.result === 'payment') onDone(); }
+        onComplete: function (r) { if (r && r.result === 'payment') onDone(r); }
       });
       co.create('checkout', {}).mount('#whopEmbed');
     } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
@@ -1478,14 +1482,26 @@ function otPage(u, visual, opts) {
     '<div class="ot-price">' + (u.compare ? '<s>' + money(u.compare) + '</s>' : '') + 'Only <span>' + money(u.price) + '!</span></div>' +
     '<div class="ot-btnw">' + (u.badge ? '<span class="ot-badge">' + u.badge + '</span>' : '') +
     '<button class="ot-btn" id="acc">' + u.cta + ' &mdash; ' + money(u.price) + '<span class="kn">&rarr;</span></button></div>' +
-    '<p class="ot-fine">One-time payment &middot; Lifetime access &middot; ' + CONFIG.guaranteeDays + '-day guarantee</p>' +
+    '<p class="ot-fine">One-time payment &middot; ' + (S.unlockPay ? 'Added to your order instantly' : 'Lifetime access') + ' &middot; ' + CONFIG.guaranteeDays + '-day guarantee</p>' +
     '<a class="ot-no" href="' + opts.nextUrl + '">' + u.decline + ' &rarr;</a>' +
     '</div>';
-  document.getElementById('acc').onclick = function () {
+  var btn = document.getElementById('acc'), busy = false;
+  btn.onclick = function () {
     if (TEST) { location.href = opts.acceptUrl; return; }
+    if (busy) return;
     wt(opts.key + '_click');
     pxStd('InitiateCheckout', { value: u.price, currency: 'USD', content_name: opts.key });
-    whopSheet(u.whopPlan, opts.acceptUrl, function () { location.href = opts.acceptUrl; });
+    var sheet = function () { whopSheet(u.whopPlan, opts.acceptUrl, function () { location.href = opts.acceptUrl; }); };
+    if (!S.unlockPay) { sheet(); return; }
+    busy = true; var label = btn.innerHTML; btn.innerHTML = 'Adding to your order&hellip;'; btn.style.opacity = '.85';
+    fetch('/api/ai-oneclick', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ payment: S.unlockPay, offer: opts.offer }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { location.href = opts.acceptUrl; return; }
+        if (d && d.action) { location.href = d.action; return; }
+        busy = false; btn.innerHTML = label; btn.style.opacity = ''; sheet();
+      })
+      .catch(function () { busy = false; btn.innerHTML = label; btn.style.opacity = ''; sheet(); });
   };
 }
 
@@ -1520,21 +1536,22 @@ function okReturn(flag) {
 }
 
 function pageOto1() {
+  var rp = qs.get('payment'); if (rp && /^pay_/.test(rp) && (!qs.get('status') || qs.get('status') === 'succeeded')) S.unlockPay = rp;
   S.paid = true; save();
   markPurchase('unlock', CONFIG.prices.unlock);
   var t = TEST ? '&test=1' : '';
   var nextUrl = '/ai/oto-2' + (TEST ? '?test=1' : '');
-  if (!CONFIG.upsell1.whopPlan && !TEST) { location.replace(nextUrl); return; }
+  if ((!CONFIG.upsellsLive || !CONFIG.upsell1.whopPlan) && !TEST) { location.replace(nextUrl); return; }
   var p = productOf();
-  otPage(CONFIG.upsell1, otVisual1(p, brandFor(p)), { key: 'upsell1', nextUrl: nextUrl, acceptUrl: '/ai/oto-2?u1=1' + t });
+  otPage(CONFIG.upsell1, otVisual1(p, brandFor(p)), { key: 'upsell1', offer: 'oto1', nextUrl: nextUrl, acceptUrl: '/ai/oto-2?u1=1' + t });
 }
 
 function pageOto2() {
   if (okReturn('u1')) { S.retention = true; save(); markPurchase('upsell1', CONFIG.prices.upsell1); }
   var t = TEST ? '&test=1' : '';
   var nextUrl = '/ai/confirmed' + (TEST ? '?test=1' : '');
-  if (!CONFIG.upsell2.whopPlan && !TEST) { location.replace(nextUrl); return; }
-  otPage(CONFIG.upsell2, otVisual2(CONFIG.upsell2), { key: 'upsell2', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
+  if ((!CONFIG.upsellsLive || !CONFIG.upsell2.whopPlan) && !TEST) { location.replace(nextUrl); return; }
+  otPage(CONFIG.upsell2, otVisual2(CONFIG.upsell2), { key: 'upsell2', offer: 'oto2', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
 }
 
 function pageConfirmed() {
