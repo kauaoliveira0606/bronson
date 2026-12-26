@@ -97,6 +97,16 @@ body{background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSy
   .tab-bar{margin-left:0;width:100%}
   .tab{flex:1;text-align:center}
 }
+
+/* LLC TAB */
+.llc{max-width:720px;margin:0 auto}
+.llc>.card{margin-bottom:12px}
+.llc .card a{color:#1d4ed8}
+.llc-t{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}
+.llc-t th{text-align:left;font-size:11px;color:var(--slate);padding:4px 10px 8px 0}
+.llc-t td{vertical-align:top;border-top:1px solid var(--border);padding:9px 10px 9px 0}
+.llc-t td:first-child{font-weight:700;width:32%}
+@media(max-width:720px){.tab-bar{flex-wrap:wrap}.tab{flex:1 1 40%}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -117,6 +127,7 @@ body{background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSy
       <button class="tab active" data-view="main">Sales Script</button>
       <button class="tab" data-view="followup">Follow Up Upsell Script</button>
       <button class="tab" data-view="lowticket">Low Ticket Buyer Script</button>
+      <button class="tab" data-view="llc">LLC Script</button>
     </div>
   </div>
   <nav class="stage-nav" id="nav-main">
@@ -147,6 +158,9 @@ body{background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSy
     <a href="#l9">S9: Portal</a><span class="sep">·</span>
     <a href="#l10">S10: HT Need</a><span class="sep">·</span>
     <a href="#l11">S11: Solidify</a>
+  </nav>
+  <nav class="stage-nav" id="nav-llc" hidden>
+    <a href="#n1">S1: Need</a><span class="sep">·</span><a href="#n2">S2: Price</a><span class="sep">·</span><a href="#n3">S3: Checkout</a><span class="sep">·</span><a href="#n4">S4: Next Step</a><span class="sep">·</span><a href="#n5">By Message</a><span class="sep">·</span><a href="#n6">Objections</a><span class="sep">·</span><a href="#n7">Recordings</a>
   </nav>
 </header>
 
@@ -1581,12 +1595,60 @@ body{background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSy
 </main>
 </div>
 
+<div class="script-view" id="view-llc" hidden><main class="page"><div class="legend">
+  <div class="li"><div class="ldot" style="background:#fff;border:1.5px solid #334155"></div>Word Track</div>
+  <div class="li"><div class="ldot" style="background:#ecfdf5;border:1.5px solid #059669"></div>Key Point</div>
+  <div class="li"><div class="ldot" style="background:#eff6ff;border:1.5px solid #3b82f6"></div>Framework / Rule</div>
+  <div class="li"><div class="ldot" style="background:#fef2f2;border:1.5px solid #dc2626"></div>DQ / Hard Rule</div>
+</div>
+<div class="llc">
+<div class="card fw"><div class="ctitle">How to Run the Call</div><div class="qt">Use this on a call, with the customer sharing their screen. It follows the order of a real call that ended in a placed order, about 16 minutes after the link was sent.</div></div>
+<div class="card kp"><div class="ctitle">★ Do It Live</div><div class="qt">Do it live, on the call. Half of our Northwest orders were placed within 7 minutes of the click, and 90% within 30 minutes. Very few people come back to the link later.</div></div>
+<div class="arr-c">↓</div>
+<section class="stage" id="n1"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Step 1</div><div class="stage-name">Find Out if They Need One</div></div></div>
+<div class="card wt"><div class="clabel">Ask</div><div class="qt">"The next step is setting up your company, so you can open a business bank account and invoice clients under a business name. Do you already have an LLC?"</div></div>
+<div class="card dq"><div class="ctitle">Already Have an LLC</div><div class="qt">If they have one, stop here. They don't need another.</div></div>
+<div class="arr">↓</div>
+<div class="card wt"><div class="clabel">Ask</div><div class="qt">"Do you know what an LLC does?"</div><div class="nt">Let them answer first, then fill the gap.</div></div>
+<div class="arr">↓</div>
+<div class="card wt"><div class="clabel">Fill the Gap</div><div class="qt">"It's a legal company that's separate from you. It helps protect your personal assets from business debts, and it's what a bank asks for when you open an account in a company name."</div></div>
+</section>
+<section class="stage" id="n2"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Step 2</div><div class="stage-name">Give the Price Before the Link</div></div></div>
+<div class="card wt"><div class="clabel">Price</div><div class="qt">"We use Northwest Registered Agent. It's $39 plus your state's filing fee, and we can do it together in about 15 minutes. I earn a commission if you use my link. Which state are you in?"</div></div>
+<div class="arr">↓</div>
+<div class="card wt"><div class="clabel">Total</div><div class="qt">"In [state] the fee is [amount], so your total today is [total]. Are you good to do that now?"</div><div class="nt">Then wait.</div></div>
+<div class="card dq"><div class="ctitle">If It's a No</div><div class="qt">If it's a no, go to <a href="#n6">Objections</a>. Don't open the checkout and hope the price works out.</div></div>
+</section>
+<section class="stage" id="n3"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Step 3</div><div class="stage-name">Walk Them Through Checkout</div></div></div>
+<div class="card wt"><div class="clabel">Open the Checkout</div><div class="qt">"I've sent the link in the chat. Open it and share your screen with me."</div></div>
+<div class="arr">↓</div>
+<div class="card wt"><table class="llc-t"><thead><tr><th>On screen</th><th>What you say</th></tr></thead><tbody><tr><td>State</td><td>"Pick your state and hit Get started. That's your total there."</td></tr><tr><td>Company name</td><td>"Type it exactly how you want it on your paperwork, capitals and spaces included."</td></tr><tr><td>EIN</td><td>"That's your business tax ID, and banks ask for it. Northwest gets it for $50 if you have a Social Security number, or you can apply free at IRS.gov. Which do you prefer?"</td></tr><tr><td>Business purpose</td><td>"One line on what the business does."</td></tr><tr><td>Addresses</td><td>"Northwest's address is filled in to keep yours off the filing. You can switch to your own if you'd rather."</td></tr><tr><td>Management</td><td>"Choose member-managed if you own it and run it yourself. Then your first and last name."</td></tr><tr><td>S corporation election</td><td>"Skip that unless an accountant told you to pick it."</td></tr><tr><td>Card details</td><td>"Stop sharing your screen while you put your card in. Share it again once it's off the screen."</td></tr><tr><td>Finalize your order</td><td>"Check the spelling of your name, your company and your address."</td></tr><tr><td>Extras</td><td>"You don't need these to form the company. Hit No thanks unless you want one."</td></tr><tr><td>Submit filing and place order</td><td>"Hit that one, and tell me when you see the confirmation."</td></tr></tbody></table></div>
+<div class="card dq"><div class="ctitle">⚠️ Stay on the Line</div><div class="qt">Don't hang up before the order is placed. Paying isn't the last screen, and unfinished orders get declined.</div></div>
+</section>
+<section class="stage" id="n4"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Step 4</div><div class="stage-name">Set the Next Step</div></div></div>
+<div class="card wt"><div class="clabel">Close the Call</div><div class="qt">"That's done. If you bought the EIN, there's a short form for it in your account. Do that after we hang up, because it asks for your Social Security number. Text me when it's in, and again when your LLC is approved. Then we'll set up your bank account."</div></div>
+</section>
+<section class="stage" id="n5"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">By Text</div><div class="stage-name">If You Sell by Message</div></div></div>
+<div class="card wt"><div class="clabel">Message</div><div class="qt">"Hey [name], your next step is the LLC, so you can open a business account and invoice clients. It's $39 plus your state's fee through Northwest, and I earn a commission on it. Want to do it together on a 15-minute call today or tomorrow?"</div><div class="nt">Send the link once they say yes, and stay on the line while they fill it in.</div></div>
+</section>
+<section class="stage" id="n6"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Answers</div><div class="stage-name">Objections</div></div></div>
+<div class="card fw"><div class="ctitle">How to Answer</div><div class="qt">These all came up on real calls. Answer once, honestly, then let them decide.</div></div>
+<div class="card wt"><table class="llc-t"><thead><tr><th>They say</th><th>You say</th></tr></thead><tbody><tr><td>"Can I wait until my first sale?"</td><td>"You can. The reason to do it now is that approval takes a while, and you'll want the bank account open when a client is ready to pay. Want to see your state's total and decide?"</td></tr><tr><td>"I don't have it today."</td><td>"No problem, let's not do it today. When does it work for you? I'll book 15 minutes for that day."</td></tr><tr><td>"Is this the last thing I pay for?"</td><td>"It's the last thing today. Registered agent service is $125 a year from year two, and some states charge their own yearly fee."</td></tr><tr><td>"I can do it cheaper through the state."</td><td>"You can. You'd pay just the state fee and do the paperwork yourself. The $39 covers the filing, a registered agent for a year and someone to call."</td></tr><tr><td>"I need to ask someone first."</td><td>"Makes sense. I'll send you the total and the link so you can look together. What time should I call back?"</td></tr><tr><td>"Does it come with a bank account?"</td><td>"No. You open that separately once the LLC is approved, with your formation papers and your EIN."</td></tr><tr><td>"I'm not in the US."</td><td>"You can still form one. If all your clients are local, a company in your own country may be enough, so check that first."</td></tr></tbody></table></div>
+<div class="card dq"><div class="ctitle">When Money Is Tight</div><div class="qt">When someone says money is tight, book a later date. Don't push, don't tell them they'll earn it back, and never offer to cover it. If they buy and then cancel, the order gets declined and you don't get paid.</div></div>
+</section>
+<section class="stage" id="n7"><div class="stage-hdr"><div class="stage-pill"><div class="stage-num">Library</div><div class="stage-name">Call Recordings</div></div></div>
+<div class="card fw"><div class="ctitle">Watch Real Calls</div><div class="qt">Five closed sales. Each video runs from when the LLC first comes up until the LLC part is finished. Watch Call 3 all the way through before your first call.<br><br><a href="https://claude.ai/artifact/YAVPinYFYopMcrptRcDkwG?live=1" target="_blank" rel="noopener"><strong>Open the call recordings →</strong></a></div></div>
+<div class="card wt"><table class="llc-t"><thead><tr><th>Call</th><th>Result</th><th>Listen for</th></tr></thead><tbody><tr><td>1. "I'd have to think about this" (5 min)</td><td>$142 sale</td><td>How the rep moves from a $310 provider to Northwest and says it doesn't include a bank account</td></tr><tr><td>2. Waiting for payday (12.5 min)</td><td>$129 sale</td><td>Saying the total and asking if he's okay with it when he's about to reschedule</td></tr><tr><td>3. Came back to finish (11.5 min)</td><td>$179 sale, with the $50 EIN</td><td>The fullest walkthrough of the checkout</td></tr><tr><td>4. Northwest from the start (5 min)</td><td>$139 sale</td><td>Telling the customer he doesn't need the $50 EIN service or the $150 rush</td></tr><tr><td>5. "Are there any cheaper plans?" (13.5 min)</td><td>$139 sale, with the $50 EIN</td><td>Saying what Northwest leaves out, and staying until the order is in</td></tr></tbody></table></div>
+</section>
+</div>
+</main></div>
+
 <script>
 (function(){
   var tabs = document.querySelectorAll('.tab');
   function show(view){
     tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.view === view); });
-    ['main', 'followup', 'lowticket'].forEach(function(v){
+    ['main', 'followup', 'lowticket', 'llc'].forEach(function(v){
       document.getElementById('view-' + v).hidden = view !== v;
       document.getElementById('nav-' + v).hidden = view !== v;
     });
