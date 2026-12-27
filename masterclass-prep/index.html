@@ -477,6 +477,9 @@
 
 <script>
 (function () {
+  // Apple Wallet + calendar steps are on hold (2026-12-27). Set to false to bring them back.
+  var WALLET_CALENDAR_PAUSED = true;
+
   // Wallet pass link. Leave empty to hide the "Get your pass" steps.
   var PASS_URL = 'https://www.koconsultings.com/wallet/e/itm-7f3k2q?src=masterclass-prep';
 
@@ -540,7 +543,10 @@
   });
   document.querySelectorAll('.js-join').forEach(function (a) { a.href = JOIN_URL; });
 
-  if (PASS_URL) {
+  if (WALLET_CALENDAR_PAUSED) {
+    document.querySelectorAll('.js-cal-google').forEach(function (a) { var s = a.closest('.step'); if (s) s.remove(); });
+  }
+  if (PASS_URL && !WALLET_CALENDAR_PAUSED) {
     document.querySelectorAll('.js-pass').forEach(function (a) { a.href = PASS_URL; });
     document.querySelectorAll('.js-pass-step').forEach(function (s) { s.hidden = false; });
   }

@@ -2,6 +2,10 @@
 // /masterclass-confirmation-purchase, so an edit here changes both pages.
 // Only the headline block above this differs between the two.
 (function () {
+  // Apple Wallet + calendar steps are on hold (2026-12-27). Set to false to bring them back
+  // (same switch in /masterclass-prep and /encore-prep; reminders: koconsultings src/lib/wallet/config.ts).
+  var WALLET_CALENDAR_PAUSED = true;
+
   // Masterclass schedule: weekly, day of week (0 = Sunday) at HOUR:00 New York time.
   // MASTERCLASS_DATE (New York date) pins the next session to that day until it starts.
   // Keep in step with the constants in /masterclass/index.html.
@@ -123,7 +127,7 @@
   var STEP_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
   document.querySelectorAll('.js-done-shared').forEach(function (el) {
     var extra = +el.getAttribute('data-extra-steps') || 0;
-    var steps = extra ? 4 + extra : 3;
+    var steps = (extra ? 4 + extra : 3) - (WALLET_CALENDAR_PAUSED ? 1 : 0);
     // A page can put its own block above Step 1 with <template id="done-before-step1">.
     var tpl = document.getElementById('done-before-step1');
     var before = tpl ? tpl.innerHTML : '';
@@ -170,6 +174,9 @@
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (!isIOS) {
       el.querySelectorAll('.done-step[data-step="wallet"]').forEach(function (s) { s.parentNode.removeChild(s); });
+    }
+    if (WALLET_CALENDAR_PAUSED) {
+      el.querySelectorAll('.done-step[data-step="wallet"], .done-step[data-step="calendar"]').forEach(function (s) { s.parentNode.removeChild(s); });
     }
     var order = (el.getAttribute('data-step-order') || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean);
     if (order.length) {
@@ -218,6 +225,14 @@
       });
     }
   });
+
+  // Close the gap the paused steps leave in the step numbers, including a page's own steps
+  // (the purchase page's Starter Kit step and the link to it).
+  if (WALLET_CALENDAR_PAUSED) {
+    document.querySelectorAll('.done-step-pill').forEach(function (p, i) { p.textContent = 'STEP ' + (i + 1) + ':'; });
+    var kitPill = document.querySelector('#step-5 .done-step-pill');
+    if (kitPill) document.querySelectorAll('.done-sub-link[href="#step-5"]').forEach(function (a) { a.textContent = kitPill.textContent.replace('STEP', 'Step').replace(':', ''); });
+  }
 
   // VTurb videos. Any <vturb-smartplayer data-vturb="PLAYER_ID"> in the markup above gets its
   // player script here (a script tag inside innerHTML would not run). Skipped while the

@@ -477,6 +477,9 @@
 
 <script>
 (function () {
+  // Apple Wallet + calendar steps are on hold (2026-12-27). Set to false to bring them back.
+  var WALLET_CALENDAR_PAUSED = true;
+
   // Wallet pass link: the Encore pass (its own event, Sun/Tue/Wed/Fri/Sat 8 PM ET), not the Monday masterclass pass.
   var PASS_URL = 'https://www.koconsultings.com/wallet/e/enc-5r8k3w?src=encore-prep';
 
@@ -542,7 +545,10 @@
   });
   document.querySelectorAll('.js-join').forEach(function (a) { a.href = JOIN_URL; });
 
-  if (PASS_URL) {
+  if (WALLET_CALENDAR_PAUSED) {
+    document.querySelectorAll('.js-cal-google').forEach(function (a) { var s = a.closest('.step'); if (s) s.remove(); });
+  }
+  if (PASS_URL && !WALLET_CALENDAR_PAUSED) {
     document.querySelectorAll('.js-pass').forEach(function (a) { a.href = PASS_URL; });
     document.querySelectorAll('.js-pass-step').forEach(function (s) { s.hidden = false; });
   }
