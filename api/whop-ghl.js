@@ -6,6 +6,7 @@
 //      that sends that product's access email);
 //   2. put the buyer's opportunity in Affiliate pipeline > "AI Store Buyer" and add
 //      what they paid to its value, so the sales team sees buyers and totals.
+//   3. tell n8n, which posts the buyer in Discord #ai-optins-buyers for the reps.
 // A purchase whose tag the contact already has is skipped, so Whop retrying a
 // webhook never double-counts value.
 //
@@ -24,10 +25,12 @@ const ACCOUNT = 'biz_kIZ766rWDuENXY';
 
 // Whop plan -> GHL tag + list price. One GHL workflow per tag ("Contact Tag added").
 const PLANS = {
-  plan_Z3Vz2eZg9n6hR: { tag: 'ai-store-unlock-buyer', price: 20 },      // front end
-  plan_fX9NCkLaJdXTY: { tag: 'email-template-vault-buyer', price: 29 }, // upsell 1
-  plan_ZOzQZq5lj5WCJ: { tag: 'ads-a-z-buyer', price: 49 },              // upsell 2
+  plan_Z3Vz2eZg9n6hR: { name: 'AI Store Unlock', tag: 'ai-store-unlock-buyer', price: 20 },           // front end
+  plan_fX9NCkLaJdXTY: { name: 'Email Template Vault', tag: 'email-template-vault-buyer', price: 29 }, // upsell 1
+  plan_ZOzQZq5lj5WCJ: { name: 'Ads A-Z', tag: 'ads-a-z-buyer', price: 49 },                           // upsell 2
 };
+// n8n dAtSWtzmaTK4Wh8o -> Discord #ai-optins-buyers
+const DISCORD_HOOK = 'https://kauaoliveira06.app.n8n.cloud/webhook/ai-funnel-b6d94a3c6d0d5946329744c0';
 const UNLOCK_PLAN = 'plan_Z3Vz2eZg9n6hR';
 
 // Affiliate pipeline and its "AI Store Buyer" stage.
@@ -47,7 +50,7 @@ async function call(url, headers, opts = {}) {
   const res = await fetch(url, {
     ...opts,
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...headers },
-    signal: AbortSignal.timeout(15000),
+    signal: opts.signal || AbortSignal.timeout(15000),
   });
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
@@ -99,6 +102,21 @@ async function applyPurchase(buyer, plans, paid, log) {
   log.push('tags ' + t.status);
   if (!t.ok) return 'ghl tag failed ' + t.status;
 
+  // Discord post for the reps. A failure here never affects the purchase.
+  const item = (pl) => ({ name: PLANS[pl].name, price: PLANS[pl].price });
+  const owned = Object.keys(PLANS).filter((pl) => had.has(PLANS[pl].tag));
+  const gc = (c.data && c.data.contact) || {};
+  const posted = call(DISCORD_HOOK, {}, {
+    method: 'POST',
+    signal: AbortSignal.timeout(5000),
+    body: JSON.stringify({
+      type: 'purchase', first: !owned.length, contactId, email: buyer.email,
+      name: buyer.name || [gc.firstName, gc.lastName].filter(Boolean).join(' '),
+      phone: buyer.phone || gc.phone || '',
+      items: fresh.map(item), all: owned.concat(fresh).map(item),
+    }),
+  }).then((r) => log.push('discord ' + r.status), (e) => log.push('discord failed ' + e.message));
+
   // 3. Opportunity in Affiliate > AI Store Buyer, value += what they paid.
   const add = fresh.length === ids.length && paid > 0 ? paid : fresh.reduce((s, pl) => s + PLANS[pl].price, 0);
   const s = await ghl('/opportunities/search?location_id=' + loc + '&pipeline_id=' + PIPELINE + '&contact_id=' + contactId + '&limit=1');
@@ -140,6 +158,7 @@ async function applyPurchase(buyer, plans, paid, log) {
     });
     log.push('opp create ' + o.status);
   }
+  await posted;
   if (!o.ok) log.push('opp error ' + JSON.stringify(o.data).slice(0, 200));
 
   return 'tagged ' + fresh.map((pl) => PLANS[pl].tag).join(', ') + '; value +' + add + (o.ok ? '' : ' (opportunity FAILED)');

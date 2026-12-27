@@ -66,6 +66,16 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // AI funnel opt-ins (/ai) also go to Discord #ai-optins-buyers (n8n dAtSWtzmaTK4Wh8o).
+  const posted = body.source === 'ai-quiz'
+    ? fetch('https://kauaoliveira06.app.n8n.cloud/webhook/ai-funnel-b6d94a3c6d0d5946329744c0', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'optin', name, email, phone, product: body.product, brand: body.brand, answers: body.answers }),
+        signal: AbortSignal.timeout(5000),
+      }).catch((e) => console.error('AI funnel Discord post failed:', e.message))
+    : null;
+
   try {
     const zRes = await fetch(url, {
       method: 'POST',
@@ -76,6 +86,7 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     console.error('Zapier call failed:', e);
   }
+  await posted;
 
   res.status(200).json({ ok: true });
 };
