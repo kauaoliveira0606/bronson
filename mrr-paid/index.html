@@ -838,7 +838,7 @@
       };
       xhr.onerror = go;
       setTimeout(go, 6000);
-      xhr.send(JSON.stringify({ name: name, email: email, phone: fullPhone, webhook: 'paid' }));
+      xhr.send(JSON.stringify({ name: name, email: email, phone: fullPhone, webhook: 'paid', confirmSave: true }));
     });
   })();
 </script>

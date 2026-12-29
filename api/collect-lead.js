@@ -76,17 +76,23 @@ module.exports = async function handler(req, res) {
       }).catch((e) => console.error('AI funnel Discord post failed:', e.message))
     : null;
 
+  let saved = false;
   try {
     const zRes = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    saved = zRes.ok;
     console.log('Zapier response:', zRes.status, url);
   } catch (e) {
     console.error('Zapier call failed:', e);
   }
   await posted;
+
+  // Opt-in (/mrr-paid): report a failed n8n save so the page doesn't count a Whop lead.
+  // Other pages still get 200: /quiz-activate blocks the visitor and /ai resends on an error.
+  if (!saved && body.confirmSave === true) return res.status(502).json({ error: 'save_failed' });
 
   res.status(200).json({ ok: true });
 };
