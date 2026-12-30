@@ -225,6 +225,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 <script>
 (function(){
   var API='/portal-api/store-onboarding';
+  var member=''; /* set when the form is opened inside the student portal */
   var READY='Yes, I\'m ready',READY_URL='/work-with-bronson';
   var CONSENT='I agree to receive emails, calls and texts (including automated texts) from Ecom MBA. Message and data rates may apply. Reply STOP to opt out.';
   var K='em_onb_v2',KU='em_onb_unsent2';
@@ -340,6 +341,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     d.country=(cd.iso2||startCc||'').toUpperCase();
     d.marketing_consent=consent.checked?'yes':'no';
     d.consent_text=consent.checked?CONSENT:'';
+    if(member)d.member_id=member;
     return {sid:sid,done:true,step:1,website:hp.value,data:d};
   };
   var finish=function(){
@@ -390,6 +392,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
   }
   var qs=null;try{qs=new URLSearchParams(location.search)}catch(e){qs=null}
   if(qs){
+    member=(qs.get('member')||'').replace(/\D/g,'').slice(0,12);
     var qn=(qs.get('name')||'').trim(),qe=(qs.get('email')||'').trim(),qp=qs.get('phone')||'';
     if(qn&&!val('full_name'))setVal('full_name',qn.slice(0,120));
     if(qe&&!val('email'))setVal('email',qe.slice(0,160));
@@ -405,7 +408,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 <!-- Meta Pixel: PageView only (autoConfig off = no automatic click or form events) -->
 <script>
 /* The form has already read these from the link; keep them out of the URL Meta sees. */
-try{var u=new URL(location.href);['name','email','phone'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u)}catch(e){}
+try{var u=new URL(location.href);['name','email','phone','member'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u)}catch(e){}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'930673332466368');
 fbq('init','930673332466368');
