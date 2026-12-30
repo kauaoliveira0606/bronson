@@ -257,6 +257,15 @@ html,body{margin:0;padding:0;background:#FFF9F5}
             </div>
             <p class="fe" id="e-age"></p>
           </fieldset>
+          <fieldset class="q" aria-describedby="e-mentor">
+            <legend class="f">Bronson has helped dozens of people scale their stores to $10K a month. We have a one-on-one program where you pretty much work directly with us, where you'd be able to get your results fast. Would this be something you'd be interested in?</legend>
+            <div class="opts one">
+              <label class="opt"><input type="radio" name="open_to_mentor" value="Yes, I'm ready"><span>Yes, I'm ready</span></label>
+              <label class="opt"><input type="radio" name="open_to_mentor" value="Maybe, depending on the price"><span>Maybe, depending on the price</span></label>
+              <label class="opt"><input type="radio" name="open_to_mentor" value="Not right now"><span>Not right now</span></label>
+            </div>
+            <p class="fe" id="e-mentor"></p>
+          </fieldset>
           <div class="nav"><button class="btn" type="button" data-next>Next</button></div>
         </div>
 
@@ -385,15 +394,6 @@ html,body{margin:0;padding:0;background:#FFF9F5}
             </div>
             <p class="fe" id="e-shot"></p>
           </div>
-          <fieldset class="q" aria-describedby="e-mentor">
-            <legend class="f">Bronson has helped dozens of people scale their stores to $10K a month. We have a one-on-one program where you pretty much work directly with us, where you'd be able to get your results fast. Would this be something you'd be interested in?</legend>
-            <div class="opts one">
-              <label class="opt"><input type="radio" name="open_to_mentor" value="Yes, I'm ready"><span>Yes, I'm ready</span></label>
-              <label class="opt"><input type="radio" name="open_to_mentor" value="Maybe, depending on the price"><span>Maybe, depending on the price</span></label>
-              <label class="opt"><input type="radio" name="open_to_mentor" value="Not right now"><span>Not right now</span></label>
-            </div>
-            <p class="fe" id="e-mentor"></p>
-          </fieldset>
           <div class="q">
             <label class="ck"><input type="checkbox" id="ob-consent" name="marketing_consent" value="yes" aria-describedby="e-consent"><span>I agree to receive emails, calls and texts (including automated texts) from Ecom MBA. Message and data rates may apply. Reply STOP to opt out.</span></label>
             <p class="fe" id="e-consent"></p>
@@ -522,6 +522,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
       ok=mark(val('why_that_number').length>=2,'num','Please tell us why that number matters to you.',one('why_that_number'))&&ok;
       ok=mark(!!val('hours_per_week'),'hours','Please pick how many hours a week you can give your store.',one('hours_per_week'))&&ok;
       ok=mark(!!val('age_range'),'age','Please pick your age range.',one('age_range'))&&ok;
+      ok=mark(!!val('open_to_mentor'),'mentor','Please pick the answer that fits you best.',one('open_to_mentor'))&&ok;
       if(ok){var sug=suggest(email);if(sug&&okEmail!==email){sugBox(email,sug);first=document.getElementById('ob-yes');return false}}
     }else if(n===1){
       var pick=val('niche_pick'),nv=val('niche'),wv=val('q_want');
@@ -546,7 +547,6 @@ html,body{margin:0;padding:0;background:#FFF9F5}
       ok=mark(!!val('plan_started'),'plan','Please pick the plan you started.',one('plan_started'))&&ok;
       if(working.plan)ok=mark(false,'shot','Your screenshot is still getting ready. Give it a second, then try again.',document.getElementById('ob-shot'))&&ok;
       else ok=mark(!!img.plan,'shot','Please add a screenshot of your plan or receipt.',document.getElementById('ob-shot'))&&ok;
-      ok=mark(!!val('open_to_mentor'),'mentor','Please pick the answer that fits you best.',one('open_to_mentor'))&&ok;
     }
     return ok;
   };
