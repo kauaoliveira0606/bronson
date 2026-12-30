@@ -939,6 +939,72 @@ function spf(label) {
   return '<div class="spfl' + (label ? ' sm' : '') + '"><img src="/ai/shopify-logo-dark.svg" alt="Shopify" /><span>' + (label || 'partner') + '</span></div>';
 }
 
+/* --------------------------------------------------------------- sound effects
+   Generated in the browser, no audio files. Browsers only allow sound after the first tap,
+   so a sound that is blocked is dropped instead of playing late. */
+var SFX = (function () {
+  var ctx = null, out = null, unlocked = false, silent = null;
+  function ac() {
+    if (!ctx) {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      ctx = new C(); out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+    }
+    return ctx;
+  }
+  function play(fn) {
+    try {
+      var c = ac(); if (!c) return;
+      if (c.state === 'running') { fn(); return; }
+      var t0 = Date.now();
+      c.resume().then(function () { if (Date.now() - t0 < 500) fn(); }).catch(function () {});
+    } catch (e) {}
+  }
+  function note(freq, at, dur, type, vol, to) {
+    var t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(1e-4, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(1e-4, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .03);
+  }
+  function ding(at, k) { note(988 * k, at, .07, 'square', .03); note(1319 * k, at + .07, .34, 'square', .03); }
+  /* a silent looping clip makes iPhones play the sounds even with the ringer switch off */
+  function silentWav() {
+    var b = new ArrayBuffer(1644), v = new DataView(b);
+    function s(o, x) { for (var i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); }
+    s(0, 'RIFF'); v.setUint32(4, 1636, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, 1600, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  var EV = ['touchend', 'pointerdown', 'keydown'];
+  function unlock() {
+    if (!unlocked) {
+      unlocked = true;
+      try {
+        var c = ac();
+        if (c) { c.resume(); var n = c.createBufferSource(); n.buffer = c.createBuffer(1, 1, 22050); n.connect(c.destination); n.start(0); }
+        silent = silent || new Audio(silentWav()); silent.loop = true; silent.volume = .01; silent.setAttribute('playsinline', '');
+        silent.play().then(function () { EV.forEach(function (e) { window.removeEventListener(e, unlock); }); }).catch(function () { unlocked = false; });
+      } catch (e) {}
+    }
+  }
+  EV.forEach(function (e) { window.addEventListener(e, unlock, { passive: true }); });
+  return {
+    tap: function () { play(function () { note(520, 0, .06, 'sine', .06, 820); }); },
+    coin: function () { play(function () { ding(0, 1); }); },
+    tick: function () { play(function () { note(2000 + 300 * Math.random(), 0, .02, 'triangle', .03); }); },
+    spin: function (ms) { play(function () { for (var t = 0, gap = .035; t < ms / 1000; t += gap, gap *= 1.07) note(1800 + 400 * Math.random(), t, .02, 'triangle', .028); }); },
+    clunk: function () { play(function () { note(200, 0, .14, 'sine', .14, 80); ding(.04, 1.06); }); },
+    levelUp: function () { play(function () { note(330, 0, .25, 'sine', .06, 1320); }); },
+    jackpot: function () {
+      play(function () {
+        [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { note(f, .07 * i, .2, 'square', .035); });
+        note(2093, .44, .5, 'triangle', .05);
+        for (var i = 0; i < 8; i++) ding(.5 + .085 * i, .9 + .3 * Math.random());
+      });
+    }
+  };
+})();
+
 /* --------------------------------------------------------------- routing */
 var path = location.pathname.replace(/\/+$/, '') || '/ai';
 (function () { var st = new URLSearchParams(location.search).get('status'); if ((path === '/ai/oto' || path === '/ai/oto-1') && st && st !== 'succeeded') { location.replace('/ai' + (TEST ? '?test=1' : '')); } })();
@@ -1188,7 +1254,8 @@ function funnel() {
       '<div class="mt20">' + cta('Tell Me More') + '</div>'
     );
     var el = document.getElementById('cnt'), st = document.getElementById('stamp'), t0 = null;
-    function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(perDay * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else setTimeout(function () { st.classList.add('on'); }, 250); }
+    function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(perDay * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else { if (el.isConnected) SFX.clunk(); setTimeout(function () { st.classList.add('on'); }, 250); } }
+    SFX.spin(1200);
     requestAnimationFrame(tick);
     var live = document.getElementById('live'), amt = 2400000 + Math.floor(Math.random() * 900000);
     liveTimer = setInterval(function () { amt += 9000 + Math.floor(Math.random() * 14000); live.textContent = '$' + amt.toLocaleString('en-US'); }, 70);
@@ -1281,9 +1348,9 @@ function funnel() {
     })();
     var k = 0;
     function stepScan() {
-      if (k > 0) { var prev = document.getElementById('si' + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); } }
+      if (k > 0) { var prev = document.getElementById('si' + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); } if (k < items.length) SFX.tick(); }
       var bar = document.getElementById('sp'); if (bar) bar.style.width = (k / items.length * 100) + '%';
-      if (k >= items.length) { var h = document.getElementById('scanh'); if (h) h.innerHTML = '<span class="hl">' + ranked().filter(function (x) { return x.match; }).length + ' Matches Found</span>'; setTimeout(function () { if (step === 'scan') next(); }, 700); return; }
+      if (k >= items.length) { setTimeout(SFX.jackpot, 120); var h = document.getElementById('scanh'); if (h) h.innerHTML = '<span class="hl">' + ranked().filter(function (x) { return x.match; }).length + ' Matches Found</span>'; setTimeout(function () { if (step === 'scan') next(); }, 700); return; }
       var cur = document.getElementById('si' + k); if (cur) cur.classList.add('on');
       k++; setTimeout(function () { if (step === 'scan') stepScan(); }, 1000);
     }
@@ -1307,7 +1374,7 @@ function funnel() {
       '<div class="stack mt16">' + cta('Build My Store With This', 'pick') + '<button class="btn2" id="nextp">Next product &rarr;</button></div>'
     );
     document.getElementById('pick').onclick = function () { S.productId = p.id; save(); px('AIProductPicked', { product: p.id }); next(); };
-    document.getElementById('nextp').onclick = function () { pIndex++; products(); };
+    document.getElementById('nextp').onclick = function () { SFX.spin(420); pIndex++; products(); };
   }
 
   function email() {
@@ -1361,7 +1428,8 @@ function funnel() {
     function stepB() {
       if (k > 0) { var prev = document.getElementById('bi' + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); } }
       var bar = document.getElementById('bp'); if (bar) bar.style.width = (k / items.length * 100) + '%';
-      if (k >= items.length) { setTimeout(function () { if (step === 'build') next(); }, 600); return; }
+      if (k >= items.length) { SFX.coin(); setTimeout(function () { if (step === 'build') next(); }, 600); return; }
+      SFX[['levelUp', 'tap', 'coin', 'tick', 'tap'][k]]();
       var cur = document.getElementById('bi' + k); if (cur) cur.classList.add('on');
       k++; setTimeout(function () { if (step === 'build') stepB(); }, 1300);
     }
@@ -1392,7 +1460,7 @@ function funnel() {
       '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' Shopify is $1/month for your first 3 months.') + '</p>' +
       ''
     );
-    confetti();
+    confetti(); SFX.jackpot();
     if (CONFIG.urgency.countdownMinutes > 0 && !vip) {
       var end = (S.leadAt || Date.now()) + HOLD_MS; if (end <= Date.now()) end = holdEnd();
       (function tick() {
@@ -1591,7 +1659,7 @@ function pageConfirmed() {
     '<div class="mt16"><a class="cta" id="shopAct" style="text-decoration:none" href="' + CONFIG.shopifyAffiliate + '" target="_blank" rel="noopener">Activate my Shopify account <span class="arr">&rarr;</span></a></div>'
   );
   var sa = document.getElementById('shopAct'); if (sa) sa.onclick = function () { wt('shopify_activate'); pxStd('Lead', { content_name: 'shopify_activate' }); };
-  if (!free) confetti();
+  if (!free) { confetti(); SFX.jackpot(); }
 }
 
 /* ===================================================================== helpers */
