@@ -9,6 +9,27 @@ body{margin:0;background:#FFF9F5;color:#4A3A32;font:500 17px/1.6 'Plus Jakarta S
 main{max-width:860px;margin:0 auto;padding:48px 16px}
 h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-.03em;color:#1D1410;margin:0 0 28px}
 .vsl{aspect-ratio:16/9;border-radius:18px;background:#0F172A;color:#E2E8F0;display:flex;align-items:center;justify-content:center;font-weight:700;padding:20px;overflow:hidden}
+a.book{display:flex;align-items:center;justify-content:center;max-width:460px;min-height:60px;margin:24px auto 0;padding:0 20px;border-radius:12px;background:#D1430F;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+a.book:hover{background:#A8380C}
+a.book:focus-visible,.win:focus-visible{outline:3px solid #1D1410;outline-offset:3px}
+.proof{max-width:1080px;margin:0 auto;padding:8px 16px 48px;text-align:left}
+figure{margin:0;background:#fff;border:1px solid #F1E4DA;border-radius:16px;overflow:hidden}
+figcaption{padding:14px 16px 16px;line-height:1.45}
+figcaption b{display:block;color:#1D1410;font-weight:800}
+figcaption span{display:block;font-size:15px}
+figcaption .tag{display:inline-block;background:#FFEDD5;color:#7C2D12;font-size:13px;font-weight:800;border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.vids .wide{grid-column:1/-1}
+.yt,.ply{position:relative;aspect-ratio:16/9;background:#0b0b0b}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tall .ply{aspect-ratio:9/16;max-width:320px;margin:0 auto 16px;border-radius:12px;overflow:hidden}
+.wins{columns:3;column-gap:16px}
+.win{break-inside:avoid;margin:0 0 16px;cursor:zoom-in}
+.win img{display:block;width:100%;height:auto;background:#0b0b0b}
+#lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.92);cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:92vh;border-radius:12px}
+@media(max-width:700px){.vids{grid-template-columns:minmax(0,1fr)}.wins{columns:2;column-gap:10px}.win{margin-bottom:10px;border-radius:12px}.win figcaption{padding:10px 11px 12px}.win figcaption span{font-size:14px}.win .tag{font-size:12px!important}}
 footer{padding:0 16px 40px;font-size:13px;color:#7A6357}
 footer a{color:inherit}
 </style></head>
@@ -17,8 +38,74 @@ footer a{color:inherit}
   <h1>Work With Bronson <span style="white-space:nowrap">1-on-1</span></h1>
   <!-- VSL: replace the text inside .vsl with the video embed -->
   <div class="vsl">Video coming soon</div>
+  <!-- /application holds the Typeform application -->
+  <a class="book" href="/application">Book Your Call</a>
 </main>
+<section class="proof" aria-label="Student results">
+  <div class="vids">
+    <figure class="vid wide"><figcaption><b>Ryan</b><span>How Ryan Went From Working A Job He Hated To Making $20k A Month</span></figcaption><div class="yt"><iframe src="https://www.youtube.com/embed/MiQ-4VLC-fo" title="Ryan's interview" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></figure>
+    <figure class="vid"><figcaption><b>Zach</b><span>"I'm already doing $500/day in sales"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a06402316c0af42e4012ebf" data-v="6a06402316c0af42e4012ebf" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid"><figcaption><b>Landon</b><span>"I've learned a ton from this program and the fact that I'm building a business that I can sell one day is the best part"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a064036def534041ec3fb81" data-v="6a064036def534041ec3fb81" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid"><figcaption><b>Carlee</b><span>"I went from the biggest hater to someone who will actually vouch for Bronson"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a06402c89e22adb559d8427" data-v="6a06402c89e22adb559d8427" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid"><figcaption><b>Johnathan</b><span>"The community inside of this program is great! I love bouncing ideas off of other members and seeing how they succeed."</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a064046f1bab801cdce6723" data-v="6a064046f1bab801cdce6723" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid"><figcaption><b>Ryan</b><span>"Bronson really does give you all of the information and details that you need to succeed"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a06404116c0af42e4012f45" data-v="6a06404116c0af42e4012f45" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid"><figcaption><b>Dan</b><span>"I've made over $16,000 since I've started, not that long ago."</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a0640174d688ba705672fa5" data-v="6a0640174d688ba705672fa5" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid tall"><figcaption><b>Nate</b><span>"I made my first thousands here"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a06404bc551db43115e3bab" data-v="6a06404bc551db43115e3bab" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+    <figure class="vid tall"><figcaption><b>Wes</b><span>"The whitelabel method has worked the best for me"</span></figcaption><div class="ply"><vturb-smartplayer id="vid-6a064051c551db43115e3bd7" data-v="6a064051c551db43115e3bd7" style="display:block;width:100%"></vturb-smartplayer></div></figure>
+  </div>
+  <div class="wins">
+    <figure class="win"><img src="/15.webp" alt="Tyler: $100K in 2 weeks" width="1024" height="1024" loading="lazy" /><figcaption><span class="tag">$100K In 2 Weeks</span><b>Tyler</b><span>"$0 to $100k a month in 5 months is pretty ridiculous tbh"</span></figcaption></figure>
+    <figure class="win"><img src="/13.webp" alt="Ryan: $20K month" width="720" height="1208" loading="lazy" /><figcaption><span class="tag">$20K Month</span><b>Ryan</b><span>"New monthly PR!" 509 orders in February</span></figcaption></figure>
+    <figure class="win"><img src="/14.webp" alt="Jaden: $8K day" width="1024" height="1024" loading="lazy" /><figcaption><span class="tag">$8K Day</span><b>Jaden</b><span>Six months into the program</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/6.webp" alt="$29.4K in 23 days" width="1200" height="496" loading="lazy" /><figcaption><span class="tag">$29.4K In 23 Days</span><b>Member</b><span>701 orders, $29,406 in sales</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/5.webp" alt="Kaleb: month over month growth" width="828" height="1792" loading="lazy" /><figcaption><span class="tag">$1,200 To $6,500</span><b>Kaleb</b><span>"The month over month growth has been nuts!"</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/12.webp" alt="Supplement brand: $100K months incoming" width="1200" height="652" loading="lazy" /><figcaption><span class="tag">$100K+ Months Incoming</span><b>Supplement brand</b><span>Getting into the big numbers</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-349.webp" alt="Layman: $2.5K in MRR" width="1000" height="1430" loading="lazy" /><figcaption><span class="tag">$2.5K In MRR</span><b>Layman</b><span>$5,137 and 105 orders in his first 90 days</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/3.webp" alt="Daniel: results in about a month" width="821" height="1504" loading="lazy" /><figcaption><span class="tag">$4,141 In A Month</span><b>Daniel</b><span>"Yeah the results are unreal"</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/7.webp" alt="8.79x ROAS skin care brand" width="1200" height="626" loading="lazy" /><figcaption><span class="tag">8.79x ROAS</span><b>Skin care brand</b><span>TikTok ads working</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-358.webp" alt="6.5 ROI in 3 weeks" width="357" height="293" loading="lazy" /><figcaption><span class="tag">6.5 ROI In 3 Weeks</span><b>New member</b><span>237 orders and $4,431 on $685 in ad spend</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-359.webp" alt="$1,200 day" width="359" height="423" loading="lazy" /><figcaption><span class="tag">$1,200 Day</span><b>New member</b><span>11 ROAS on about $100 a day in ad spend</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-352.webp" alt="Ryan: $968 by midday" width="1000" height="1502" loading="lazy" /><figcaption><span class="tag">$968 By Midday</span><b>Ryan</b><span>"I was exactly where all of you are now less than 7 months ago."</span></figcaption></figure>
+    <figure class="win"><img src="/mrr/img/shock-16.webp" alt="Shock: doing this at 16" width="738" height="960" loading="lazy" /><figcaption><span class="tag">Doing This At 16</span><b>Shock</b><span>"I'm so excited man. Doing this at 16. Such a blessing."</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-364.webp" alt="Shock: 20 ROAS" width="649" height="216" loading="lazy" /><figcaption><span class="tag">20 ROAS</span><b>Shock</b><span>"A 20 ROAS"</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/9.webp" alt="$1,523 in one day" width="1200" height="521" loading="lazy" /><figcaption><span class="tag">$1,523 Day</span><b>Live results</b><span>34 orders in a single day</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/8.webp" alt="3.59x ROAS under 1 month in" width="1200" height="678" loading="lazy" /><figcaption><span class="tag">3.59x ROAS</span><b>New student</b><span>Under one month in</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/11.webp" alt="3.61x ROAS hair and skin care brand" width="1200" height="530" loading="lazy" /><figcaption><span class="tag">3.61x ROAS</span><b>Hair &amp; skin care brand</b><span>Selling with Meta ads</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-357.webp" alt="Shock: $1,020 in 30 days" width="1000" height="1158" loading="lazy" /><figcaption><span class="tag">$1,020 In 30 Days</span><b>Shock</b><span>18 orders in the last 30 days</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/10.webp" alt="Clothing brand: first drop sold out" width="1200" height="351" loading="lazy" /><figcaption><span class="tag">First Drop Sold Out</span><b>Clothing brand</b><span>Strong ROAS on the first run</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/4.webp" alt="Micah: momentum building" width="828" height="1149" loading="lazy" /><figcaption><span class="tag">Momentum Building</span><b>Micah</b><span>"Finally feeling like we're finding a solution to that"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-353.webp" alt="Layman: $184 day" width="1000" height="1041" loading="lazy" /><figcaption><span class="tag">Best Day So Far</span><b>Layman</b><span>$184 day after bumping the ad budget to $72 a day</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-354.webp" alt="Armen: $112 on day 3 of ads" width="1000" height="995" loading="lazy" /><figcaption><span class="tag">Day 3 Of Ads</span><b>Armen</b><span>"This is how we finished day 3 of running ads!"</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/2.webp" alt="Ryan: first sale off Meta ads" width="664" height="700" loading="lazy" /><figcaption><span class="tag">First Meta Ads Sale</span><b>Ryan</b><span>"I have applied every word Bronson has said every step of the way."</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-362.webp" alt="Darian: first order in a week" width="359" height="437" loading="lazy" /><figcaption><span class="tag">First Order In A Week</span><b>Darian</b><span>"Got my first order on my supplement brand only a week in"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-361.webp" alt="Issac: first order" width="359" height="459" loading="lazy" /><figcaption><span class="tag">First Order</span><b>Issac</b><span>"Got my first order on my supplement brand"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-360.webp" alt="New student: first sales" width="351" height="418" loading="lazy" /><figcaption><span class="tag">First Sales</span><b>New student</b><span>"Got another sale. $70 one this time"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-355.webp" alt="Armen: first sale" width="1000" height="1598" loading="lazy" /><figcaption><span class="tag">First Sale</span><b>Armen</b><span>"After a few weeks of hard work, I'm happy to now post about my first sale."</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-348.webp" alt="Logan: first sale" width="1000" height="1233" loading="lazy" /><figcaption><span class="tag">First Sale</span><b>Logan</b><span>"First sale came through!!! Can't wait to see how the future of this brand will grow."</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-351.webp" alt="AkatsukiShinobi: first sale" width="1000" height="918" loading="lazy" /><figcaption><span class="tag">First Sale</span><b>AkatsukiShinobi</b><span>"First sale came thru! It can only be up from here"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-356.webp" alt="Alex: first orders 2 weeks in" width="1000" height="1113" loading="lazy" /><figcaption><span class="tag">2 Weeks In</span><b>Alex</b><span>"Finally got my first couple orders"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-350.webp" alt="Grif: first orders" width="1000" height="889" loading="lazy" /><figcaption><span class="tag">First Orders</span><b>Grif</b><span>"God did!!!"</span></figcaption></figure>
+    <figure class="win"><img src="/wins/win-347.webp" alt="Trendyboym: making progress" width="1000" height="1452" loading="lazy" /><figcaption><span class="tag">Making Progress</span><b>Trendyboym</b><span>"Seeing each of you posting your process has made it so much easier to keep pushing."</span></figcaption></figure>
+    <figure class="win"><img src="/pre1on1prep/1.webp" alt="Member: fast answers from Bronson" width="666" height="958" loading="lazy" /><figcaption><span class="tag">Answers Within The Hour</span><b>Bodhisattva</b><span>"I don't think I've had to wait longer than an hour for a response from you."</span></figcaption></figure>
+  </div>
+</section>
+<div id="lb"><img src="data:," alt=""></div>
 <footer>&#169; 2026 Ad Ventur (dba Ecom MBA) &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></footer>
+<script>
+(function(){
+  // student videos: load each player only when it is close to the screen
+  var ps=document.querySelectorAll('[data-v]');
+  var go=function(p){var s=document.createElement('script');s.src='https://scripts.converteai.net/acd61d31-54ac-4e72-a977-21cc9e8d1153/players/'+p.getAttribute('data-v')+'/v4/player.js';s.async=true;document.head.appendChild(s)};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target)}})},{rootMargin:'500px'});ps.forEach(function(p){io.observe(p.parentNode.firstElementChild)})}else ps.forEach(go);
+  // tap a screenshot to see it full size
+  var lb=document.getElementById('lb'),im=lb.firstElementChild,shut=function(){lb.className=''};
+  document.querySelectorAll('.win').forEach(function(w){
+    var open=function(){var i=w.querySelector('img');im.src=i.src;im.alt=i.alt;lb.className='open'};
+    w.tabIndex=0;w.onclick=open;w.onkeydown=function(e){if(e.key==='Enter')open()};
+  });
+  lb.onclick=shut;document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+})();
+</script>
 <!-- Meta Pixel: PageView only (autoConfig off = no automatic click or form events) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
