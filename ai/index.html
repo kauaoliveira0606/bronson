@@ -642,7 +642,7 @@ var CONFIG = {
   leadWebhook: 'lt',          /* n8n webhook key in /api/collect-lead (same one /mrr uses) */
 
   urgency: {
-    countdownMinutes: 5,      /* reveal-page "store reserved" timer; 0 hides it */
+    countdownMinutes: 5,      /* reveal-page "store reserved" timer: counts down the real 72-hour hold (HOLD_MS); 0 hides it */
     catalogSize: 151,         /* "Product 1 of 151" and the scan counter */
     valueStackTotal: 3000     /* crossed-out total on the reveal page */
   },
@@ -881,6 +881,13 @@ if (qs.get('test') === '1') sessionStorage.setItem('ai_test', '1');
 if (qs.get('test') === '0') { sessionStorage.removeItem('ai_test'); TEST = false; }
 if (TEST) { var tb = document.createElement('div'); tb.className = 'testbar'; tb.textContent = 'TEST MODE - no payments, no purchase events. Add ?test=0 to leave.'; document.body.appendChild(tb); }
 
+/* An unclaimed store is held for 72 hours, then deleted at the next midnight (visitor's time).
+   Matches the Kit sequence "AI Store: Did Not Buy ($20)": email 5 goes out at 72 hours and says
+   "tonight at midnight". The extra hour covers an email that lands just after midnight.
+   HOLD_START: leads from before this went live start their 72 hours here. */
+var HOLD_MS = 72 * 60 * 60 * 1000, HOLD_START = 1798591210794;
+function holdEnd() { var d = new Date((S.leadAt || HOLD_START) + HOLD_MS + 60 * 60 * 1000); d.setHours(24, 0, 0, 0); return d.getTime(); }
+
 /* capture UTMs once */
 (function () {
   var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'];
@@ -945,12 +952,18 @@ function funnel() {
   var STEPS = ['hero', 'calibrate', 'q0', 'q1', 'q2', 'dayinlife', 'q3', 'howmrr', 'advantage', 'network', 'q4', 'q5', 'q6', 'reality', 'didyouknow', 'plan', 'cost', 'guarantee', 'scan', 'products', 'email', 'build', 'reveal'];
   if (!(CONFIG.guaranteeDays > 0)) STEPS.splice(STEPS.indexOf('guarantee'), 1);
   var NOBACK = { hero: 1, scan: 1, build: 1, reveal: 1 };
+  /* a store not claimed by its deadline is wiped: product, brand and answers go, and the quiz starts over */
+  if (S.lead && !S.leadAt) { S.leadAt = HOLD_START; save(); }
+  if (S.lead && !S.paid && Date.now() >= holdEnd()) {
+    ['productId', 'brand', 'lead', 'leadAt', 'at', 'answers', 'ach'].forEach(function (k) { delete S[k]; });
+    save();
+  }
   S.answers = S.answers || [null, null, null, null, null, null, null];
   var step = 'hero';
   var pIndex = 0;
 
   /* returning visitor logic */
-  var fresh = S.at && (Date.now() - S.at < 3 * 60 * 60 * 1000);
+  var fresh = S.lead && Date.now() < holdEnd();
   if (S.paid && !TEST) step = 'hero';
   else if (fresh && S.productId && S.lead && S.brand) step = 'reveal';
 
@@ -1327,6 +1340,7 @@ function funnel() {
       S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), cc: cc.value };
       S.brand = brandFor(product(), S.lead.firstName);
       S.at = Date.now();
+      S.leadAt = S.leadAt || S.at;
       save();
       sendLead();
       pxStd('Lead', { content_name: 'AI MRR Store', content_category: product().niche });
@@ -1359,7 +1373,7 @@ function funnel() {
     var vip = false;
     pxStd('ViewContent', { content_name: 'AI MRR Store Reveal', value: CONFIG.prices.unlock, currency: 'USD' });
     screen(
-      (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></div><div class="mt16"></div>' : '') +
+      (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">72:00:00</b></div><div class="mt16"></div>' : '') +
       '<div class="center">' + spf('store') + '<div class="mt12"><span class="pill green">Store designed</span></div><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
       '<div class="mt20">' + storePreview(p, brand) + '</div>' +
       '<h3 class="wi-h mt24">What\'s Included:</h3><div class="wi">' +
@@ -1380,11 +1394,11 @@ function funnel() {
     );
     confetti();
     if (CONFIG.urgency.countdownMinutes > 0 && !vip) {
-      var end = Date.now() + CONFIG.urgency.countdownMinutes * 60000;
+      var end = (S.leadAt || Date.now()) + HOLD_MS; if (end <= Date.now()) end = holdEnd();
       (function tick() {
         var el = document.getElementById('tmr'); if (!el || step !== 'reveal') return;
         var left = Math.max(0, Math.round((end - Date.now()) / 1000));
-        el.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+        el.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
         if (left > 0) setTimeout(tick, 250);
       })();
     }
@@ -1446,7 +1460,8 @@ function whopSheet(plan, returnPath, onDone) {
         appearance: { theme: 'light' },
         onComplete: function (r) { if (r && r.result === 'payment') onDone(r); }
       });
-      co.create('checkout', {}).mount('#whopEmbed');
+      /* start with the quiz email so the purchase matches the lead and the follow-up emails stop */
+      co.create('checkout', S.lead && S.lead.email ? { buyerEmail: S.lead.email } : {}).mount('#whopEmbed');
     } catch (err) { var ld = el.querySelector('.co-load'); if (ld) ld.textContent = 'Checkout could not load. Use the link below.'; }
   }
   if (window.WhopElements) mount();

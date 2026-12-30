@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
         smsTransactionalConsent: !partial && !!body.smsTransactionalConsent,
         masterclassDate: body.masterclassDate, masterclassLabel: body.masterclassLabel, pageUrl: body.pageUrl, source: 'masterclass',
       }
-    : { name, email, phone };
+    : { name, email, phone, ...(body.source === 'ai-quiz' ? { source: 'ai-quiz' } : {}) }; // n8n keeps /ai leads out of the free course emails
 
   // Encore: n8n answers right after AEvent registers them, with their personal join link.
   if (webhook === 'encore') {
