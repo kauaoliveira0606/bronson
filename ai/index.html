@@ -941,22 +941,24 @@ function spf(label) {
 
 /* --------------------------------------------------------------- sound effects
    Generated in the browser, no audio files. Browsers only allow sound after the first tap,
-   so a sound that is blocked is dropped instead of playing late. */
+   so a blocked sound is dropped instead of playing late (the jackpot waits for the first tap).
+   VOLUME is the one number to change to make everything louder or quieter. */
 var SFX = (function () {
+  var VOLUME = 3.2;
   var ctx = null, out = null, unlocked = false, silent = null;
   function ac() {
     if (!ctx) {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      ctx = new C(); out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+      ctx = new C(); out = ctx.createGain(); out.gain.value = VOLUME; out.connect(ctx.destination);
     }
     return ctx;
   }
-  function play(fn) {
+  function play(fn, wait) {
     try {
       var c = ac(); if (!c) return;
       if (c.state === 'running') { fn(); return; }
       var t0 = Date.now();
-      c.resume().then(function () { if (Date.now() - t0 < 500) fn(); }).catch(function () {});
+      c.resume().then(function () { if (wait || Date.now() - t0 < 1000) fn(); }).catch(function () {});
     } catch (e) {}
   }
   function note(freq, at, dur, type, vol, to) {
@@ -1000,10 +1002,16 @@ var SFX = (function () {
         [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { note(f, .07 * i, .2, 'square', .035); });
         note(2093, .44, .5, 'triangle', .05);
         for (var i = 0; i < 8; i++) ding(.5 + .085 * i, .9 + .3 * Math.random());
-      });
+      }, true);
     }
   };
 })();
+
+/* every answer and button makes a sound ("Next product" has its own spin) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.opt, .cta, .btn2, .ot-btn, #back');
+  if (b && !b.disabled && b.id !== 'nextp') SFX.tap();
+}, true);
 
 /* --------------------------------------------------------------- routing */
 var path = location.pathname.replace(/\/+$/, '') || '/ai';
