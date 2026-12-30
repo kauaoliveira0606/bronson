@@ -21,15 +21,6 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 .ob .sub{font-size:16.5px;margin:0 auto 24px;max-width:560px}
 .ob .sub em{font-size:1.15em}
 .ob .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px 14px;box-shadow:0 30px 60px -36px rgba(15,23,42,.35);max-width:640px;margin:0 auto;text-align:left}
-.ob .prog{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ob .prog li{min-width:0}
-.ob .prog button{display:block;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:600 12px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--muted);cursor:default;-webkit-appearance:none;appearance:none}
-.ob .prog button:before{content:"";display:block;height:6px;border-radius:99px;background:var(--line);margin:0 0 7px;transition:background .2s}
-.ob .prog li.dn button{color:var(--green-d);cursor:pointer}
-.ob .prog li.dn button:before{background:var(--green)}
-.ob .prog li.on button{color:var(--ink);font-weight:700}
-.ob .prog li.on button:before{background:linear-gradient(90deg,var(--green),var(--green-l))}
-.ob .pc{margin:0 0 18px;font-size:13px;color:var(--muted)}
 .ob .step{display:none}
 .ob .step.on{display:block}
 .ob .step h2{font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px;outline:none}
@@ -60,66 +51,17 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 .ob .sb button.y{background:var(--green);border-color:var(--green);color:#fff}
 .ob .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ob .opts.one{grid-template-columns:1fr}
-.ob .nk{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:var(--mint);font-size:15px;line-height:1.5}
-.ob .nk p{margin:0}.ob .nk .nk-h{font-weight:700;margin-bottom:4px}
-.ob .nk-l{margin:12px 0 8px;font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
-.ob .nk-l span{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
-.ob .nopts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ob .nk-o{display:none;margin-top:12px}.ob .nk-o.on{display:block}
-.ob .ideas{display:none;flex-direction:column;gap:8px;margin:10px 0}.ob .ideas.on{display:flex}
-.ob .idea{text-align:left;min-height:44px;border:1px dashed var(--field);background:var(--paper);color:var(--ink);font:500 14px/1.35 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:12px;cursor:pointer}
-.ob .idea:hover{border-color:#F5B895}
-.ob .warn{display:flex;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:12px;background:#FFF6E0;border:1px solid #F1D28A;font-size:15px;line-height:1.5;color:var(--ink)}
-.ob .warn i{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#E2A93B;color:#fff;font:800 15px/24px 'Plus Jakarta Sans',sans-serif;text-align:center;font-style:normal}
-.ob .warn p{margin:0}
 .ob .opt{position:relative;display:block;margin:0;cursor:pointer}
-.ob .opt input,.ob .sc input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.ob .opt input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .ob .opt span{display:flex;align-items:center;gap:10px;height:100%;min-height:52px;padding:11px 14px;border:1px solid var(--field);border-radius:12px;background:#fff;font:600 15px/1.35 'Plus Jakarta Sans',sans-serif;color:var(--ink);transition:border-color .15s,background .15s}
 .ob .opt span:before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #D9BBA9;background:#fff;transition:all .15s}
 .ob .opt:hover span{border-color:#F5B895}
 .ob .opt input:checked+span{border-color:var(--green);background:var(--mint)}
 .ob .opt input:checked+span:before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #fff}
-.ob .opt input:focus-visible+span,.ob .sc input:focus-visible+.bx{box-shadow:0 0 0 3px rgba(209,67,15,.3)}
-.ob .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-.ob .chip{min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px/1.2 'Plus Jakarta Sans',sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
-.ob .chip:hover{border-color:#F5B895}
-.ob .chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
-.ob .styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ob .sc{position:relative;display:block;margin:0;cursor:pointer}
-.ob .sc .bx{display:block;height:100%;padding:10px;border:1px solid var(--field);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
-.ob .sc:hover .bx{border-color:#F5B895}
-.ob .sc .pv{display:flex;height:56px;border-radius:10px;overflow:hidden;border:1px solid rgba(15,28,21,.1)}
-.ob .sc .pv i{display:block;flex:1}
-.ob .sc .pv i:first-child{flex:1.5}
-.ob .sc .nm{display:block;margin:9px 2px 2px;font:700 14px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
-.ob .sc input:checked+.bx{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
-.ob .sc input:checked+.bx:after{content:"";position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.ob .sc.own{grid-column:1/-1}
-.ob .sc.own .bx{display:flex;align-items:center;gap:12px}
-.ob .sc.own .pv{flex:none;width:48px;height:48px;border-radius:50%;background:#D9A441;background:conic-gradient(#E4572E,#D9A441,#3F5E4F,#1E2A3A,#B5677D,#E4572E)}
-.ob .sc.own .nm{margin:0}
-.ob .sc.own input:checked+.bx:after{top:50%;margin-top:-12px}
-.ob .own-f{display:none;margin:12px 0 0}
-.ob .own-f.on{display:block}
-.ob .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.ob .drop{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border:1.5px dashed #E8BFA6;border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .15s,background .15s}
-.ob .drop:hover,.ob .drop.ov{border-color:var(--green);background:var(--mint)}
-.ob .vh:focus-visible+.drop{outline:3px solid rgba(209,67,15,.35);outline-offset:2px}
-.ob .drop svg,.ob .ic svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.ob .drop svg{flex:none;width:30px;height:30px;color:var(--green);stroke-width:1.8}
-.ob .drop b{display:block;font:700 15px/1.35 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
-.ob .drop small{display:block;font-size:13px;color:var(--muted)}
-.ob .prev{display:none;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.ob .prev img{flex:none;width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
-.ob .prev .pn{flex:1;min-width:0;font:600 14px/1.35 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
-.ob .up.has .drop{display:none}
-.ob .up.has .prev{display:flex}
-.ob .up.off{display:none}
-.ob .lk{min-height:44px;padding:0 6px;border:0;background:none;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--green-d);text-decoration:underline;cursor:pointer}
+.ob .opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(209,67,15,.3)}
 .ob .ck{display:flex;gap:12px;align-items:flex-start;margin:0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14.5px;line-height:1.5;color:var(--text);cursor:pointer}
 .ob .ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--green);cursor:pointer}
 .ob .ck b{font-weight:600;color:var(--ink)}
-.ob .up+.ck{margin-top:10px}
 .ob .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .ob .err{display:none;margin:2px 0 12px;padding:10px 12px;border-radius:10px;background:#FEF3F2;color:var(--err);font-size:14px;line-height:1.45}
 .ob .err.on{display:block}
@@ -128,9 +70,6 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 .ob .btn:hover{background:var(--green-d)}
 .ob .btn:active{transform:translateY(1px)}
 .ob .btn[disabled]{opacity:.7;cursor:wait}
-.ob .back{flex:none;min-height:56px;padding:0 18px;border:1px solid var(--field);border-radius:12px;background:#fff;color:var(--ink);font:700 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
-.ob .back:hover{border-color:#F5B895}
-.ob .back[disabled]{opacity:.5;cursor:default}
 .ob .legal{text-align:center;font-size:13px;margin:0 0 4px}
 .ob .legal a{color:var(--muted)}
 .ob .done{display:none;text-align:center;padding:26px 6px 22px}
@@ -138,7 +77,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 .ob .done .ic svg{width:28px;height:28px;stroke-width:2.5}
 .ob .done h3{font:800 24px/1.25 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:0 0 8px;outline:none}
 .ob .done p{margin:0 auto;max-width:440px;font-size:16px;color:var(--text)}
-.ob .card.sent .prog,.ob .card.sent .pc,.ob .card.sent form{display:none}
+.ob .card.sent form{display:none}
 .ob .card.sent .done{display:block}
 .ob .safe{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--muted);margin:6px 0 4px}
 .ob .safe svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -153,16 +92,15 @@ html,body{margin:0;padding:0;background:#FFF9F5}
   .ob h1{font-size:46px;margin:20px 0 16px}
   .ob .sub{font-size:18px;margin-bottom:32px}
   .ob .card{padding:28px 28px 18px;border-radius:24px}
-  .ob .prog button{font-size:13px}
   .ob .step h2{font-size:26px}
-  .ob .opts.three,.ob .styles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ob .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ob footer{padding:44px 20px 64px}
 }
 @media (max-width:380px){.ob h1{font-size:31px}}
 </style></head>
 <body>
 <div class="ob">
-  <div class="bar"><b>Welcome in!</b> This takes about 5 minutes.</div>
+  <div class="bar"><b>Welcome in!</b> This takes about 2 minutes.</div>
   <div class="wrap">
     <div class="top">
       <span class="eyebrow"><i></i>Free store onboarding</span>
@@ -170,12 +108,6 @@ html,body{margin:0;padding:0;background:#FFF9F5}
       <p class="sub">Give real answers and put effort into them. The more we know about <em>you</em>, the better we can help you.</p>
     </div>
     <div class="card" id="ob-card">
-      <ol class="prog" aria-label="Progress">
-        <li class="on"><button type="button" data-go="0" disabled aria-current="step">About you</button></li>
-        <li><button type="button" data-go="1" disabled>Your store</button></li>
-        <li><button type="button" data-go="2" disabled>Your plan</button></li>
-      </ol>
-      <p class="pc" id="ob-pc" aria-live="polite">Step 1 of 3</p>
       <form id="ob-form" novalidate>
         <div class="hp" aria-hidden="true"><label for="ob-website">Website</label><input type="text" id="ob-website" name="website" tabindex="-1" autocomplete="off"></div>
 
@@ -266,140 +198,12 @@ html,body{margin:0;padding:0;background:#FFF9F5}
             </div>
             <p class="fe" id="e-mentor"></p>
           </fieldset>
-          <div class="nav"><button class="btn" type="button" data-next>Next</button></div>
-        </div>
-
-        <div class="step" role="group" aria-labelledby="ob-h1">
-          <h2 id="ob-h1" tabindex="-1">Your <em>store</em></h2>
-          <div class="warn" role="note"><i aria-hidden="true">!</i><p><b>Give real answers, with effort.</b> That's how we can best help you. Short or vague answers make it harder for us to help.</p></div>
-          <div class="nk">
-            <p class="nk-h">Know your niche before you start</p>
-            <p>Pick one niche you know, have lived or love. Not sure yet? Take a day: write down what you know and love, see what people in that niche already buy, then come back.</p>
-          </div>
-          <fieldset class="q" aria-describedby="e-niche">
-            <legend class="f">Pick your niche</legend>
-            <p class="nk-l">Bronson's top niches <span>The ones we see selling best for students</span></p>
-            <div class="opts nopts"><label class="opt"><input type="radio" name="niche_pick" value="Health &amp; fitness"><span>Health &amp; fitness</span></label><label class="opt"><input type="radio" name="niche_pick" value="Money &amp; wealth"><span>Money &amp; wealth</span></label><label class="opt"><input type="radio" name="niche_pick" value="Manifestation &amp; mindset"><span>Manifestation &amp; mindset</span></label><label class="opt"><input type="radio" name="niche_pick" value="Faith"><span>Faith</span></label></div>
-            <p class="nk-l">More niches that sell</p>
-            <div class="opts nopts"><label class="opt"><input type="radio" name="niche_pick" value="Weight loss &amp; nutrition"><span>Weight loss &amp; nutrition</span></label><label class="opt"><input type="radio" name="niche_pick" value="Relationships &amp; dating"><span>Relationships &amp; dating</span></label><label class="opt"><input type="radio" name="niche_pick" value="Parenting"><span>Parenting</span></label><label class="opt"><input type="radio" name="niche_pick" value="Career &amp; side income"><span>Career &amp; side income</span></label><label class="opt"><input type="radio" name="niche_pick" value="Business &amp; social media"><span>Business &amp; social media</span></label><label class="opt"><input type="radio" name="niche_pick" value="Real estate"><span>Real estate</span></label><label class="opt"><input type="radio" name="niche_pick" value="Beauty &amp; style"><span>Beauty &amp; style</span></label><label class="opt"><input type="radio" name="niche_pick" value="Cooking &amp; home"><span>Cooking &amp; home</span></label><label class="opt"><input type="radio" name="niche_pick" value="Something else"><span>Something else</span></label></div>
-            <div class="nk-o" id="ob-niche-o">
-              <label class="f" for="ob-niche">Your niche</label>
-              <input type="text" id="ob-niche" name="niche" placeholder="e.g. pets, gardening, productivity" maxlength="200" aria-describedby="e-niche">
-            </div>
-            <p class="fe" id="e-niche"></p>
-          </fieldset>
-          <div class="q">
-            <label class="f" for="ob-want">Your product in one line</label>
-            <p class="hint" id="h-want">Who it helps, what they'll be able to do, and how long it takes. Tap an idea to start from it, then make it yours.</p>
-            <div class="ideas" id="ob-ideas" aria-label="Ideas to start from"></div>
-            <textarea id="ob-want" name="q_want" maxlength="500" placeholder="e.g. A 30-day plan that helps busy moms work out at home in 10 minutes a day" aria-describedby="h-want e-want"></textarea>
-            <p class="fe" id="e-want"></p>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-buyer">Who is it for? (your ideal buyer)</label>
-            <input type="text" id="ob-buyer" name="ideal_buyer" placeholder="e.g. busy moms, new Christians, people in debt" maxlength="200" aria-describedby="e-buyer">
-            <p class="fe" id="e-buyer"></p>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-story">What do you know, love or have lived through in this topic?</label>
-            <p class="hint" id="h-story">Your story makes the product real.</p>
-            <textarea id="ob-story" name="story" maxlength="3000" aria-describedby="h-story e-story"></textarea>
-            <p class="fe" id="e-story"></p>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-cover">What must your product cover?</label>
-            <p class="hint" id="h-cover">Topics, an outline or tools you want inside. Even 2 or 3 things helps.</p>
-            <textarea id="ob-cover" name="q_cover" maxlength="500" aria-describedby="h-cover e-cover"></textarea>
-            <p class="fe" id="e-cover"></p>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-mistakes">What mistakes do beginners make most in your field? (optional)</label>
-            <textarea id="ob-mistakes" name="q_mistakes" maxlength="500"></textarea>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-asked">What do people always ask you? (optional)</label>
-            <textarea id="ob-asked" name="q_asked" maxlength="500"></textarea>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-moment">Share one real moment from your experience. (optional)</label>
-            <textarea id="ob-moment" name="q_moment" maxlength="500"></textarea>
-          </div>
-          <fieldset class="q" aria-describedby="e-product">
-            <legend class="f">What type of product would you like?</legend>
-            <div class="opts one">
-              <label class="opt"><input type="radio" name="product_type" value="Mini course (modules + lessons + worksheets)"><span>Mini course (modules + lessons + worksheets)</span></label>
-              <label class="opt"><input type="radio" name="product_type" value="Guide or ebook"><span>Guide or ebook</span></label>
-              <label class="opt"><input type="radio" name="product_type" value="Workbook or journal"><span>Workbook or journal</span></label>
-              <label class="opt"><input type="radio" name="product_type" value="Planner or checklist bundle"><span>Planner or checklist bundle</span></label>
-            </div>
-            <p class="fe" id="e-product"></p>
-          </fieldset>
-          <div class="q">
-            <label class="f" for="ob-sname">Store name ideas <span class="op">(optional)</span></label>
-            <p class="hint" id="h-sname">Leave blank if you don't have one yet.</p>
-            <input type="text" id="ob-sname" name="store_name_ideas" maxlength="200" aria-describedby="h-sname">
-          </div>
-          <fieldset class="q" aria-describedby="e-style">
-            <legend class="f">Pick a style for your brand</legend>
-            <div class="styles">
-              <label class="sc"><input type="radio" name="brand_style" value="Calm &amp; natural"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#3F5E4F"></i><i style="background:#C9A66B"></i><i style="background:#F7F4EE"></i></span><span class="nm">Calm &amp; natural</span></span></label>
-              <label class="sc"><input type="radio" name="brand_style" value="Bold &amp; energetic"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#E4572E"></i><i style="background:#1B2A4A"></i><i style="background:#FFFDF9"></i></span><span class="nm">Bold &amp; energetic</span></span></label>
-              <label class="sc"><input type="radio" name="brand_style" value="Luxe black &amp; gold"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#141414"></i><i style="background:#C8A24A"></i><i style="background:#FAF8F3"></i></span><span class="nm">Luxe black &amp; gold</span></span></label>
-              <label class="sc"><input type="radio" name="brand_style" value="Soft &amp; feminine"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#B5677D"></i><i style="background:#E8C9A0"></i><i style="background:#FFF8F6"></i></span><span class="nm">Soft &amp; feminine</span></span></label>
-              <label class="sc"><input type="radio" name="brand_style" value="Clean &amp; minimal"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#1E2A3A"></i><i style="background:#7A8CA3"></i><i style="background:#FFFFFF"></i></span><span class="nm">Clean &amp; minimal</span></span></label>
-              <label class="sc"><input type="radio" name="brand_style" value="Warm &amp; earthy"><span class="bx"><span class="pv" aria-hidden="true"><i style="background:#8A4B2E"></i><i style="background:#D9A441"></i><i style="background:#FBF6EF"></i></span><span class="nm">Warm &amp; earthy</span></span></label>
-              <label class="sc own"><input type="radio" name="brand_style" value="I have my own colours"><span class="bx"><span class="pv" aria-hidden="true"></span><span class="nm">I have my own colours</span></span></label>
-            </div>
-            <div class="own-f" id="ob-own-f">
-              <label class="f" for="ob-own">Your colours</label>
-              <input type="text" id="ob-own" name="own_colours" placeholder="e.g. navy, blush pink and gold, or hex codes" maxlength="200" aria-describedby="e-own">
-              <p class="fe" id="e-own"></p>
-            </div>
-            <p class="fe" id="e-style"></p>
-          </fieldset>
-          <div class="q">
-            <p class="f" id="l-photo">A photo of you for your About section <span class="op">(optional)</span></p>
-            <div class="up" id="up-photo">
-              <input type="file" id="ob-photo" class="vh" accept="image/*" aria-labelledby="l-photo" aria-describedby="e-photo">
-              <label class="drop" for="ob-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg><span><b>Tap to add a photo</b><small>Any image, up to 15 MB</small></span></label>
-              <div class="prev"><img alt="Preview of your photo"><span class="pn">Your photo</span><button type="button" class="lk" data-change>Change</button><button type="button" class="lk" data-remove>Remove</button></div>
-            </div>
-            <label class="ck"><input type="checkbox" id="ob-faceless" name="faceless" value="yes"><span>I'd rather stay faceless</span></label>
-            <p class="fe" id="e-photo"></p>
-          </div>
-          <div class="q">
-            <label class="f" for="ob-avoid">Anything you DON'T want in your store? <span class="op">(optional)</span></label>
-            <input type="text" id="ob-avoid" name="avoid" maxlength="500">
-          </div>
-          <div class="nav"><button type="button" class="back" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
-        </div>
-
-        <div class="step" role="group" aria-labelledby="ob-h2">
-          <h2 id="ob-h2" tabindex="-1">Your <em>plan</em></h2>
-          <fieldset class="q" aria-describedby="e-plan">
-            <legend class="f">Which plan did you start?</legend>
-            <div class="opts one">
-              <label class="opt"><input type="radio" name="plan_started" value="Base44 Builder (yearly)"><span>Base44 Builder (yearly)</span></label>
-              <label class="opt"><input type="radio" name="plan_started" value="Base44 Builder (monthly)"><span>Base44 Builder (monthly)</span></label>
-            </div>
-            <p class="fe" id="e-plan"></p>
-          </fieldset>
-          <div class="q">
-            <p class="f" id="l-shot">Screenshot of your plan or receipt</p>
-            <p class="hint" id="h-shot">This is how we confirm your plan.</p>
-            <div class="up" id="up-shot">
-              <input type="file" id="ob-shot" class="vh" accept="image/*" aria-labelledby="l-shot" aria-describedby="h-shot e-shot">
-              <label class="drop" for="ob-shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span><b>Tap to add your screenshot</b><small>Any image, up to 15 MB</small></span></label>
-              <div class="prev"><img alt="Preview of your screenshot"><span class="pn">Your screenshot</span><button type="button" class="lk" data-change>Change</button></div>
-            </div>
-            <p class="fe" id="e-shot"></p>
-          </div>
           <div class="q">
             <label class="ck"><input type="checkbox" id="ob-consent" name="marketing_consent" value="yes" aria-describedby="e-consent"><span>I agree to receive emails, calls and texts (including automated texts) from Ecom MBA. Message and data rates may apply. Reply STOP to opt out.</span></label>
             <p class="fe" id="e-consent"></p>
           </div>
           <div class="err" id="ob-err" role="alert"></div>
-          <div class="nav"><button type="button" class="back" data-back>Back</button><button class="btn" type="submit" id="ob-submit">Submit my answers &rarr;</button></div>
+          <div class="nav"><button class="btn" type="submit" id="ob-submit">Submit my answers &rarr;</button></div>
           <p class="legal"><a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> | <a href="/terms" target="_blank" rel="noopener">Terms of Service</a></p>
         </div>
       </form>
@@ -423,14 +227,11 @@ html,body{margin:0;padding:0;background:#FFF9F5}
   var API='/portal-api/store-onboarding';
   var READY='Yes, I\'m ready',READY_URL='/work-with-bronson';
   var CONSENT='I agree to receive emails, calls and texts (including automated texts) from Ecom MBA. Message and data rates may apply. Reply STOP to opt out.';
-  var K='em_onb_v1',KP='em_onb_photo',KS='em_onb_plan',KU='em_onb_unsent';
-  var OWN='I have my own colours',MAXB=15*1024*1024,MAXPX=1200;
-  var SAVE=['full_name','email','work','current_income','why_started','income_goal','why_that_number','hours_per_week','age_range','open_to_mentor','niche_pick','niche','ideal_buyer','story','q_want','q_cover','q_mistakes','q_asked','q_moment','product_type','store_name_ideas','brand_style','own_colours','faceless','avoid','plan_started'];
-  var card=document.getElementById('ob-card'),f=document.getElementById('ob-form'),steps=f.querySelectorAll('.step'),prog=card.querySelectorAll('.prog li'),pc=document.getElementById('ob-pc'),err=document.getElementById('ob-err'),btn=document.getElementById('ob-submit'),LABEL=btn.innerHTML;
-  var nm=document.getElementById('ob-name'),em=document.getElementById('ob-email'),ph=document.getElementById('ob-phone'),hp=document.getElementById('ob-website'),consent=document.getElementById('ob-consent'),niche=document.getElementById('ob-niche');
-  var backs=f.querySelectorAll('[data-back]'),nexts=f.querySelectorAll('[data-next]'),chips=f.querySelectorAll('.chip');
-  var iti=null,cur=0,busy=false,finished=false,okEmail='',sid='',first=null,saveT=null,startP='',startCc='',img={photo:'',plan:''},working={photo:false,plan:false};
-  var i;
+  var K='em_onb_v2',KU='em_onb_unsent2';
+  var SAVE=['full_name','email','work','current_income','why_started','income_goal','why_that_number','hours_per_week','age_range','open_to_mentor'];
+  var card=document.getElementById('ob-card'),f=document.getElementById('ob-form'),err=document.getElementById('ob-err'),btn=document.getElementById('ob-submit'),LABEL=btn.innerHTML;
+  var nm=document.getElementById('ob-name'),em=document.getElementById('ob-email'),ph=document.getElementById('ob-phone'),hp=document.getElementById('ob-website'),consent=document.getElementById('ob-consent');
+  var iti=null,busy=false,finished=false,okEmail='',sid='',first=null,saveT=null,startP='',startCc='';
   var store={
     get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},
     set:function(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}},
@@ -451,21 +252,15 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     if(e.type==='checkbox'){e.checked=v==='yes';return}
     e.value=v;
   };
-  var fullStory=function(){
-    var x=[['Must cover','q_cover'],['Mistakes beginners make','q_mistakes'],['What people always ask','q_asked'],['A real moment','q_moment']],s='What they want the product to be: '+val('q_want')+' | Story: '+val('story'),j,a;
-    for(j=0;j<x.length;j++){a=val(x[j][1]);if(a)s+=' | '+x[j][0]+': '+a}
-    return s.replace(/\s*\n+\s*/g,' ').slice(0,3000);
-  };
   var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
   var fe=function(id,msg){var b=document.getElementById('e-'+id);if(!b)return;b.textContent=msg||'';b.className=msg?'fe on':'fe'};
   var save=function(){
-    if(finished)return;
     clearTimeout(saveT);
     saveT=setTimeout(function(){
       if(finished)return;
-      var d={s:cur,v:{},p:ph.value,cc:startCc,ok:okEmail,c:sid},j;
+      var d={v:{},p:ph.value,cc:startCc,ok:okEmail,c:sid},j;
       for(j=0;j<SAVE.length;j++)d.v[SAVE[j]]=val(SAVE[j]);
-      if(iti){var cd=iti.getSelectedCountryData()||{};d.cc=cd.iso2||''}
+      if(iti)d.cc=(iti.getSelectedCountryData()||{}).iso2||'';
       store.set(K,JSON.stringify(d));
     },250);
   };
@@ -496,8 +291,8 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     var b=document.getElementById('e-email');
     b.className='fe on sug';
     b.innerHTML='Did you mean <b>'+esc(sug)+'</b>?<span class="sb"><button type="button" class="y" id="ob-yes">Yes, fix it</button><button type="button" id="ob-no">No, mine is right</button></span>';
-    document.getElementById('ob-yes').onclick=function(){em.value=sug;okEmail=sug;fe('email','');save();next()};
-    document.getElementById('ob-no').onclick=function(){okEmail=email;fe('email','');save();next()};
+    document.getElementById('ob-yes').onclick=function(){em.value=sug;okEmail=sug;fe('email','');save();submit()};
+    document.getElementById('ob-no').onclick=function(){okEmail=email;fe('email','');save();submit()};
   };
   var mark=function(ok,id,msg,el){
     fe(id,ok?'':msg);
@@ -506,48 +301,23 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     return ok;
   };
   var one=function(n){return f.querySelector('[name="'+n+'"]')};
-  var validate=function(n){
+  var validate=function(){
     first=null;var ok=true;
-    if(n===0){
-      init();
-      var name=val('full_name').replace(/\s+/g,' '),email=val('email'),pv=ph.value.trim();
-      ok=mark(name.length>=2,'name','Please enter your full name.',nm)&&ok;
-      ok=mark(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),'email','Please enter a valid email address.',em)&&ok;
-      if(!pv)ok=mark(false,'phone','Please enter your phone number.',ph)&&ok;
-      else ok=mark(!(iti&&!iti.isValidNumber()),'phone','Please check your phone number and country.',ph)&&ok;
-      ok=mark(val('work').length>=2,'work','Please tell us what you currently do for work.',one('work'))&&ok;
-      ok=mark(!!val('current_income'),'now','Please pick how much you make right now.',one('current_income'))&&ok;
-      ok=mark(val('why_started').length>=2,'why','Please tell us why you decided to start this.',one('why_started'))&&ok;
-      ok=mark(!!val('income_goal'),'income','Please pick how much you would love this to make each month.',one('income_goal'))&&ok;
-      ok=mark(val('why_that_number').length>=2,'num','Please tell us why that number matters to you.',one('why_that_number'))&&ok;
-      ok=mark(!!val('hours_per_week'),'hours','Please pick how many hours a week you can give your store.',one('hours_per_week'))&&ok;
-      ok=mark(!!val('age_range'),'age','Please pick your age range.',one('age_range'))&&ok;
-      ok=mark(!!val('open_to_mentor'),'mentor','Please pick the answer that fits you best.',one('open_to_mentor'))&&ok;
-      if(ok){var sug=suggest(email);if(sug&&okEmail!==email){sugBox(email,sug);first=document.getElementById('ob-yes');return false}}
-    }else if(n===1){
-      var pick=val('niche_pick'),nv=val('niche'),wv=val('q_want');
-      if(!pick)ok=mark(false,'niche','Please pick your niche.',one('niche_pick'))&&ok;
-      else if(pick===OTHER){
-        if(isLang(nv))ok=mark(false,'niche','We don\'t make language courses. Please pick another niche.',niche)&&ok;
-        else if(isMulti(nv))ok=mark(false,'niche','Pick just one niche for this product. You can always make another one later.',niche)&&ok;
-        else ok=mark(realTopic(nv),'niche','Please type your niche.',niche)&&ok;
-      }else fe('niche','');
-      if(isLang(wv))ok=mark(false,'want','We don\'t make language courses. Please pick another niche.',one('q_want'))&&ok;
-      else if(isMulti(wv))ok=mark(false,'want','Pick just one product idea. You can always make another one later.',one('q_want'))&&ok;
-      else ok=mark(realTopic(wv),'want','Please write your product in your own words, or tap an idea and make it yours. That\'s how we can best help you.',one('q_want'))&&ok;
-      ok=mark(realAnswer(val('ideal_buyer')),'buyer','Please be specific about who it\'s for, like busy moms, new Christians or people in debt.',one('ideal_buyer'))&&ok;
-      ok=mark(realAnswer(val('story')),'story','Please share one real line about what you know, love or have been through in this topic.',one('story'))&&ok;
-      ok=mark(realAnswer(val('q_cover')),'cover','Please list at least one thing your product must cover.',one('q_cover'))&&ok;
-      ok=mark(!!val('product_type'),'product','Please pick the type of product you would like.',one('product_type'))&&ok;
-      var bs=val('brand_style');
-      ok=mark(!!bs,'style','Please pick a style for your brand.',one('brand_style'))&&ok;
-      if(bs===OWN)ok=mark(val('own_colours').length>=2,'own','Please tell us your colours.',one('own_colours'))&&ok;else fe('own','');
-      if(working.photo&&val('faceless')!=='yes')ok=mark(false,'photo','Your photo is still getting ready. Give it a second, then try again.',document.getElementById('ob-photo'))&&ok;
-    }else if(n===2){
-      ok=mark(!!val('plan_started'),'plan','Please pick the plan you started.',one('plan_started'))&&ok;
-      if(working.plan)ok=mark(false,'shot','Your screenshot is still getting ready. Give it a second, then try again.',document.getElementById('ob-shot'))&&ok;
-      else ok=mark(!!img.plan,'shot','Please add a screenshot of your plan or receipt.',document.getElementById('ob-shot'))&&ok;
-    }
+    init();
+    var name=val('full_name').replace(/\s+/g,' '),email=val('email'),pv=ph.value.trim();
+    ok=mark(name.length>=2,'name','Please enter your full name.',nm)&&ok;
+    ok=mark(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),'email','Please enter a valid email address.',em)&&ok;
+    if(!pv)ok=mark(false,'phone','Please enter your phone number.',ph)&&ok;
+    else ok=mark(!(iti&&!iti.isValidNumber()),'phone','Please check your phone number and country.',ph)&&ok;
+    ok=mark(val('work').length>=2,'work','Please tell us what you currently do for work.',one('work'))&&ok;
+    ok=mark(!!val('current_income'),'now','Please pick how much you make right now.',one('current_income'))&&ok;
+    ok=mark(val('why_started').length>=2,'why','Please tell us why you decided to start this.',one('why_started'))&&ok;
+    ok=mark(!!val('income_goal'),'income','Please pick how much you would love this to make each month.',one('income_goal'))&&ok;
+    ok=mark(val('why_that_number').length>=2,'num','Please tell us why that number matters to you.',one('why_that_number'))&&ok;
+    ok=mark(!!val('hours_per_week'),'hours','Please pick how many hours a week you can give your store.',one('hours_per_week'))&&ok;
+    ok=mark(!!val('age_range'),'age','Please pick your age range.',one('age_range'))&&ok;
+    ok=mark(!!val('open_to_mentor'),'mentor','Please pick the answer that fits you best.',one('open_to_mentor'))&&ok;
+    if(ok){var sug=suggest(email);if(sug&&okEmail!==email){sugBox(email,sug);first=document.getElementById('ob-yes');return false}}
     return ok;
   };
   var focusFirst=function(){
@@ -556,213 +326,68 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     try{(q||first).scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
     try{first.focus({preventScroll:true})}catch(e){first.focus()}
   };
-  var go=function(n,focus){
-    n=parseInt(n,10);if(isNaN(n))n=0;
-    cur=Math.max(0,Math.min(steps.length-1,n));
-    for(var j=0;j<steps.length;j++)steps[j].classList.toggle('on',j===cur);
-    for(j=0;j<prog.length;j++){
-      var b=prog[j].querySelector('button');
-      prog[j].classList.toggle('on',j===cur);prog[j].classList.toggle('dn',j<cur);
-      b.disabled=j>=cur;
-      if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
-    }
-    pc.textContent='Step '+(cur+1)+' of '+steps.length;
-    err.className='err';
-    if(focus){
-      try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
-      var h=steps[cur].querySelector('h2');
-      if(h){try{h.focus({preventScroll:true})}catch(e){h.focus()}}
-    }
-    save();
-  };
-  var next=function(){
-    if(busy)return;
-    if(validate(cur)){go(cur+1,true);sendPart()}else focusFirst();
-  };
-  var VAGUE=/^(idk|i dk|i don'?t know|don'?t know|dunno|not sure( yet)?|unsure|no idea|none|nothing|no|yes|n\/?a|any|anything|anyone|anybody|everyone|everybody|all|all people|people|people in|person|followers|whatever|undecided|not decided|tbd)$/;
-  var ASKS=/(can you|could you|please|you) (suggest|pick|choose|decide|recommend)|(pick|choose|decide|set( it)? up) for me|up to you|your choice|surprise me|what sells|whatever sells|whatever you think/;
-  var UNSURE=/(not sure|don'?t know|no idea|help me (choose|pick)|open to (discussion|anything|suggestions|ideas))/;
-  var LN='(mandarin|chinese|cantonese|spanish|french|german|japanese|korean|arabic|italian|portuguese|hindi|urdu|russian|tagalog|english|asl|sign language)';
-  var LANG=[new RegExp('\\b(learn|learning|speak|speaking|study|studying|teach|teaching)\\s+(to speak\\s+)?(basic\\s+|simple\\s+|conversational\\s+)?'+LN+'\\b'),
-    new RegExp('\\b'+LN+'\\s+(lessons?|phrases?|grammar|vocabulary|vocab|tones?|fluency|conversation|for beginners|for kids|course|class|language)\\b'),
-    new RegExp('\\b(guide|intro|introduction|basics)\\s+(to|of)\\s+(learning\\s+)?'+LN+'\\b(?!\\s+(cooking|food|recipes?|cuisine|dishes|culture|history|medicine|art|tea|wine|style|fashion|garden))'),
-    /\b(language learning|foreign languages?|second language|language course|language lessons|esl|ielts|toefl|tefl)\b/];
-  var isLang=function(t){var x=tidy(t);for(var j=0;j<LANG.length;j++)if(LANG[j].test(x))return true;return false};
-  var isMulti=function(t){var x=tidy(t);return /[a-z]\s*\/\s*[a-z]/.test(x)||(x.match(/,/g)||[]).length>=3&&x.length<120};
-  var tidy=function(t){return t.toLowerCase().replace(/\u2019/g,"'").replace(/[.!?,\-\s]+$/,'').trim()};
-  var realAnswer=function(t){var x=tidy(t);return x.length>=2&&!VAGUE.test(x)&&!ASKS.test(x)};
-  var realTopic=function(t){var x=tidy(t);return realAnswer(t)&&!(x.length<=40&&UNSURE.test(x))};
   var clearQ=function(t){
-    if(t.setAttribute&&t.getAttribute('aria-invalid')==='true')t.setAttribute('aria-invalid','false');
-    var q=t.closest?t.closest('.q'):null;if(!q)return;
+    if(t.getAttribute('aria-invalid')==='true')t.setAttribute('aria-invalid','false');
+    var q=t.closest('.q');if(!q)return;
     var bs=q.querySelectorAll('.fe');for(var j=0;j<bs.length;j++){bs[j].textContent='';bs[j].className='fe'}
   };
-  var syncChips=function(){
-    var v=niche.value.trim();
-    for(var j=0;j<chips.length;j++){
-      var c=chips[j],cv=c.getAttribute('data-v'),on=cv===v;
-      c.setAttribute('aria-pressed',on?'true':'false');
-    }
-  };
-  var ownF=document.getElementById('ob-own-f'),upP=document.getElementById('up-photo');
-  var syncUi=function(){
-    ownF.classList.toggle('on',val('brand_style')===OWN);
-    upP.classList.toggle('off',val('faceless')==='yes');
-    syncChips();
-    if(typeof syncNiche==='function')syncNiche(false);
-  };
-  var IDEAS={"Health & fitness": ["A 30-day plan that helps busy moms work out at home in 10 minutes a day", "A gentle 4-week walking plan for beginners over 50", "A 7-day meal prep guide for shift workers"], "Money & wealth": ["A 30-day budget reset for families living paycheck to paycheck", "A step-by-step plan to pay off credit card debt", "A beginner's guide to saving your first emergency fund"], "Manifestation & mindset": ["A 21-day morning routine to stop overthinking", "A 30-day gratitude and goals journal for a fresh start", "A confidence workbook for women starting over"], "Faith": ["A 30-day devotional for busy moms", "A prayer journal for new Christians, one day at a time", "A 4-week Bible study for women in a hard season"], "Weight loss & nutrition": ["A 4-week plan of simple healthy dinners for families", "A beginner's guide to eating healthy on a budget", "A 30-day tracker for building better eating habits"], "Relationships & dating": ["A guide to dating again after divorce", "A 30-day connection plan for busy couples", "A first-date confidence guide for shy singles"], "Parenting": ["A calm bedtime routine guide for toddlers", "A 30-day plan for calmer school mornings", "A potty training guide for first-time parents"], "Career & side income": ["A step-by-step guide to landing your first remote job", "A resume and interview workbook for career changers", "A 30-day plan to start a weekend side hustle"], "Business & social media": ["A 30-day Instagram content plan for small local businesses", "A beginner's guide to starting a home cleaning business", "A Pinterest starter guide for handmade sellers"], "Real estate": ["A first-time home buyer's guide and checklist", "A beginner's guide to your first fix-and-flip", "A starter guide for first-time landlords"], "Beauty & style": ["A capsule wardrobe guide for busy women", "A simple 10-minute makeup routine for beginners", "A weekly self-care planner for moms"], "Cooking & home": ["A 4-week dinner plan for busy families", "A beginner's guide to baking sourdough at home", "A 30-day declutter plan, one room at a time"], "Something else": ["A 30-day training plan for new puppy owners", "A beginner's guide to starting a vegetable garden", "A weekly planner for busy college students"]},OTHER="Something else";
-  var nkO=document.getElementById('ob-niche-o'),ideasBox=document.getElementById('ob-ideas'),want=document.getElementById('ob-want');
-  var syncNiche=function(fromPick){
-    var p=val('niche_pick'),j,list=IDEAS[p]||[];
-    nkO.classList.toggle('on',p===OTHER);
-    if(fromPick)niche.value=p===OTHER?'':p;
-    ideasBox.innerHTML='';
-    for(j=0;j<list.length;j++){var b=document.createElement('button');b.type='button';b.className='idea';b.textContent=list[j];ideasBox.appendChild(b)}
-    ideasBox.classList.toggle('on',list.length>0);
-  };
-  var picks=group('niche_pick');
-  for(i=0;i<picks.length;i++)picks[i].addEventListener('change',function(){syncNiche(true);clearQ(niche);save();if(this.value===OTHER)niche.focus()});
-  ideasBox.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.idea'):null;if(!b)return;want.value=b.textContent;clearQ(want);save();want.focus()});
-  for(i=0;i<chips.length;i++)chips[i].addEventListener('click',function(){
-    var c=this;
-    niche.value=c.getAttribute('data-v');
-    clearQ(niche);syncChips();save();
-  });
-  var READ_ERR='We couldn\'t read that image. Please try a JPG or PNG, or take a screenshot of it.';
-  var shrink=function(file,done){
-    var okType=/^image\//i.test(file.type||'')||(!file.type&&/\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(file.name||''));
-    if(!okType)return done('Please choose an image file, like a photo or a screenshot.');
-    if(file.size>MAXB)return done('That image is too big. Please choose one under 15 MB.');
-    var url=null,im=new Image();
-    var fail=function(){if(url){try{URL.revokeObjectURL(url)}catch(e){}}done(READ_ERR)};
-    im.onload=function(){
-      try{
-        var w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
-        if(!w||!h)return fail();
-        var s=Math.min(1,MAXPX/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s));
-        var c=document.createElement('canvas');c.width=cw;c.height=ch;
-        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.drawImage(im,0,0,cw,ch);
-        var d=c.toDataURL('image/jpeg',0.75);
-        if(url){try{URL.revokeObjectURL(url)}catch(e){}}
-        if(d.indexOf('data:image/jpeg')!==0)return done(READ_ERR);
-        done(null,d);
-      }catch(e){fail()}
-    };
-    im.onerror=fail;
-    if(window.URL&&URL.createObjectURL){url=URL.createObjectURL(file);im.src=url}
-    else{var r=new FileReader();r.onload=function(){im.src=r.result};r.onerror=fail;r.readAsDataURL(file)}
-  };
-  var setupUp=function(key,eid,inputId,wrapId,skey){
-    var inp=document.getElementById(inputId),w=document.getElementById(wrapId),drop=w.querySelector('.drop'),pv=w.querySelector('.prev img'),dt=drop.querySelector('b'),pn=w.querySelector('.pn'),dDef=dt.textContent,pDef=pn.textContent;
-    var show=function(){w.classList.toggle('has',!!img[key]);if(img[key])pv.src=img[key];else pv.removeAttribute('src')};
-    var take=function(file){
-      if(!file)return;
-      fe(eid,'');working[key]=true;dt.textContent=pn.textContent='Getting your image ready...';
-      shrink(file,function(msg,data){
-        working[key]=false;dt.textContent=dDef;pn.textContent=pDef;inp.value='';
-        if(msg){fe(eid,msg);return}
-        img[key]=data;show();
-        store.set(skey,data);
-      });
-    };
-    inp.addEventListener('change',function(){take(inp.files&&inp.files[0])});
-    drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('ov')});
-    drop.addEventListener('dragleave',function(){drop.classList.remove('ov')});
-    drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('ov');take(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])});
-    w.querySelector('[data-change]').addEventListener('click',function(){inp.click()});
-    var rm=w.querySelector('[data-remove]');
-    if(rm)rm.addEventListener('click',function(){img[key]='';store.del(skey);fe(eid,'');show()});
-    show();
-  };
-  var keep=function(body){
-    if(store.set(KU,body))return;
-    try{
-      var q=JSON.parse(body);q.photo='';
-      if(!store.set(KU,JSON.stringify(q))){q.screenshot='';store.set(KU,JSON.stringify(q))}
-    }catch(e){}
-  };
-  var finish=function(){
-    var ready=val('open_to_mentor')===READY;
-    finished=true;clearTimeout(saveT);
-    store.del(K);store.del(KP);store.del(KS);store.del(KU);
-    if(ready){location.href=READY_URL;return}
-    card.classList.add('sent');
-    try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
-    var h=document.getElementById('ob-done-h');
-    if(h){try{h.focus({preventScroll:true})}catch(e){h.focus()}}
-  };
-  var lock=function(on){busy=on;btn.disabled=on;for(var j=0;j<backs.length;j++)backs[j].disabled=on};
-  var showErr=function(msg){err.textContent=msg;err.className='err on';try{err.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
-  var payload=function(done){
-    if(!sid){sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}
-    var d={},j,cd=iti?(iti.getSelectedCountryData()||{}):{},faceless=val('faceless')==='yes';
+  var payload=function(){
+    if(!sid)sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+    var d={},j,cd=iti?(iti.getSelectedCountryData()||{}):{};
     for(j=0;j<SAVE.length;j++)d[SAVE[j]]=val(SAVE[j]);
     d.full_name=d.full_name.replace(/\s+/g,' ');
     d.phone=iti?iti.getNumber():ph.value.trim();
     d.country=(cd.iso2||startCc||'').toUpperCase();
-    if(d.brand_style!==OWN)d.own_colours='';
     d.marketing_consent=consent.checked?'yes':'no';
     d.consent_text=consent.checked?CONSENT:'';
-    var p={sid:sid,done:!!done,step:cur+1,website:hp.value,data:d};
-    if(done){p.photo=faceless?'':img.photo;p.screenshot=img.plan}
-    return p;
+    return {sid:sid,done:true,step:1,website:hp.value,data:d};
   };
-  /* Saves what they have so far, so someone who stops halfway still shows up in Admin. */
-  var sendPart=function(){
-    if(!window.fetch||hp.value)return;
-    var body=JSON.stringify(payload(false));save();
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).catch(function(){});
+  var finish=function(){
+    var ready=val('open_to_mentor')===READY;
+    finished=true;clearTimeout(saveT);store.del(K);store.del(KU);
+    if(ready){location.href=READY_URL;return}
+    card.classList.add('sent');
+    try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+    var h=document.getElementById('ob-done-h');
+    try{h.focus({preventScroll:true})}catch(e){h.focus()}
   };
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(cur<steps.length-1){next();return}
+  var lock=function(on){busy=on;btn.disabled=on;if(!on)btn.innerHTML=LABEL};
+  var showErr=function(msg){err.textContent=msg;err.className='err on';try{err.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
+  var submit=function(){
     if(busy||finished)return;
     err.className='err';
-    for(var j=0;j<steps.length;j++){if(!validate(j)){if(j!==cur)go(j,false);focusFirst();return}}
+    if(!validate()){focusFirst();return}
     if(hp.value){finish();return}
-    var body=JSON.stringify(payload(true));
+    var body=JSON.stringify(payload()),waits=[0,1500,3000];
     lock(true);btn.textContent='Sending your answers...';
-    var waits=[0,1500,3000],tmo=15000+Math.ceil(body.length/1048576)*10000;
     var attempt=function(k){
-      var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},tmo);
+      var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},15000);
       fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:body,signal:ctl?ctl.signal:undefined}).then(function(r){
         clearTimeout(t);
-        if(r.status===400)return 'bad';
+        if(r.status===400){lock(false);showErr('Please check your details and try again.');return}
         if(!r.ok)throw new Error('status '+r.status);
-        return 'ok';
-      }).then(function(res){
-        if(res==='bad'){lock(false);btn.innerHTML=LABEL;return showErr('Please check your details and try again.')}
         finish();
       }).catch(function(){
         clearTimeout(t);
-        if(k+1<waits.length){btn.textContent='Still sending, please keep this page open...';return setTimeout(function(){attempt(k+1)},waits[k+1])}
-        keep(body);lock(false);btn.innerHTML=LABEL;
+        if(k+1<waits.length){btn.textContent='Still sending, please keep this page open...';setTimeout(function(){attempt(k+1)},waits[k+1]);return}
+        store.set(KU,body);save();lock(false);
         showErr('We couldn\'t send your answers just now. They\'re saved on this device. Please check your internet and tap "Submit my answers" again.');
       });
     };
     attempt(0);
-  });
-  f.addEventListener('keydown',function(e){
-    var t=e.target;
-    if(e.key==='Enter'&&t.tagName==='INPUT'&&!/^(checkbox|radio|file|submit|button)$/.test(t.type)){e.preventDefault();if(cur<steps.length-1)next()}
-  });
-  f.addEventListener('input',function(e){var t=e.target;if(t.type==='file')return;clearQ(t);if(t===niche)syncChips();save()});
-  f.addEventListener('change',function(e){var t=e.target;if(t.type==='file')return;clearQ(t);syncUi();save()});
-  for(i=0;i<nexts.length;i++)nexts[i].addEventListener('click',next);
-  for(i=0;i<backs.length;i++)backs[i].addEventListener('click',function(){if(!busy)go(cur-1,true)});
-  for(i=0;i<prog.length;i++)(function(j){prog[j].querySelector('button').addEventListener('click',function(){if(j<cur&&!busy)go(j,true)})})(i);
-  var saved=null;try{saved=JSON.parse(store.get(K)||'null')}catch(e){saved=null}
-  if(saved&&typeof saved==='object'&&saved.v&&typeof saved.v==='object'){
+  };
+  f.addEventListener('submit',function(e){e.preventDefault();submit()});
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'&&/^(text|email|tel)$/.test(e.target.type))e.preventDefault()});
+  f.addEventListener('input',function(e){clearQ(e.target);save()});
+  f.addEventListener('change',function(e){clearQ(e.target);save()});
+  /* Back button after the 1-on-1 page: let them use the form again. */
+  window.addEventListener('pageshow',function(e){if(e.persisted){finished=false;lock(false)}});
+  var saved=null;try{saved=JSON.parse(store.get(K)||'null')}catch(e){}
+  if(saved&&saved.v){
     for(var k in saved.v)if(SAVE.indexOf(k)>=0)setVal(k,saved.v[k]);
-    okEmail=typeof saved.ok==='string'?saved.ok:'';
-    sid=typeof saved.c==='string'?saved.c:'';
-    startP=typeof saved.p==='string'?saved.p:'';
+    okEmail=saved.ok||'';sid=saved.c||'';startP=saved.p||'';
     startCc=/^[a-z]{2}$/.test(saved.cc||'')?saved.cc:'';
   }
-  var sp=store.get(KP),ss=store.get(KS);
-  if(sp&&sp.indexOf('data:image/jpeg')===0)img.photo=sp;
-  if(ss&&ss.indexOf('data:image/jpeg')===0)img.plan=ss;
   var qs=null;try{qs=new URLSearchParams(location.search)}catch(e){qs=null}
   if(qs){
     var qn=(qs.get('name')||'').trim(),qe=(qs.get('email')||'').trim(),qp=qs.get('phone')||'';
@@ -771,16 +396,10 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     if(qp&&!startP){if(/^\s/.test(qp))qp='+'+qp.trim();startP=qp.trim().slice(0,30)}
   }
   ph.value=startP;
-  setupUp('photo','photo','ob-photo','up-photo',KP);
-  setupUp('plan','shot','ob-shot','up-shot',KS);
-  syncUi();
-  go(saved&&saved.s?saved.s:0,false);
   if(window.intlTelInput)init();else document.addEventListener('DOMContentLoaded',init);
   window.addEventListener('load',init);
   var un=store.get(KU);
-  if(un&&window.fetch){
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:un}).then(function(r){if(r.ok||r.status===400)store.del(KU)}).catch(function(){});
-  }
+  if(un)fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:un}).then(function(r){if(r.ok||r.status===400)store.del(KU)}).catch(function(){});
 })();
 </script>
 <!-- Meta Pixel: PageView only (autoConfig off = no automatic click or form events) -->
