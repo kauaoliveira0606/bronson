@@ -167,7 +167,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     <div class="top">
       <span class="eyebrow"><i></i>Free store onboarding</span>
       <h1>Let's build <em>your store.</em></h1>
-      <p class="sub">Answer honestly. Everything you write here is used to create your product and your store around <em>you</em>, so the more real you are, the better your store will be.</p>
+      <p class="sub">Answer honestly. Everything you write here is used to create your store around <em>you</em>, so the more real you are, the better your store will be.</p>
     </div>
     <div class="card" id="ob-card">
       <ol class="prog" aria-label="Progress">
@@ -262,7 +262,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
 
         <div class="step" role="group" aria-labelledby="ob-h1">
           <h2 id="ob-h1" tabindex="-1">Your <em>store</em></h2>
-          <div class="warn" role="note"><i aria-hidden="true">!</i><p><b>Fill this in with good, descriptive details</b> so we can build your product for you. Your product is built from exactly what you write here, so short or vague answers mean a weaker product.</p></div>
+          <div class="warn" role="note"><i aria-hidden="true">!</i><p><b>Fill this in with good, descriptive details</b> so we can build your store for you. Your store is built from exactly what you write here, so short or vague answers mean a weaker store.</p></div>
           <div class="nk">
             <p class="nk-h">Know your niche before you start</p>
             <p>Pick one niche you know, have lived or love. Not sure yet? Take a day: write down what you know and love, see what people in that niche already buy, then come back.</p>
@@ -533,7 +533,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
       }else fe('niche','');
       if(isLang(wv))ok=mark(false,'want','We don\'t make language courses. Please pick another niche.',one('q_want'))&&ok;
       else if(isMulti(wv))ok=mark(false,'want','Pick just one product idea. You can always make another one later.',one('q_want'))&&ok;
-      else ok=mark(realTopic(wv),'want','Please write your product in your own words, or tap an idea and make it yours. Your product is built from this.',one('q_want'))&&ok;
+      else ok=mark(realTopic(wv),'want','Please write your product in your own words, or tap an idea and make it yours. Your store is built from this.',one('q_want'))&&ok;
       ok=mark(realAnswer(val('ideal_buyer')),'buyer','Please be specific about who it\'s for, like busy moms, new Christians or people in debt.',one('ideal_buyer'))&&ok;
       ok=mark(realAnswer(val('story')),'story','Please share one real line about what you know, love or have been through in this topic.',one('story'))&&ok;
       ok=mark(realAnswer(val('q_cover')),'cover','Please list at least one thing your product must cover.',one('q_cover'))&&ok;
@@ -782,5 +782,14 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:un}).then(function(r){if(r.ok||r.status===400)store.del(KU)}).catch(function(){});
   }
 })();
+</script>
+<!-- Meta Pixel: PageView only (autoConfig off = no automatic click or form events) -->
+<script>
+/* The form has already read these from the link; keep them out of the URL Meta sees. */
+try{var u=new URL(location.href);['name','email','phone'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u)}catch(e){}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'930673332466368');
+fbq('init','930673332466368');
+fbq('track','PageView');
 </script>
 </body></html>
