@@ -179,6 +179,11 @@ html,body{margin:0;padding:0;background:#FFF9F5}
             </div>
             <p class="fe" id="e-hours"></p>
           </fieldset>
+          <div class="q">
+            <label class="f" for="ob-help">What do you need the most help with?</label>
+            <textarea id="ob-help" name="help_most" maxlength="2000" aria-describedby="e-help"></textarea>
+            <p class="fe" id="e-help"></p>
+          </div>
           <fieldset class="q" aria-describedby="e-age">
             <legend class="f">Your age range</legend>
             <div class="opts three">
@@ -190,6 +195,16 @@ html,body{margin:0;padding:0;background:#FFF9F5}
             </div>
             <p class="fe" id="e-age"></p>
           </fieldset>
+          <div class="q">
+            <label class="f" for="ob-found">How did you find out about Bronson?</label>
+            <textarea id="ob-found" name="found_us" maxlength="2000" aria-describedby="e-found"></textarea>
+            <p class="fe" id="e-found"></p>
+          </div>
+          <div class="q">
+            <label class="f" for="ob-stood">What was the main thing about the offer that stood out to you?</label>
+            <textarea id="ob-stood" name="stood_out" maxlength="2000" aria-describedby="e-stood"></textarea>
+            <p class="fe" id="e-stood"></p>
+          </div>
           <fieldset class="q" aria-describedby="e-mentor">
             <legend class="f">Bronson has helped dozens of people scale their stores to $10K a month. We have a one-on-one program where you pretty much work directly with us, where you'd be able to get your results fast. Would this be something you'd be interested in?</legend>
             <div class="opts one">
@@ -230,7 +245,7 @@ html,body{margin:0;padding:0;background:#FFF9F5}
   var READY='Yes, I\'m ready',READY_URL='/work-with-bronson';
   var CONSENT='I agree to receive emails, calls and texts (including automated texts) from Ecom MBA. Message and data rates may apply. Reply STOP to opt out.';
   var K='em_onb_v2',KU='em_onb_unsent2';
-  var SAVE=['full_name','email','work','current_income','why_started','income_goal','why_that_number','hours_per_week','age_range','open_to_mentor'];
+  var SAVE=['full_name','email','work','current_income','why_started','income_goal','why_that_number','hours_per_week','help_most','age_range','found_us','stood_out','open_to_mentor'];
   var card=document.getElementById('ob-card'),f=document.getElementById('ob-form'),err=document.getElementById('ob-err'),btn=document.getElementById('ob-submit'),LABEL=btn.innerHTML;
   var nm=document.getElementById('ob-name'),em=document.getElementById('ob-email'),ph=document.getElementById('ob-phone'),hp=document.getElementById('ob-website'),consent=document.getElementById('ob-consent');
   var iti=null,busy=false,finished=false,okEmail='',sid='',first=null,saveT=null,startP='',startCc='';
@@ -317,7 +332,10 @@ html,body{margin:0;padding:0;background:#FFF9F5}
     ok=mark(!!val('income_goal'),'income','Please pick how much you would love this to make each month.',one('income_goal'))&&ok;
     ok=mark(val('why_that_number').length>=2,'num','Please tell us why that number matters to you.',one('why_that_number'))&&ok;
     ok=mark(!!val('hours_per_week'),'hours','Please pick how many hours a week you can give your store.',one('hours_per_week'))&&ok;
+    ok=mark(val('help_most').length>=2,'help','Please tell us what you need the most help with.',one('help_most'))&&ok;
     ok=mark(!!val('age_range'),'age','Please pick your age range.',one('age_range'))&&ok;
+    ok=mark(val('found_us').length>=2,'found','Please tell us how you found out about Bronson.',one('found_us'))&&ok;
+    ok=mark(val('stood_out').length>=2,'stood','Please tell us what stood out to you about the offer.',one('stood_out'))&&ok;
     ok=mark(!!val('open_to_mentor'),'mentor','Please pick the answer that fits you best.',one('open_to_mentor'))&&ok;
     if(ok){var sug=suggest(email);if(sug&&okEmail!==email){sugBox(email,sug);first=document.getElementById('ob-yes');return false}}
     return ok;
