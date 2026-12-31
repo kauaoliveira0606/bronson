@@ -155,7 +155,9 @@ h2{font-size:clamp(25px,6.6vw,34px)}
 .field{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:54px}
 .field:focus-within{border-color:var(--blue)}
 .field input,.field select{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0}
-.field select{flex:0 0 auto;color:var(--muted);font-size:14px}
+.field select{cursor:pointer;text-overflow:ellipsis}
+.field select option{color:#1d1410;background:#fff}
+.field .dial{font-weight:700;font-size:16px}
 .err{color:var(--red);font-size:12.5px;margin:-4px 2px 0;display:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--quiet);text-align:left}
 .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
@@ -398,7 +400,7 @@ footer{color:#8a6a5a}
 .trust{color:#6b4a3a}
 .pcard{background:#fff}.pcard .stage::after{display:none}.pcard .cat{color:#e4521f}
 .pcard .stage .cnt{color:#fff}
-.field input{color:#1d1410}
+.field input,.field select,.field .dial{color:#1d1410}
 .cf-frame{background:rgba(0,0,0,.08);box-shadow:0 18px 40px -16px rgba(60,30,10,.45)}
 .cf-card.on .cf-frame{box-shadow:0 26px 60px -18px rgba(60,30,10,.55),0 0 40px rgba(247,97,44,.35)}
 .cf-dot{background:rgba(247,97,44,.25)}
@@ -642,7 +644,7 @@ var CONFIG = {
   leadWebhook: 'lt',          /* n8n webhook key in /api/collect-lead (same one /mrr uses) */
 
   urgency: {
-    countdownMinutes: 5,      /* reveal-page "store reserved" timer: counts down the real 72-hour hold (HOLD_MS); 0 hides it */
+    countdownMinutes: 5,      /* reveal-page "store reserved" timer, from the first time they see their store (a refresh does not restart it); 0 hides it */
     catalogSize: 151,         /* "Product 1 of 151" and the scan counter */
     valueStackTotal: 3000     /* crossed-out total on the reveal page */
   },
@@ -888,6 +890,10 @@ if (TEST) { var tb = document.createElement('div'); tb.className = 'testbar'; tb
 var HOLD_MS = 72 * 60 * 60 * 1000, HOLD_START = 1798591210794;
 function holdEnd() { var d = new Date((S.leadAt || HOLD_START) + HOLD_MS + 60 * 60 * 1000); d.setHours(24, 0, 0, 0); return d.getTime(); }
 
+/* country -> calling code. The form always sends a real country code: GHL rejects a phone without one */
+var DIAL = {};
+('US1 CA1 GB44 AU61 AF93 AL355 DZ213 AS1 AD376 AO244 AI1 AG1 AR54 AM374 AW297 AT43 AZ994 BS1 BH973 BD880 BB1 BY375 BE32 BZ501 BJ229 BM1 BT975 BO591 BA387 BW267 BR55 VG1 BN673 BG359 BF226 BI257 KH855 CM237 CV238 KY1 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CK682 CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 DM1 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FO298 FJ679 FI358 FR33 GF594 PF689 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1 GP590 GU1 GT502 GG44 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IM44 IL972 IT39 JM1 JP81 JE44 JO962 KZ7 KE254 KI686 XK383 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 MX52 FM691 MD373 MC377 MN976 ME382 MS1 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 MK389 MP1 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 QA974 RE262 RO40 RU7 RW250 KN1 LC1 VC1 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SX1 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TO676 TT1 TN216 TR90 TM993 TC1 UG256 UA380 AE971 UY598 VI1 UZ998 VU678 VE58 VN84 YE967 ZM260 ZW263').split(' ').forEach(function (x) { DIAL[x.slice(0, 2)] = x.slice(2); });
+
 /* capture UTMs once */
 (function () {
   var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'];
@@ -1029,7 +1035,7 @@ function funnel() {
   /* a store not claimed by its deadline is wiped: product, brand and answers go, and the quiz starts over */
   if (S.lead && !S.leadAt) { S.leadAt = HOLD_START; save(); }
   if (S.lead && !S.paid && Date.now() >= holdEnd()) {
-    ['productId', 'brand', 'lead', 'leadAt', 'at', 'answers', 'ach'].forEach(function (k) { delete S[k]; });
+    ['productId', 'brand', 'lead', 'leadAt', 'resAt', 'at', 'answers', 'ach'].forEach(function (k) { delete S[k]; });
     save();
   }
   S.answers = S.answers || [null, null, null, null, null, null, null];
@@ -1393,12 +1399,15 @@ function funnel() {
       '<form id="f" class="stack mt16" novalidate>' +
       '<label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
       '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
-      '<label class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+1">&#127464;&#127462; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div>' +
+      '<label class="field"><span>&#127758;</span><select id="cc" autocomplete="country" aria-label="Country">' + countryOptions(L.country) + '</select></label>' +
+      '<label class="field"><span id="dial" class="dial">+1</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div>' +
       cta('Build My Store', 'sub') +
       '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime.</p>'
     );
     var fn = document.getElementById('fn'), em = document.getElementById('em'), ph = document.getElementById('ph'), cc = document.getElementById('cc'), btn = document.getElementById('sub');
-    if (L.cc) cc.value = L.cc;
+    function dial() { document.getElementById('dial').textContent = '+' + DIAL[cc.value]; }
+    dial();
+    cc.addEventListener('change', function () { dial(); var r = checkPhone(ph.value, cc.value); showErr('phe', ph.value && !r.ok ? r.error : ''); });
     function valid() {
       return fn.value.trim().length >= 1 && checkEmail(em.value).ok && checkPhone(ph.value, cc.value).ok;
     }
@@ -1412,10 +1421,11 @@ function funnel() {
       var er = checkEmail(em.value), pr = checkPhone(ph.value, cc.value);
       showErr('eme', er.ok ? '' : er.error); showErr('phe', pr.ok ? '' : pr.error);
       if (!fn.value.trim() || !er.ok || !pr.ok) return;
-      S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), cc: cc.value };
+      S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: ph.value.trim(), country: cc.value };
       S.brand = brandFor(product(), S.lead.firstName);
       S.at = Date.now();
       S.leadAt = S.leadAt || S.at;
+      delete S.resAt;
       save();
       sendLead();
       pxStd('Lead', { content_name: 'AI MRR Store', content_category: product().niche });
@@ -1449,7 +1459,7 @@ function funnel() {
     var vip = false;
     pxStd('ViewContent', { content_name: 'AI MRR Store Reveal', value: CONFIG.prices.unlock, currency: 'USD' });
     screen(
-      (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; Your store is reserved for <b id="tmr">72:00:00</b></div><div class="mt16"></div>' : '') +
+      (CONFIG.urgency.countdownMinutes > 0 && !vip ? '<div class="timer">&#9201;&#65039; <span id="tmrT">Your store is reserved for <b id="tmr">' + pad(CONFIG.urgency.countdownMinutes) + ':00</b></span></div><div class="mt16"></div>' : '') +
       '<div class="center">' + spf('store') + '<div class="mt12"><span class="pill green">Store designed</span></div><h2 class="mt12">Your Store Is <span class="hl">Designed</span>. Now Let\'s Get It Live.</h2></div>' +
       '<div class="mt20">' + storePreview(p, brand) + '</div>' +
       '<h3 class="wi-h mt24">What\'s Included:</h3><div class="wi">' +
@@ -1470,12 +1480,14 @@ function funnel() {
     );
     confetti(); SFX.jackpot();
     if (CONFIG.urgency.countdownMinutes > 0 && !vip) {
-      var end = (S.leadAt || Date.now()) + HOLD_MS; if (end <= Date.now()) end = holdEnd();
+      if (!S.resAt) { S.resAt = Date.now(); save(); }
+      var end = S.resAt + CONFIG.urgency.countdownMinutes * 60 * 1000;
       (function tick() {
         var el = document.getElementById('tmr'); if (!el || step !== 'reveal') return;
         var left = Math.max(0, Math.round((end - Date.now()) / 1000));
-        el.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
+        el.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
         if (left > 0) setTimeout(tick, 250);
+        else document.getElementById('tmrT').textContent = 'Your reserved time is up. Claim your store before it\'s deleted.';
       })();
     }
     document.getElementById('claim').onclick = function () {
@@ -1705,23 +1717,41 @@ function checkEmail(raw) {
   if (DISPOSABLE.indexOf(m[2]) >= 0) return { ok: false, error: 'Use your real email so we can send your store.' };
   return { ok: true, value: s };
 }
-function checkPhone(raw, cc) {
-  var s = String(raw || '').trim();
-  var BAD = 'That number isn\'t valid. Enter your real mobile number.';
-  if (!s || !/^\+?[\d\s().\-]+$/.test(s)) return { ok: false, error: BAD };
-  var d = s.replace(/\D/g, '');
-  if (/(\d)\1{6}/.test(d)) return { ok: false, error: BAD };
-  var intl = s.charAt(0) === '+' || (cc && cc !== '+1');
-  if (intl) {
-    var full = s.charAt(0) === '+' ? d : (cc.replace('+', '') + d);
-    if (full.length < 9 || full.length > 15) return { ok: false, error: BAD };
-    return { ok: true, value: '+' + full };
+function countryOptions(sel) {
+  var names = null; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  var name = function (c) { return (names && names.of(c)) || c; };
+  sel = DIAL[sel] ? sel : 'US';
+  var top = ['US', 'CA', 'GB', 'AU'];
+  var rest = Object.keys(DIAL).filter(function (c) { return top.indexOf(c) < 0; }).sort(function (a, b) { return name(a).localeCompare(name(b)); });
+  return top.concat(rest).map(function (c) {
+    var flag = String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1));
+    return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + flag + ' ' + esc(name(c)) + ' (+' + DIAL[c] + ')</option>';
+  }).join('');
+}
+function checkPhone(raw, country) {
+  var s = String(raw || '').trim().replace(/^00/, '+');
+  var BAD = { ok: false, error: 'That number isn\'t valid. Check your country and enter your real mobile number.' };
+  if (!s || !/^\+?[\d\s().\-]+$/.test(s)) return BAD;
+  var d = s.replace(/\D/g, ''), code = DIAL[country] || '1';
+  if (/(\d)\1{6}/.test(d)) return BAD;
+  if (s.charAt(0) === '+') {
+    /* typed with its own country code: that code wins, but it has to be a real one */
+    code = '';
+    for (var k in DIAL) if (d.indexOf(DIAL[k]) === 0 && DIAL[k].length > code.length) code = DIAL[k];
+    if (!code) return BAD;
+    d = d.slice(code.length);
+  } else if (code !== '1' && d.length >= 11 && d.indexOf(code) === 0) d = d.slice(code.length); /* code typed without the + */
+  if (code !== '1') {
+    if (code === '7' && d.length === 11 && d.charAt(0) === '8') d = d.slice(1);
+    if (!/^(39|378|225|242)$/.test(code)) d = d.replace(/^0+/, ''); /* local leading 0; these countries keep theirs */
+    if (d.length < 6 || code.length + d.length < 9 || code.length + d.length > 15) return BAD;
+    return { ok: true, value: '+' + code + d };
   }
   if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
-  if (d.length !== 10) return { ok: false, error: BAD };
+  if (d.length !== 10) return BAD;
   var area = d.slice(0, 3), mid = d.slice(3, 6);
   if (/^(800|833|844|855|866|877|888|900)$/.test(area)) return { ok: false, error: 'Enter a mobile number, not a toll-free number.' };
-  if (/^[01]/.test(area) || /^[01]/.test(mid) || area.charAt(1) === '9') return { ok: false, error: BAD };
+  if (/^[01]/.test(area) || /^[01]/.test(mid) || area.charAt(1) === '9') return BAD;
   return { ok: true, value: '+1' + d };
 }
 
