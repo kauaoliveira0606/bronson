@@ -833,6 +833,8 @@
         // Count the sign-up only once your lead endpoint accepted it
         if (xhr.status >= 200 && xhr.status < 300 && window.whop) {
           whop.track('lead', { name: name, email: email, phone: fullPhone });
+          // Same accepted sign-up, as a registration your sales campaign's ads can optimize for
+          whop.track('complete_registration', { name: name, email: email, phone: fullPhone });
         }
         go();
       };
