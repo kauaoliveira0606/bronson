@@ -454,6 +454,14 @@ body{background:#fff!important;background-image:none!important}
     if (fired[name]) return; fired[name] = true;
     try { if (window.fbq) fbq('trackCustom', name); } catch (e) {}
   }
+  // MANOS Pixel events, each once per page load. The queue holds calls made before m.js has loaded.
+  window.manos = window.manos || function () { (window.manos.q = window.manos.q || []).push(arguments); };
+  var manosSent = {};
+  function manosOnce(name) {
+    if (manosSent[name]) return; manosSent[name] = true;
+    try { window.manos('event', name); } catch (e) {}
+  }
+  manosOnce('quiz_start'); manosOnce('quiz_step_1'); // the first screen is already showing
   function qs() { return location.search || ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -466,6 +474,7 @@ body{background:#fff!important;background-image:none!important}
     window.scrollTo(0, 0);
     if (n >= 1 && n <= LAST_Q) track('QuizStep' + n);
     if (n === LOADER) { track('QuizComplete'); try { sessionStorage.setItem('ecom_quiz', JSON.stringify(answers)); } catch (e) {} runLoader(); }
+    if (n < RESULT) manosOnce('quiz_step_' + (n + 1)); else manosOnce('quiz_complete');
     if (n === RESULT) showResult();
   }
   function next() { show(current + 1); }

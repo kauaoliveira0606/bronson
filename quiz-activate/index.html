@@ -342,6 +342,11 @@ button{cursor:pointer}
   function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function track(n){try{if(window.fbq)fbq('trackCustom',n)}catch(e){}}
+  // MANOS Pixel events, each once per page load. The queue holds calls made before m.js has loaded.
+  window.manos=window.manos||function(){(window.manos.q=window.manos.q||[]).push(arguments)};
+  var manosSent={};
+  function manosOnce(n){if(manosSent[n])return;manosSent[n]=true;try{window.manos('event',n)}catch(e){}}
+  manosOnce('vsl_view');
 
   var watched=parseFloat(sget('ecom_qa_watched'))||0, unlocked=sget(KEY)==='1'||/[?&]unlock=1\b/.test(location.search);
   var started=false,lastTime=null,lastSave=0,vt=null;
@@ -364,9 +369,9 @@ button{cursor:pointer}
     var from=note.getBoundingClientRect();
     note.hidden=true;
     var st=document.getElementById('steps'); if(st)st.innerHTML=st.getAttribute('data-unlocked');
-    if(!live||calm){claim.hidden=false;track('VSLButtonShown');watchSticky();return}
+    if(!live||calm){claim.hidden=false;track('VSLButtonShown');manosOnce('vsl_cta_shown');watchSticky();return}
     burst(from);
-    setTimeout(function(){claim.classList.add('is-fresh');claim.hidden=false;track('VSLButtonShown');watchSticky()},700);
+    setTimeout(function(){claim.classList.add('is-fresh');claim.hidden=false;track('VSLButtonShown');manosOnce('vsl_cta_shown');watchSticky()},700);
   }
   function burst(r){
     var colors=['#f7612c','#fdba74','#ffedd5','#fb923c','#0f172a'];
@@ -405,7 +410,7 @@ button{cursor:pointer}
     var b=e.target.closest&&e.target.closest('[data-claim]');
     if(!b)return;
     e.preventDefault();
-    if(unlocked){track('VSLButtonClick');openSheet();return}
+    if(unlocked){track('VSLButtonClick');manosOnce('vsl_cta_click');openSheet();return}
     document.getElementById('watch').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
     note.classList.remove('is-nudged');void note.offsetWidth;note.classList.add('is-nudged');
   });
