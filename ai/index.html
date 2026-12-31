@@ -1647,7 +1647,6 @@ function pageOto2() {
 }
 
 function pageConfirmed() {
-  pxStd('Lead', { content_name: 'ai_confirmed' });
   if (okReturn('u2')) { S.adsGuide = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
   var free = !(S.paid || TEST);
   var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
@@ -1667,7 +1666,7 @@ function pageConfirmed() {
     '<p class="sub center mt20">One more step. Your store is built and ready. Activate your Shopify account next, and we hand you the keys.</p>' +
     '<div class="mt16"><a class="cta" id="shopAct" style="text-decoration:none" href="' + CONFIG.shopifyAffiliate + '" target="_blank" rel="noopener">Activate my Shopify account <span class="arr">&rarr;</span></a></div>'
   );
-  var sa = document.getElementById('shopAct'); if (sa) sa.onclick = function () { wt('shopify_activate'); pxStd('Lead', { content_name: 'shopify_activate' }); };
+  var sa = document.getElementById('shopAct'); if (sa) sa.onclick = function () { wt('shopify_activate'); };
   if (!free) { confetti(); SFX.jackpot(); }
 }
 
