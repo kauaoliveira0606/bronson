@@ -1,3 +1,23 @@
+/* Link parameters an /ai lead arrived with: the utm values saved on landing plus whatever is still in the address. */
+function linkParams(body) {
+  const out = {};
+  try { new URL(body.pageUrl).searchParams.forEach((v, k) => { out[k.toLowerCase()] = String(v).slice(0, 200); }); } catch (e) { /* no usable address */ }
+  const utm = body.utm && typeof body.utm === 'object' ? body.utm : {};
+  Object.keys(utm).slice(0, 20).forEach((k) => { out[k.toLowerCase()] = String(utm[k]).slice(0, 200); });
+  return out;
+}
+
+/* True when a Meta ad brought them: n8n then adds the "Meta Ads" tag in GHL, which splits the connection rate.
+   fbclid alone is not enough, Facebook and Instagram add it to bio and post links too. */
+function fromMetaAd(body) {
+  const p = linkParams(body);
+  const where = ((p.utm_source || '') + ' ' + (p.utm_medium || '')).toLowerCase();
+  if (/\b(bio|organic|story|stories|tiktok|youtube|email)\b/.test(where)) return false;
+  if (Object.values(p).some((v) => /^120\d{12,}$/.test(v))) return true; // a Meta campaign, ad set or ad id
+  const meta = !!p.fbclid || /facebook|instagram|meta|\b(fb|ig)\b/.test(where);
+  return meta && !!(p.utm_campaign || /paid|cpc|\bads?\b/.test(where));
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -46,7 +66,7 @@ module.exports = async function handler(req, res) {
         smsTransactionalConsent: !partial && !!body.smsTransactionalConsent,
         masterclassDate: body.masterclassDate, masterclassLabel: body.masterclassLabel, pageUrl: body.pageUrl, source: 'masterclass',
       }
-    : { name, email, phone, ...(body.source === 'ai-quiz' ? { source: 'ai-quiz' } : {}) }; // n8n keeps /ai leads out of the free course emails
+    : { name, email, phone, ...(body.source === 'ai-quiz' ? { source: 'ai-quiz', metaAd: fromMetaAd(body), link: linkParams(body) } : {}) }; // n8n keeps /ai leads out of the free course emails
 
   // Encore: n8n answers right after AEvent registers them, with their personal join link.
   if (webhook === 'encore') {
