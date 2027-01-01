@@ -1026,6 +1026,16 @@ var path = location.pathname.replace(/\/+$/, '') || '/ai';
 if (path === '/ai/oto' || path === '/ai/oto-1') return pageOto1();
 if (path === '/ai/oto-2') return pageOto2();
 if (path === '/ai/confirmed') return pageConfirmed();
+/* Dashboard visitor count (Front End Conversion Rate): once per browser per day, a count only. */
+(function () {
+  if (TEST) return;
+  try {
+    var day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    if (localStorage.getItem('ai_seen_day') === day) return;
+    localStorage.setItem('ai_seen_day', day);
+    fetch('https://www.koconsultings.com/api/front-end-visit', { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
+  } catch (e) {}
+})();
 funnel();
 
 /* ===================================================================== FUNNEL */
