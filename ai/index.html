@@ -1026,16 +1026,17 @@ var path = location.pathname.replace(/\/+$/, '') || '/ai';
 if (path === '/ai/oto' || path === '/ai/oto-1') return pageOto1();
 if (path === '/ai/oto-2') return pageOto2();
 if (path === '/ai/confirmed') return pageConfirmed();
-/* Dashboard visitor count (Front End Conversion Rate): once per browser per day, a count only. */
-(function () {
+/* Dashboard counts (Front End and Checkout Conversion Rate): once per browser per day each, a count only. */
+function countDay(key, step) {
   if (TEST) return;
   try {
     var day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-    if (localStorage.getItem('ai_seen_day') === day) return;
-    localStorage.setItem('ai_seen_day', day);
-    fetch('https://www.koconsultings.com/api/front-end-visit', { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
+    if (localStorage.getItem(key) === day) return;
+    localStorage.setItem(key, day);
+    fetch('https://www.koconsultings.com/api/front-end-visit' + step, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
   } catch (e) {}
-})();
+}
+countDay('ai_seen_day', '');
 funnel();
 
 /* ===================================================================== FUNNEL */
@@ -1504,7 +1505,7 @@ function funnel() {
     document.getElementById('claim').onclick = function () {
       S.at = Date.now(); save();
       if (vip) { location.href = '/ai/confirmed?vip=1'; return; }
-      if (!TEST) { pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' }); wt('checkout'); }
+      if (!TEST) { pxStd('InitiateCheckout', { value: CONFIG.prices.unlock, currency: 'USD' }); wt('checkout'); countDay('ai_checkout_day', '?step=checkout'); }
       if (CONFIG.whopPlanUnlock) { openCheckout(); return; }
       if (TEST) { location.href = '/ai/oto-1?test=1'; return; }
       if (CONFIG.checkout.unlock) { location.href = CONFIG.checkout.unlock; return; }
