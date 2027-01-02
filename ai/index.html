@@ -1420,7 +1420,7 @@ function funnel() {
       '<label class="field"><span>&#127758;</span><select id="cc" autocomplete="country" aria-label="Country">' + countryOptions(L.country) + '</select></label>' +
       '<label class="field"><span id="dial" class="dial">+1</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div><p class="phnote">Make sure this is the correct number. It\'s how you get access to the support team.</p>' +
       cta('Build My Store', 'sub') +
-      '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime.</p>'
+      '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime. By continuing you agree to get calls and texts from Ecom MBA about your store. Message and data rates may apply. Reply STOP to opt out.</p>'
     );
     var fn = document.getElementById('fn'), em = document.getElementById('em'), ph = document.getElementById('ph'), cc = document.getElementById('cc'), btn = document.getElementById('sub');
     function dial() { document.getElementById('dial').textContent = '+' + DIAL[cc.value]; }
