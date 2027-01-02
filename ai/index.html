@@ -1493,7 +1493,6 @@ function funnel() {
       '</div><div class="wi-total"><span>Total value <s>$2,847</s></span><b>' + (vip ? 'Free' : '<small>Only </small>' + money(CONFIG.prices.unlock)) + '</b></div>' +
       (vip ? '<div class="pill green mt16" style="display:flex;justify-content:center">VIP active - this store is included</div>' : '') +
       '<div class="mt16">' + cta(vip ? 'Claim My Store - Free' : 'Claim My Store - ' + money(CONFIG.prices.unlock), 'claim') + '</div>' +
-      (CONFIG.onboardingCalendar ? '<p class="fine" style="font-size:13px;color:var(--text)"><b>Your store is handed over on your onboarding call.</b></p>' : '') +
       '<p class="fine">' + (vip ? 'Included with your VIP pass. No payment needed.' : 'One-time payment.' + (CONFIG.guaranteeDays > 0 ? ' ' + CONFIG.guaranteeDays + '-day money-back guarantee.' : '') + ' Shopify is $1/month for your first 3 months.') + '</p>' +
       ''
     );
