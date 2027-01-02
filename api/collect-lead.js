@@ -96,6 +96,16 @@ module.exports = async function handler(req, res) {
       }).catch((e) => console.error('AI funnel Discord post failed:', e.message))
     : null;
 
+  // ...and to the open cart texts (koconsultings /api/open-cart), which text the ones who don't buy. Off until OPEN_CART_KEY is set.
+  const carted = body.source === 'ai-quiz' && process.env.OPEN_CART_KEY
+    ? fetch('https://www.koconsultings.com/api/open-cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-open-cart-key': process.env.OPEN_CART_KEY },
+        body: JSON.stringify({ type: 'optin', name, email, phone, product: body.product, brand: body.brand, answers: body.answers }),
+        signal: AbortSignal.timeout(5000),
+      }).then((r) => { if (!r.ok) console.error('Open cart opt-in failed:', r.status); }, (e) => console.error('Open cart opt-in failed:', e.message))
+    : null;
+
   let saved = false;
   try {
     const zRes = await fetch(url, {
@@ -109,6 +119,7 @@ module.exports = async function handler(req, res) {
     console.error('Zapier call failed:', e);
   }
   await posted;
+  await carted;
 
   // Opt-in (/mrr-paid): report a failed n8n save so the page doesn't count a Whop lead.
   // Other pages still get 200: /quiz-activate blocks the visitor and /ai resends on an error.

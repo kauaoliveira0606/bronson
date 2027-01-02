@@ -119,6 +119,14 @@ async function applyPurchase(buyer, plans, paid, log) {
 
   // 3. Opportunity in Affiliate > AI Store Buyer, value += what they paid.
   const add = fresh.length === ids.length && paid > 0 ? paid : fresh.reduce((s, pl) => s + PLANS[pl].price, 0);
+
+  // Ends their open cart texts. A failure here never affects the purchase: the texts also check GHL for the buyer tag.
+  const carted = process.env.OPEN_CART_KEY
+    ? call('https://www.koconsultings.com/api/open-cart', { 'x-open-cart-key': process.env.OPEN_CART_KEY }, {
+        method: 'POST', signal: AbortSignal.timeout(5000),
+        body: JSON.stringify({ type: 'purchase', email: buyer.email, amount: add }),
+      }).then((r) => log.push('open cart ' + r.status), (e) => log.push('open cart failed ' + e.message))
+    : null;
   const s = await ghl('/opportunities/search?location_id=' + loc + '&pipeline_id=' + PIPELINE + '&contact_id=' + contactId + '&limit=1');
   let opp = s.data && s.data.opportunities && s.data.opportunities[0];
   log.push('opp search ' + s.status + (opp ? ' found' : ' none'));
@@ -159,6 +167,7 @@ async function applyPurchase(buyer, plans, paid, log) {
     log.push('opp create ' + o.status);
   }
   await posted;
+  await carted;
   if (!o.ok) log.push('opp error ' + JSON.stringify(o.data).slice(0, 200));
 
   return 'tagged ' + fresh.map((pl) => PLANS[pl].tag).join(', ') + '; value +' + add + (o.ok ? '' : ' (opportunity FAILED)');
