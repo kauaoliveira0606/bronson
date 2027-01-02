@@ -16,7 +16,9 @@ const MAX_AGE_MS = 3 * 60 * 60 * 1000; // the unlock payment must be under 3 hou
 
 const OFFERS = {
   oto1: { plan: 'plan_fX9NCkLaJdXTY', price: 29, next: '/ai/oto-2?u1=1' },  // Email Template Vault
-  oto2: { plan: 'plan_ZOzQZq5lj5WCJ', price: 49, next: '/ai/confirmed?u2=1' }, // Ads A-Z
+  oto2kit: { plan: 'plan_lfX6LznpAzao6', price: 97, next: '/ai/confirmed?u2=1' }, // Your First 10 Ads
+  // The old $49 Ads A-Z. Kept so a page opened before the change still charges the $49 it shows.
+  oto2: { plan: 'plan_ZOzQZq5lj5WCJ', price: 49, next: '/ai/confirmed?u2=1' },
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

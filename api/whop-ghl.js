@@ -27,7 +27,9 @@ const ACCOUNT = 'biz_kIZ766rWDuENXY';
 const PLANS = {
   plan_Z3Vz2eZg9n6hR: { name: 'AI Store Unlock', tag: 'ai-store-unlock-buyer', price: 20 },           // front end
   plan_fX9NCkLaJdXTY: { name: 'Email Template Vault', tag: 'email-template-vault-buyer', price: 29 }, // upsell 1
-  plan_ZOzQZq5lj5WCJ: { name: 'Ads A-Z', tag: 'ads-a-z-buyer', price: 49 },                           // upsell 2
+  // upsell 2. Comes with Ads A-Z, so it adds that tag too (`also`): it opens the guide and sends its access email.
+  plan_lfX6LznpAzao6: { name: 'Your First 10 Ads', tag: 'first-10-ads-buyer', also: 'ads-a-z-buyer', price: 97 },
+  plan_ZOzQZq5lj5WCJ: { name: 'Ads A-Z', tag: 'ads-a-z-buyer', price: 49 },                           // upsell 2 until 2027-01-02
 };
 // n8n dAtSWtzmaTK4Wh8o -> Discord #ai-optins-buyers
 const DISCORD_HOOK = 'https://kauaoliveira06.app.n8n.cloud/webhook/ai-funnel-b6d94a3c6d0d5946329744c0';
@@ -97,14 +99,16 @@ async function applyPurchase(buyer, plans, paid, log) {
   // 2. Tags -> GHL workflows send the access emails.
   const t = await ghl('/contacts/' + contactId + '/tags', {
     method: 'POST',
-    body: JSON.stringify({ tags: fresh.map((pl) => PLANS[pl].tag) }),
+    body: JSON.stringify({ tags: fresh.flatMap((pl) => [PLANS[pl].tag, PLANS[pl].also].filter(Boolean)) }),
   });
   log.push('tags ' + t.status);
   if (!t.ok) return 'ghl tag failed ' + t.status;
 
   // Discord post for the reps. A failure here never affects the purchase.
   const item = (pl) => ({ name: PLANS[pl].name, price: PLANS[pl].price });
-  const owned = Object.keys(PLANS).filter((pl) => had.has(PLANS[pl].tag));
+  // The guide inside the 10 ads is not a purchase of its own.
+  const inside = new Set(Object.values(PLANS).filter((x) => x.also && had.has(x.tag)).map((x) => x.also));
+  const owned = Object.keys(PLANS).filter((pl) => had.has(PLANS[pl].tag) && !inside.has(PLANS[pl].tag));
   const gc = (c.data && c.data.contact) || {};
   const posted = call(DISCORD_HOOK, {}, {
     method: 'POST',

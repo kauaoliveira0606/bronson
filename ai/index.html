@@ -565,12 +565,11 @@ footer{color:#8a6a5a}
 .ot-nh b{color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ot-nh span{color:#bfa99c;font-size:11.5px;flex:none}
 .ot-nt{color:#eadbd2;font-size:12.5px;line-height:1.3;margin-top:1px}.ot-nt em{font-style:normal;color:#7ee2a8;font-weight:700}
 .ot-chip{position:relative;display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a5a10;background:linear-gradient(180deg,#fffaf0,#ffe9c2);border:1.5px solid rgba(206,150,60,.8);border-radius:99px;padding:4px 9px}
-/* chapter wall (oto-2) */
+/* wall of the buyer's own ads (oto-2) */
+.ot-kit img{width:128px;height:160px;flex:none;border-radius:10px;object-fit:cover;box-shadow:0 8px 18px -10px rgba(60,30,10,.55)}
 .ot-wall{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ot-row{display:flex;gap:8px;width:max-content;animation:otScroll 28s linear infinite}.ot-row.r2{animation-direction:reverse;margin-top:8px}
 @keyframes otScroll{to{transform:translateX(-50%)}}
-.ot-ch{width:96px;height:118px;flex:none;border-radius:12px;padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 8px 18px -10px rgba(60,30,10,.55)}
-.ot-ch .n{font-family:'Lilita One',sans-serif;font-size:22px;line-height:1;opacity:.9}.ot-ch .t{font-size:11.5px;font-weight:800;line-height:1.15}.ot-ch .k{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .ot-wallchip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;background:rgba(29,20,16,.86);backdrop-filter:blur(6px);border:1.5px solid rgba(247,97,44,.7);border-radius:99px;padding:8px 14px;box-shadow:0 0 24px rgba(247,97,44,.35)}
 /* compare */
 .ot-cmp{display:grid;grid-template-columns:1fr 1.06fr;margin:16px auto 0;max-width:400px;align-items:stretch}
@@ -626,7 +625,7 @@ footer{color:#8a6a5a}
                  https://www.ecom-mba.com/ai/oto-1
    Upsells: put each Whop plan id in upsell1.whopPlan / upsell2.whopPlan
    (plan_xxx from the product's checkout link). Flow:
-     /ai/oto-1 (repeat buyers, $29) -> /ai/oto-2 (ads guide, $49) -> /ai/confirmed
+     /ai/oto-1 (repeat buyers, $29) -> /ai/oto-2 (10 done-for-you ads, $97) -> /ai/confirmed
    An upsell with no whopPlan is skipped (except in ?test=1 preview).
    If unlock is empty, "Claim my store" runs the free path (lead + coach call).
    If an upsell link is empty, that upsell page is skipped.
@@ -679,27 +678,22 @@ var CONFIG = {
   },
 
   upsell2: {
-    name: 'A-Z First Ads Guide',
-    whopPlan: 'plan_ZOzQZq5lj5WCJ',   /* Ads A-Z (OTO 2), whop.com/ecommba/winning-ads-swipe-file */
-    price: 49,
+    name: 'Your First 10 Ads, Done For You',
+    whopPlan: 'plan_lfX6LznpAzao6',   /* $97, same Whop product as the old $49 Ads A-Z (plan_ZOzQZq5lj5WCJ), which is included */
+    price: 97,
     compare: 497,
-    badge: '&#128293; 78% of new members add this!',
-    pill: 'Final offer &middot; Your first ads',
-    headline: 'Your store is ready. <span class="hl">Now get it sales</span> with your first ads.',
-    sub: 'The full A to Z guide to launching your first ads, click by click, so your store runs like a predictable income machine instead of a guessing game.',
-    badTitle: 'Guessing',
-    bad: ['Boosting posts &amp; hoping', 'Wasting money on bad ads', 'No idea what\'s working'],
-    goodTag: 'Best value',
-    goodTitle: 'A-Z Ads Guide',
-    good: ['Step-by-step launch plan', 'Exact settings, click by click', 'Know when to scale'],
-    anchor: 'Ad agencies charge <b>$1,500+/mo</b> to run ads for you. Learn to do it yourself, once.',
-    cta: 'Yes! Teach Me Ads',
-    decline: 'No thanks, I\'ll figure out ads on my own',
-    chapters: [
-      ['Set up your ad account', 'Start'], ['Install the pixel', 'Start'], ['Pick your audience', 'Target'],
-      ['Write hooks that stop the scroll', 'Create'], ['Make your ads with AI', 'Create'], ['Launch a $20/day test', 'Launch'],
-      ['Read the numbers', 'Measure'], ['Kill the losers', 'Optimize'], ['Scale the winners', 'Scale']
-    ]
+    badge: 'Already made for your product',
+    pill: 'Final offer &middot; Done for you',
+    headline: 'Your store is ready. <span class="hl">So are your first 10 ads.</span>',
+    sub: 'We made 10 ads for {brand}, plus the words and 3 video scripts. Pick your favorites, copy our settings and launch your first $20 a day test.',
+    badTitle: 'On your own',
+    bad: ['Staring at a blank page', 'Guessing what to write', 'Guessing the settings', 'Learning ads from zero'],
+    goodTag: 'Done for you',
+    goodTitle: 'Your ad kit',
+    good: ['10 ads for {brand}', 'Words &amp; 3 video scripts', 'Settings &amp; 7-day plan', 'A-Z Ads Guide included'],
+    anchor: 'Ad agencies charge <b>$1,500+/mo</b> to run ads for you. These are already made, and they are yours to keep.',
+    cta: 'Yes! Give Me My Ads',
+    decline: 'No thanks, I\'ll make my own ads'
   }
 };
 CONFIG.prices.upsell1 = CONFIG.upsell1.price;
@@ -1637,17 +1631,13 @@ function otVisual1(p, brand) {
     '<div class="ot-n d3"><div class="ot-ic shop">' + bag + '</div><div class="ot-nb"><div class="ot-nh"><b>Shopify</b><span>now</span></div><div class="ot-nt">New order for $' + Number(p.price).toFixed(2) + ' &middot; <em>Repeat customer (3rd order)</em></div></div></div>' +
     '</div>';
 }
-function otVisual2(u) {
-  var colors = [['#ff9a5c', '#e4521f'], ['#1d1410', '#4a2a1a'], ['#f59e0b', '#c2410c'], ['#16a34a', '#0f6b34'], ['#3b82f6', '#1e40af'], ['#e5484d', '#9f1d22'], ['#8b5cf6', '#5b21b6'], ['#0ea5e9', '#0369a1'], ['#f7612c', '#a8380c']];
-  var cards = u.chapters.map(function (c, i) {
-    var col = colors[i % colors.length];
-    return '<div class="ot-ch" style="background:linear-gradient(160deg,' + col[0] + ',' + col[1] + ')"><span class="n">' + String(i + 1).padStart(2, '0') + '</span><span class="t">' + esc(c[0]) + '</span><span class="k">' + esc(c[1]) + '</span></div>';
-  });
-  var half = Math.ceil(cards.length / 2);
-  var r1 = cards.slice(0, half).join(''); r1 = r1 + r1;
-  var r2 = cards.slice(half).join(''); r2 = r2 + r2;
-  return '<div class="ot-wall"><div class="ot-row">' + r1 + r1 + '</div><div class="ot-row r2">' + r2 + r2 + '</div>' +
-    '<span class="ot-wallchip">&#10024; All ' + u.chapters.length + ' steps &middot; A to Z</span></div>';
+function otVisual2(p, brand) {
+  var row = function (ids) {
+    var h = ids.map(function (i) { return '<img src="/ai/kit/' + p.id + '-' + i + '.jpg" alt="" width="128" height="160">'; }).join('');
+    return h + h + h + h;
+  };
+  return '<div class="ot-wall ot-kit" role="img" aria-label="Your 10 ads for ' + esc(brand) + '"><div class="ot-row">' + row([1, 3, 6, 9, 2]) + '</div><div class="ot-row r2">' + row([5, 7, 10, 8, 4]) + '</div>' +
+    '<span class="ot-wallchip">Your 10 ads for ' + esc(brand) + '</span></div>';
 }
 
 function okReturn(flag) {
@@ -1673,7 +1663,8 @@ function pageOto2() {
   var t = TEST ? '&test=1' : '';
   var nextUrl = '/ai/confirmed' + (TEST ? '?test=1' : '');
   if ((!CONFIG.upsellsLive || !CONFIG.upsell2.whopPlan) && !TEST) { location.replace(nextUrl); return; }
-  otPage(CONFIG.upsell2, otVisual2(CONFIG.upsell2), { key: 'upsell2', offer: 'oto2', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
+  var p = productOf();
+  otPage(CONFIG.upsell2, otVisual2(p, brandFor(p)), { key: 'upsell2', offer: 'oto2kit', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
 }
 
 /* Calendar link with the buyer's details filled in */
