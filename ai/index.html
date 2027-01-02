@@ -197,6 +197,8 @@ h2{font-size:clamp(25px,6.6vw,34px)}
 .checks li em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em}
 .checks .ok{color:var(--green)}.checks .you{color:var(--gold)}
 .callbox{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,194,74,.4);background:rgba(255,194,74,.07);border-radius:16px;padding:14px}
+.calbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.calbox iframe{display:block;width:100%;height:700px;border:0}
 .callbox .t{font-weight:800;font-size:15px}
 .callbox .s{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
 .callbox .s b{color:var(--text)}
@@ -638,6 +640,9 @@ var CONFIG = {
   prices: { unlock: 20 },
   coachPhone: '(517) 695-6714',
   shopifyAffiliate: 'https://shopify.affcon.io/?subid=ad-ventur',  /* "Activate my Shopify account" button on /ai/confirmed */
+  /* Onboarding call calendar on /ai/confirmed (Calendly or GoHighLevel booking link).
+     The Shopify button stays locked until the call is booked. Empty = no calendar, Shopify shows right away. */
+  onboardingCalendar: 'https://calendly.com/d/d37h-537-cxb/ecom-mba-onboarding-call?primary_color=ff9900',
   /* Money-back guarantee screen + lines. Backed by /refunds (30 days). 0 hides them. */
   guaranteeDays: 30,
   avgOrder: 40,               /* example monthly order used in the reality math */
@@ -1671,13 +1676,41 @@ function pageOto2() {
   otPage(CONFIG.upsell2, otVisual2(CONFIG.upsell2), { key: 'upsell2', offer: 'oto2', nextUrl: nextUrl, acceptUrl: '/ai/confirmed?u2=1' + t });
 }
 
+/* Calendar link with the buyer's details filled in */
+function calendarSrc(url) {
+  var u = new URL(url), L = S.lead || {};
+  if (/calendly\.com$/.test(u.hostname)) {
+    u.searchParams.set('embed_domain', location.hostname);
+    u.searchParams.set('embed_type', 'Inline');
+    u.searchParams.set('hide_gdpr_banner', '1');
+    if (L.firstName) { u.searchParams.set('name', L.firstName); u.searchParams.set('first_name', L.firstName); }
+  } else if (L.firstName) u.searchParams.set('first_name', L.firstName);
+  if (L.email) u.searchParams.set('email', L.email);
+  if (L.phone && !/calendly\.com$/.test(u.hostname)) u.searchParams.set('phone', L.phone);
+  return u.toString();
+}
+/* Runs done() once, when the calendar inside the page says the call was booked */
+function onCalendarBooked(done) {
+  var fr = document.getElementById('calFrame');
+  function h(e) {
+    if (!fr || e.source !== fr.contentWindow) return;
+    var d = e.data;
+    if (d && d.event === 'calendly.page_height' && d.payload) fr.style.height = Math.max(560, parseInt(d.payload.height, 10) || 0) + 'px';
+    if ((d && d.event === 'calendly.event_scheduled') || (Array.isArray(d) && d[0] === 'msgsndr-booking-complete')) {
+      window.removeEventListener('message', h); done();
+    }
+  }
+  window.addEventListener('message', h);
+}
+
 function pageConfirmed() {
   if (okReturn('u2')) { S.adsGuide = true; save(); markPurchase('upsell2', CONFIG.prices.upsell2); }
   var free = !(S.paid || TEST);
+  var cal = CONFIG.onboardingCalendar, booked = !cal || !!S.callBooked;
   var p = productOf(); var brand = brandFor(p, (S.lead || {}).firstName || '');
   var name = (S.lead && S.lead.firstName) ? ', ' + esc(S.lead.firstName) : '';
   upsellShell(3,
-    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from our team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we will onboard you inside of the program and show you an exclusive AI tool that can help you get your first sale as fast as possible.</div></div></div>' +
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from our team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up.' + (CONFIG.onboardingCalendar ? ' We will also call you at the <b>time you schedule below</b>.' : '') + ' On that call, we will onboard you inside of the program and show you an exclusive AI tool that can help you get your first sale as fast as possible.</div></div></div>' +
     '<div class="center mt20"><span class="pill green">' + (free ? '&#10003; Store reserved' : '&#10003; Payment confirmed') + '</span><h2 class="mt12">It\'s Yours' + name + '.</h2></div>' +
     '<div class="mt20">' + storePreview(p, brand) + '</div>' +
     '<div class="card mt20"><ul class="checks">' +
@@ -1686,11 +1719,22 @@ function pageConfirmed() {
     '<li>Store claimed<em class="ok">' + (free ? 'RESERVED' : 'PAID') + '</em></li>' +
     (S.retention ? '<li>' + esc(CONFIG.upsell1.name) + '<em class="ok">ADDED</em></li>' : '') +
     (S.adsGuide ? '<li>' + esc(CONFIG.upsell2.name) + '<em class="ok">ADDED</em></li>' : '') +
-    '<li>Shopify account activated<em class="you">YOUR TURN</em></li>' +
+    (cal ? '<li>Onboarding call booked<em class="' + (booked ? 'ok">DONE' : 'you">YOUR TURN') + '</em></li>' : '') +
+    '<li>Shopify account activated<em class="you">' + (booked ? 'YOUR TURN' : 'NEXT') + '</em></li>' +
     '</ul></div>' +
-    '<p class="sub center mt20">One more step. Your store is built and ready. Activate your Shopify account next, and we hand you the keys.</p>' +
-    '<div class="mt16"><a class="cta" id="shopAct" style="text-decoration:none" href="' + CONFIG.shopifyAffiliate + '" target="_blank" rel="noopener">Activate my Shopify account <span class="arr">&rarr;</span></a></div>'
+    (!booked ?
+    '<p class="sub center mt20">Your store is built and ready. Book your onboarding call, then activate your Shopify account to start your store.</p>' +
+    '<div class="calbox mt16" id="calBox"><iframe id="calFrame" title="Book your onboarding call" src="' + esc(calendarSrc(cal)) + '"></iframe></div>'
+    :
+    '<p class="sub center mt20" id="shopStep">' + (cal ? 'Your onboarding call is booked. Now activate your Shopify account to start your store.' : 'One more step. Your store is built and ready. Activate your Shopify account next, and we hand you the keys.') + '</p>' +
+    '<div class="mt16"><a class="cta" id="shopAct" style="text-decoration:none" href="' + CONFIG.shopifyAffiliate + '" target="_blank" rel="noopener">Activate my Shopify account <span class="arr">&rarr;</span></a></div>')
   );
+  if (!booked) onCalendarBooked(function () {
+    S.callBooked = Date.now(); if (!TEST) save();
+    wt('onboarding_booked');
+    pageConfirmed();
+    var st = document.getElementById('shopStep'); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   var sa = document.getElementById('shopAct'); if (sa) sa.onclick = function () { wt('shopify_activate'); };
   if (!free) { confetti(); SFX.jackpot(); }
 }
