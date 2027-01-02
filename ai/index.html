@@ -159,6 +159,7 @@ h2{font-size:clamp(25px,6.6vw,34px)}
 .field select option{color:#1d1410;background:#fff}
 .field .dial{font-weight:700;font-size:16px}
 .err{color:var(--red);font-size:12.5px;margin:-4px 2px 0;display:none}
+.phnote{color:var(--muted);font-size:13px;line-height:1.45;margin:-2px 2px 0;text-align:left}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--quiet);text-align:left}
 .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
 .mini{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -1412,7 +1413,7 @@ function funnel() {
       '<label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
       '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
       '<label class="field"><span>&#127758;</span><select id="cc" autocomplete="country" aria-label="Country">' + countryOptions(L.country) + '</select></label>' +
-      '<label class="field"><span id="dial" class="dial">+1</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div>' +
+      '<label class="field"><span id="dial" class="dial">+1</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></label><div class="err" id="phe"></div><p class="phnote">Make sure this is the correct number. It\'s how you get access to the support team.</p>' +
       cta('Build My Store', 'sub') +
       '</form><p class="fine">We\'ll email your store and a coach will reach out to help you set it up. Unsubscribe anytime.</p>'
     );
